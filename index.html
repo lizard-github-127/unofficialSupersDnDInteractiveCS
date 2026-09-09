@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unofficial 5e DBZ Character Sheet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sheet">
+    <h1>DBZ Character Sheet (for Supers)</h1>
+
+    <section class="character-bio">
+       <div class="transformation-status">
+       <span class="status-label">Current Form</span>
+       <span id="activeTransformation" class="transformation-badge">
+         Base Form
+       </span>
+       </div>
+ 
+       <h2>Character Bio</h2>
+
+      <!-- may want to split into two divs like i did below; pb and cpb go on the right but also the save and load JSON buttons -->
+
+      <div class="bio-fields"> 
+
+      <label>Character Name
+        <input id="characterName" type="text" placeholder="Goku">
+      </label>
+
+      <label>Race
+        <input id="characterRace" type="text" placeholder="Human">
+      </label>
+
+      <label>Class
+        <input id="characterClass" type="text" placeholder="Z Fighter">
+      </label>
+      <!-- Should be a drop down list containing Z Fighter, Sage, and eventually Arcane Mystic --> 
+
+      <label>Level
+        <input id="characterLevel" type="number" value="1" min="1" max="30">
+      </label>
+
+      <div class="me-section">
+
+      <label for="ME">Mortal Energy:</label>
+
+      <input
+        id="mortalEnergy"
+        type="base-stat"
+        value="0"
+        min="0"
+        max="9999999">
+
+      <button id="calculateLevel">
+          Calculate Level
+      </button>
+
+      </div>
+
+      <div class="characterstats-section">
+
+      <label>Proficiency Bonus (base form):
+        <input id="proficiencyBonus" class="small-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level -->
+      <label>Combat PB (actual):
+        <input id="proficiencyBonusCombatTrans" class="small-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level and transformations active -->
+      </div>
+
+      <div class="characterstats-section">
+      <label>Ground Speed (per round):
+        <input id="groundSpeed" class="small-number" type="number" readonly>
+      </label>
+    
+      <label>Flight Speed (per round):
+        <input id="flightSpeed" class="small-number" type="number" readonly>
+      </label>      
+      <!-- auto-calculates based on level and transformations active -->
+      </div>
+
+      <div class="characterstats-section">
+      <label>Lifting Strength Multiplier:
+        <input id="liftstrengthMult" class="small-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level and transformations active -->
+
+      <label>Initiative:
+        <input id="calculatedInitiative" class="small-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level and transformations active -->
+
+      </div>
+
+
+      <div class="characterstats-section">
+      <label>Adjusted Level:
+        <input id="powerLevel" class="med-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level and transformations active -->
+     
+      <label>Battle Power:
+        <input id="battlePower" class="med-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level and transformations active -->
+      </div>
+
+     </div>
+
+     
+    <aside class="character-tools">
+        <div class="portrait-frame">
+            <img
+                id="characterPortrait"
+                alt="Character portrait"
+                hidden
+            >
+
+            <p id="portraitPlaceholder">
+                Optional Character Portrait
+            </p>
+        </div>
+
+        <label class="file-button">
+            Choose Portrait
+            <input
+                id="portraitInput"
+                type="file"
+                accept="image/png, image/jpeg, image/webp"
+            >
+        </label>
+
+        <button id="removePortrait" type="button">
+            Remove Portrait
+        </button>
+
+        <div class="save-load-buttons">
+            <button id="saveCharacter" type="button">
+                Save Character
+            </button>
+
+            <label class="file-button">
+                Load Character
+                <input
+                    id="loadCharacter"
+                    type="file"
+                    accept=".json,application/json"
+                >
+            </label>
+        </div>
+
+        <!-- links for html rules sheet go here ??? -->
+
+         
+    </aside> 
+
+    </section>
+
+<section class="card">
+
+    <h2>Dice Roller</h2>
+  
+    <div class="dice-roller">
+
+    <label># of Dice:</label>
+
+    <input id="numDice" type="number" value="1" min="1">
+
+    <select id="dieType">
+        <option value="4">d4</option>
+        <option value="6">d6</option>
+        <option value="8">d8</option>
+        <option value="10">d10</option>
+        <option value="12">d12</option>
+        <option value="20">d20</option>
+        <option value="100">d100</option>
+    </select>
+
+    <label>+</label>
+
+    <input id="modifier" type="number" value="0">
+
+    <button id="rollDiceButton">
+        Roll Dice
+    </button>
+
+    </div>
+
+</section>
+
+    <section class="card">
+      <h2>Ability Scores</h2>
+      <div class="top-section">	
+      <div class="abilitiesBase">
+        
+      <div class="ability-row">
+
+      <label for="str">Strength</label>
+
+      <input
+        id="strength"
+        class="base-stat"
+        type="number"
+        value="10"
+      >
+
+      <span>+ Racial Bonus</span>
+
+      <input
+       id="strRace"
+       class="race-bonus"
+       data-stat="strength"
+       type="number"
+       value="2"
+       readonly
+      >
+
+      <span>+ Other Bonuses</span>
+
+      <input
+       id="strBonus"
+       type="number"
+       value="4"
+       readonly
+      >
+
+      <span>=</span>
+
+      <input
+       id="actualstrength"
+       type="number"
+       value="16"
+       readonly
+      >
+
+      <span id="strMod">(+3)</span>
+
+</div>
+
+     <div class="ability-row">
+
+      <label for="dex">Dexterity</label>
+
+      <input
+        id="dexterity"
+        class="base-stat"
+        type="number"
+        value="10"
+       >
+
+      <span>+ Racial Bonus</span>
+
+      <input
+        id="dexRace"
+        class="race-bonus"
+        data-stat="dexterity"
+        type="number"
+        value="2"
+        readonly
+      >
+
+      <span>+ Other Bonuses</span>
+
+      <input
+        id="dexBonus"
+        type="number"
+        value="4"
+        readonly
+      >
+
+      <span>=</span>
+
+      <input
+        id="actualdexterity"
+        type="number"
+        value="16"
+        readonly
+      >
+
+     <span id="dexMod">(+3)</span>
+
+</div>
+
+     <div class="ability-row">
+
+     <label for="con">Constitution</label>
+
+     <input
+       id="constitution"
+       class="base-stat"
+       type="number"
+       value="10"
+      >
+
+     <span>+ Racial Bonus</span>
+
+     <input
+       id="conRace"
+       class="race-bonus"
+       data-stat="constitution"
+       type="number"
+       value="2"
+       readonly
+     >
+
+     <span>+ Other Bonuses</span>
+
+     <input
+       id="conBonus"
+       type="number"
+       value="4"
+       readonly
+      >
+
+     <span>=</span>
+
+     <input
+       id="actualconstitution"
+       type="number"
+       value="16"
+       readonly
+     >
+
+     <span id="conMod">(+3)</span>
+
+</div>
+
+     <div class="ability-row">
+
+     <label for="int">Intelligence</label>
+
+     <input
+       id="intelligence"
+       class="base-stat"
+       type="number"
+       value="10"
+      >
+
+     <span>+ Racial Bonus</span>
+
+     <input
+       id="intRace"
+       class="race-bonus"
+       data-stat="intelligence"
+       type="number"
+       value="2"
+       readonly
+      >
+
+      <span>+ Other Bonuses</span>
+
+      <input
+        id="intBonus"
+        type="number"
+        value="4"
+        readonly
+      >
+
+      <span>=</span>
+
+      <input
+        id="actualintelligence"
+        type="number"
+        value="16"
+        readonly
+      >
+
+      <span id="intMod">(+3)</span>
+
+</div>
+
+     <div class="ability-row">
+
+     <label for="wis">Wisdom</label>
+
+     <input
+       id="wisdom"
+       class="base-stat"
+       type="number"
+       value="10"
+     >
+
+     <span>+ Racial Bonus</span>
+
+     <input
+       id="wisRace"
+       class="race-bonus"
+       data-stat="wisdom"
+       type="number"
+       value="2"
+       readonly
+     >
+
+     <span>+ Other Bonuses</span>
+
+     <input
+       id="wisBonus"
+       type="number"
+       value="4"
+       readonly
+     >
+
+    <span>=</span>
+
+     <input
+       id="actualwisdom"
+       type="number"
+       value="16"
+       readonly
+     >
+
+    <span id="wisMod">(+3)</span>
+
+</div>
+
+    <div class="ability-row">
+
+    <label for="cha">Charisma</label>
+
+     <input
+       id="charisma"
+       class="base-stat"
+       type="number"
+       value="10"
+      >
+
+     <span>+ Racial Bonus</span>
+
+     <input
+       id="chaRace"
+       class="race-bonus"
+       data-stat="charisma"
+       type="number"
+       value="2"
+       readonly
+     >
+
+     <span>+ Other Bonuses</span>
+
+     <input
+       id="chaBonus"
+       type="number"
+       value="4"
+       readonly
+     >
+
+    <span>=</span>
+
+    <input
+      id="actualcharisma"
+      type="number"
+      value="16"
+      readonly
+     >
+
+    <span id="chaMod">(+3)</span>
+
+    </div>
+
+    </div>
+
+    </div>
+
+    </section>
+
+  <section class="card">
+    <h2>Combat</h2>
+
+    <!-- split into two divs like i did above; equipment should get its own section below? -->
+    <div class="characterparameters-combat2">       
+
+    <div class="combat-stat2">
+      <label for="strST">Strength Saving Throw:</label>
+      <input type="number" id="strST" value="1" readonly>
+    </div>
+   
+    <div class="combat-stat2">
+      <label for="dexST">Dexterity Saving Throw:</label>
+      <input type="number" id="dexST" value="1" readonly>
+    </div>
+
+    <div class="combat-stat2">
+      <label for="conST">Constitution Saving Throw:</label>
+      <input type="number" id="conST" value="1" readonly>
+    </div>
+
+    <div class="combat-stat2">
+      <label for="intST">Intelligence Saving Throw:</label>
+      <input type="number" id="intST" value="1" readonly>
+    </div>
+   
+    <div class="combat-stat2">
+      <label for="wisST">Wisdom Saving Throw:</label>
+      <input type="number" id="wisST" value="1" readonly>
+    </div>
+
+    <div class="combat-stat2">
+      <label for="chaST">Charisma Saving Throw:</label>
+      <input type="number" id="chaST" value="1" readonly>
+    </div>
+
+    </div>
+
+     
+    <div class="characterparameters-combat">
+    <div class="combat-stat">
+      <label for="actionsperround">Actions per Round:</label>
+      <input type="number" id="actionsperround" value="1" readonly>
+    </div>
+   
+    <div class="combat-stat">
+      <label for="reactionsperturn">Reactions per Turn:</label>
+      <input type="number" id="reactionsperturn" value="1" readonly>
+    </div>
+
+    <div class="combat-stat">
+      <label for="maxkidice">Max Ki Dice:</label>
+      <input type="number" id="maxkidice" value="1" readonly>
+    </div>
+
+    <div class="combat-stat">
+      <label for="maxelementaldice">Max Elemental Dice:</label>
+      <input type="number" id="maxelementaldice" value="1" readonly>
+    </div> 
+    </div>
+
+    <div class="characterparameters-combat">
+
+    <div class="top-section-combat">	
+     
+    <div class="combatAttributes">
+    
+    <div class="stat-row">
+
+    <label for="currentHP">HP:</label>
+
+     <input
+       type="number"
+       id="currentHP"
+       value="50"
+     >
+
+     <span>/</span>
+
+     <input
+       type="number"
+       id="maxHP"
+       value="50"
+       readonly
+     >
+
+    </div>
+
+    <div class="stat-row">
+
+     <label for="currentKi">Ki:</label>
+
+     <input
+       type="number"
+       id="currentKi"
+       value="40"
+     >
+
+     <span>/</span>
+
+     <input
+       type="number"
+       id="maxKi"
+       value="40"
+       readonly
+     >
+
+   </div>
+
+     <label>Armor Class:
+        <input id="armorClass" class="med-number" type="number" value="10">
+      </label>
+      <!-- auto-calculates based on equipment, level, class, dexterity and wisdom, and transformations active -->
+
+      <label>Touch AC:
+        <input id="acTouch" class="med-number" type="number" value="10">
+      </label>
+      <!-- auto-calculates based on level, class, dexterity and wisdom, and transformations active -->
+
+      <label>Bonus Melee Damage:
+        <input id="bonusmeleedamage" class="med-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level and transformations active -->
+
+      <label>Dodge AC Bonus:
+        <input id="dodgeacbonus" class="med-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level and transformations active -->
+
+      <label>Damage Resistance:
+        <input id="supersDRbonus" class="med-number" type="number" readonly>
+      </label>
+      <!-- auto-calculates based on level and transformations active -->
+   
+  </div>
+
+  <div class="combatButtons">   
+
+  <div class="attackbutton-section">
+     <label>Attack with
+       <select id="physicalAttackSelect">
+            <option value="">
+                Choose an attack...
+            </option>
+        </select>
+     </label>
+     <label> using 
+       <input
+        type="number"
+        id="meleeKiDice"
+        value="0"
+       >
+     <span>Ki dice</span>
+      <button id="physicalAttackButton" type="button">Attack</button>
+	<!-- should be a drop down with abilities i listed in other text file; also, need to put space above and below these buttons -->
+    </div>
+
+     <!-- ki attacks section, use the thing where i get option groups -->
+     <div class="kiattacksbutton-section">
+     <label>Channel Ki into a
+       <select id="kiattackList">
+         <option value="str">Ki blast (orb)</option>
+         <option value="dex">Beam attack</option>
+         <option value="con">Beam attack (sustain)</option>
+       </select>
+     </label>
+     <label> using 
+       <input
+        type="number"
+        id="rangedKiDice"
+        value="0"
+      >
+    <span>Ki dice</span>
+
+    <button id="kiattacksButton">Use Ki Attack</button>
+	<!-- should be a drop down with abilities i listed in other text file; also, need to put space above and below these buttons -->
+    </div>
+
+    <!-- elemental attacks section -->
+    <div class="elementalattacksbutton-section">
+      <label>Channel the Elements into a
+        <select id="elementalattackList">
+          <option value="str">Stream of Fire</option>
+          <option value="dex">Bolt of Lightning</option>
+          <option value="con">Ball of Plasma</option>
+        </select>
+      </label>
+      <label> using 
+        <input
+         type="number"
+         id="rangedElementalDice"
+         value="0"
+        >
+      <span>Elemental dice</span>
+
+      <button id="elementalattacksButton">Cast Spell</button>
+	<!-- should be a drop down with abilities i listed in other text file; also, need to put space above and below these buttons -->
+      </div>
+
+      <div class="defendbutton-section">
+      <label>Defend against
+        <input
+         type="number"
+         id="damageAmount"
+         value="35"
+        >
+        <span>points of </span>
+        <select id="damagetypeList">
+          <option value="str">bludgeoning damage</option>
+          <option value="dex">energy damage</option>
+        </select>
+      </label>
+      <button id="defendButton">Defend</button>
+      </div>
+ 
+      <div class="enhmovementbutton-section">
+      <label>Use
+        <input
+         type="number"
+         id="enhmoveAmount"
+         value="35"
+        >
+        <span>feet of </span>
+        <select id="enhmoveList">
+          <option value="str">Boost</option>
+          <option value="dex">Step</option>
+          <option value="con">Instant Transmission</option> 
+       </select>
+      </label>
+      <button id="enhMoveButton">Use Enhanced Movement</button>
+      </div>
+
+      <div class="chargekibutton-section">
+      <label>Power up using
+        <select id="powerupList">
+          <option value="str">1 action</option>
+          <option value="dex">2 actions</option>
+          <option value="con">3 actions</option>
+          <option value="int">a full round</option>
+        </select>
+      </label>
+      <button id="chargeKiButton">Charge Ki</button>
+      </div>
+
+      <div class="transformbutton-section">
+      <label>Select transformation:
+        <select id="transformationSelect">
+          <option value="str">Kaioken I</option>
+          <option value="dex">Kaioken II</option>
+          <option value="con">Super Saiyan I</option>
+        </select>
+      </label>
+      <button id="transformButton">Transform</button>
+      <button id="revertButton">Revert</button>
+      </div>
+        <!-- only built in ones for now; can add custom ones by modifying the JS probably -->
+ 
+      <div class="beamcontestbutton-section">
+      <label>Select beam type:
+        <select id="beamcontestList">
+          <option value="str">Beam Attack</option>
+          <option value="dex">Super Beam Attack</option>
+          <option value="con">Beam Attack with Extra Effort</option>
+          <option value="int">Super Beam Attack with Extra Effort</option>
+        </select>
+      </label>
+      <button id="beamAttackContestButton">Beam Contest Roll</button>
+      </div>
+
+        <!-- should be some options like super beam attack or extra effort (?) and i might have to explain how it works; this one is kind of tricky -->
+
+      <!-- above is the left div; on the right put buttons like charge ki, use reaction, step, boost, beam contest, and maybe others -->
+      </div>
+      </div>
+    </section>
+
+
+   <section id="magicTechniquesSection">
+      
+    <!-- includes psychic powers like TK Push and others. filter by whether you are high enough level/the right class/whether you
+     know the power or not. for magic schools, list "evocation i/ii/iii" plus the description for that tier of the magic school. an
+     overall description of the magic school can go in class features and abilities when you learn the school. 
+     for most things here, just filter and give the name and description. below that goes a list of active buffs (custom inputs for 
+     each parameter that could be affected by magic or other powers). this is just the first version to make it useable. -->
+
+    <h2>Magic and Other Techniques</h2>
+
+    <div class="technique-controls">
+        <label for="magicTechniqueSelect">
+            Technique
+        </label>
+
+        <select id="magicTechniqueSelect">
+            <option value="">
+                Choose a technique...
+            </option>
+        </select>
+
+        <button
+            id="viewMagicTechniqueButton"
+            type="button"
+        >
+            View
+        </button>
+    </div>
+
+    <div class="technique-fields">
+        <label>
+            Name
+            <input
+                id="magicTechniqueName"
+                type="text"
+                readonly
+            >
+        </label>
+
+        <label>
+            Category
+            <input
+                id="magicTechniqueCategory"
+                type="text"
+                readonly
+            >
+        </label>
+
+        <label class="full-width">
+            Description
+            <textarea
+                id="magicTechniqueDescription"
+                readonly
+            ></textarea>
+        </label>
+    </div>
+</section>
+
+    </section>
+
+
+    <section class="card">
+      <h2>Combat Log</h2>
+        <div id="combatLog"></div>
+    </section>
+
+
+<!-- section for background, feats and class features (including ability upgrades, +1 to an attribute), skills (lets you add custom skills in addition to the default ones; keeps track of the values and which ones you are proficient with), techniques (these may add extra options for the attack button), transformations (these add options for the transformation button) -->
+
+<section class="abilities-section">
+<!--
+<input id="emptyAbilitySlots" type="number" value="0" readonly>
+-->
+<input id="strengthModifier" readonly>
+<input id="dexterityModifier" readonly>
+<input id="constitutionModifier" readonly>
+<input id="proficiencyBonus" type="number" value="2">
+    <header class="abilities-header">
+        <div>
+            <h2>Abilities</h2>
+            <p>
+                View and manage class features, backgrounds, feats, upgrades, techniques,
+                transformations, and skills.
+            </p>
+        </div>
+
+        <div class="ability-slot-summary">
+            <span>Available Slots</span>
+            <strong>2</strong> <!-- number goes here -->
+        </div>
+    </header>
+
+    <!-- Tab buttons -->
+    <nav class="abilities-tabs" aria-label="Ability categories">
+        <button
+            type="button"
+            class="ability-tab active"
+            data-tab="class-features"
+        >
+            Class Features
+        </button>
+
+        <button
+            type="button"
+            class="ability-tab"
+            data-tab="background"
+        >
+            Background
+        </button>
+
+        <button
+            type="button"
+            class="ability-tab"
+            data-tab="abilities"
+        >
+            Abilities
+        </button>
+
+        <button
+            type="button"
+            class="ability-tab"
+            data-tab="skills"
+        >
+            Skills
+        </button>
+
+    </nav>
+
+    <div class="abilities-panels">
+
+        <!-- Class Features -->
+        <section
+            id="class-features"
+            class="ability-panel active"
+            aria-labelledby="class-features-heading"
+        >
+            <div class="panel-heading">
+                <div>
+                    <h3 id="class-features-heading">Class Features</h3>
+                    <p>
+                        This section includes automatic class features and any respective bonus upgrade slots.
+                    </p>
+                </div>
+            </div>
+
+            <div class="ability-list">
+
+                <!-- Automatic class feature -->
+                <article class="ability-entry automatic-entry">
+                    <div class="ability-entry-header">
+                        <div>
+                            <span class="ability-source">Class Feature</span>
+                            <h4>Conditioning I</h4>
+                        </div>
+
+                        <span class="ability-level">Level 3</span>
+                    </div>
+
+                    <div class="ability-entry-fields">
+                        <label>
+                            Type
+                            <input
+                                type="text"
+                                value="Class Feature"
+                                readonly
+                            >
+                        </label>
+
+                        <label>
+                            Source
+                            <input
+                                type="text"
+                                value="Martial Artist"
+                                readonly
+                            >
+                        </label>
+
+                        <label class="full-width">
+                            Description
+                            <textarea readonly>
+Conditioning I grants one restricted upgrade slot. The character may select +1 Strength, +1 Dexterity, or +1 Constitution.
+                            </textarea>
+                        </label>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Background -->
+<section
+    id="background"
+    class="ability-panel"
+    aria-labelledby="background-heading"
+>
+    <div class="panel-heading">
+        <div>
+            <h3 id="background-heading">Background</h3>
+            <p>
+                View, add, or change the character's background.
+            </p>
+        </div>
+    </div>
+
+    <article
+        id="backgroundEntry"
+        class="ability-entry"
+    >
+        <div class="ability-slot-controls">
+            <label>
+                Background
+
+                <select id="backgroundSelect">
+                    <option value="">
+                        Choose a background...
+                    </option>
+                </select>
+            </label>
+
+            <div class="entry-buttons">
+                <button
+                    id="viewBackgroundButton"
+                    type="button"
+                    class="secondary-button"
+                >
+                    View
+                </button>
+
+                <button
+                    id="setBackgroundButton"
+                    type="button"
+                    class="primary-button"
+                >
+                    Add or Change
+                </button>
+            </div>
+        </div>
+
+        <div class="ability-entry-fields">
+            <label>
+                Name
+                <input
+                    id="backgroundName"
+                    type="text"
+                    value=""
+                    readonly
+                >
+            </label>
+
+            <label>
+                Acquired
+                <input
+                    id="backgroundAcquired"
+                    type="text"
+                    value="Level 1"
+                    readonly
+                >
+            </label>
+
+            <label class="full-width">
+                Description
+                <textarea
+                    id="backgroundDescription"
+                    readonly
+                ></textarea>
+            </label>
+        </div>
+    </article>
+</section>
+
+        <!-- Abilities (feats and upgrades, techniques, and transformations) -->
+        <section
+            id="abilities"
+            class="ability-panel"
+            aria-labelledby="abilities-heading"
+        >
+            
+              <div class="panel-heading">
+                <div>
+                    <h3 id="feats-heading">Abilities</h3>
+                    <p>
+                        View or change abilities or fill an available slot.
+                    </p>
+                </div>
+
+            </div>
+
+        <div class="ability-list">  
+
+		<!-- Normal level slot -->
+                <article class="ability-entry">
+                    <div class="ability-entry-header">
+                        <div>
+                            <span class="ability-source">
+                                General Ability Slot
+                            </span>
+                            <h4>Level 5 Ability</h4>
+                        </div>
+
+                        <span class="ability-level">Level 5</span>
+                    </div>
+
+                    <div class="ability-slot-controls">
+                        <label>
+                            Ability
+                            <select>
+                                <option value="">
+                                    Choose an ability...
+                                </option>
+
+                                <optgroup label="Feats &amp; Upgrades">
+                                    <option value="sample-feat">
+                                        Sample Feat
+                                    </option>
+
+                                    <option value="strength-plus-one">
+                                        +1 Strength
+                                    </option>
+                                </optgroup>
+
+                                <optgroup label="Techniques">
+                                    <option value="flying-kick">
+                                        Flying Kick
+                                    </option>
+
+                                    <option value="orb-ki-blast">
+                                        Orb Ki Blast
+                                    </option>
+                                </optgroup>
+
+                                <optgroup label="Transformations">
+                                    <option value="super-saiyan">
+                                        Super Saiyan
+                                    </option>
+                                </optgroup>
+
+                                <optgroup label="Custom">
+                                    <option value="custom">
+                                        Custom Ability
+                                    </option>
+                                </optgroup>
+                            </select>
+                        </label>
+
+                        <div class="entry-buttons">
+                            <button type="button" class="secondary-button">
+                                View
+                            </button>
+
+                            <button type="button" class="secondary-button">
+                                Change
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <div class="ability-entry-fields">
+                        <label>
+                            Name
+                            <input
+                                type="text"
+                                value="Flying Kick"
+                                readonly
+                            >
+                        </label>
+
+                        <label>
+                            Category
+                            <input
+                                type="text"
+                                value="Technique"
+                                readonly
+                            >
+                        </label>
+
+                        <label>
+                            Acquired
+                            <input
+                                type="text"
+                                value="Level 5"
+                                readonly
+                            >
+                        </label>
+
+                        <label class="full-width">
+                            Description
+                            <textarea readonly>
+The selected ability's description will appear here.
+                            </textarea>
+                        </label>
+                    </div>
+                </article>
+
+        <article class="ability-entry">
+        <div class="ability-entry-header">
+                        <div>
+                            <span class="ability-source">
+                                Bonus Slot
+                            </span>
+                            <h4>Conditioning I</h4>
+                        </div>
+
+                        <span class="ability-level">Level 3</span>
+                    </div>
+
+	<div class="ability-slot-controls">
+                        <label>
+                            Selected Upgrade
+                            <select>
+                                <option value="">
+                                    Choose an upgrade...
+                                </option>
+
+                                <optgroup label="Conditioning Upgrades">
+                                    <option value="strength-plus-one">
+                                        +1 Strength
+                                    </option>
+
+                                    <option value="dexterity-plus-one">
+                                        +1 Dexterity
+                                    </option>
+
+                                    <option value="constitution-plus-one">
+                                        +1 Constitution
+                                    </option>
+                                </optgroup>
+                            </select>
+                        </label>
+
+                        <div class="entry-buttons">
+                            <button type="button" class="secondary-button">
+                                View
+                            </button>
+
+                            <button type="button" class="primary-button">
+                                Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <label class="description-field">
+                        Description
+                        <textarea readonly>
+                         Select one of the upgrades permitted by Conditioning I.
+                        </textarea>
+                    </label>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section
+            id="skills"
+            class="ability-panel"
+            aria-labelledby="skills-heading"
+        >
+            <div class="panel-heading">
+                <div>
+                    <h3 id="skills-heading">Skills</h3>
+                    <p>
+                        View a list of skills and the character's proficiency level with each one.
+                    </p>
+                </div>
+
+                <button type="button" class="primary-button">
+                    Add Custom Skill
+                </button>
+
+            </div>
+
+<div id="skillList">
+<div class="skill-entry">
+
+    <div class="skill-heading">
+
+        <h4 class="skill-name">Concentration</h4>
+
+        <span class="skill-attribute">
+            Constitution
+        </span>
+
+        <span class="skill-bonus">
+            +7
+        </span>
+
+    </div>
+
+    <div class="skill-options">
+
+        <label>
+            <input
+                type="checkbox"
+                class="skill-proficient">
+            Proficient
+        </label>
+
+        <label>
+            <input
+                type="checkbox"
+                class="skill-expertise">
+            Expertise
+        </label>
+
+    </div>
+
+    <p class="skill-description">
+        Used to maintain concentration on techniques and powers while under stress.
+    </p>
+
+</div>
+</div>
+
+        </section>
+
+    </div>
+</section>
+
+    <!-- section for equipment with name and description you can add, select, or remove + also selectable modifiers (str, dex, con, int,
+      wis, cha, ac(armor), ac(dodge), acp, and others) you can define go here (used with auto-calculate); also an "equipped" check box;
+      should equip manifested weapons or armor from "Magic and Other Techniques" to here and then can remove them from here 
+      and should modify stats and give more attack options  -->
+
+
+  </main>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
