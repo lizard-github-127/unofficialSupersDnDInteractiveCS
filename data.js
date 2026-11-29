@@ -2093,7 +2093,7 @@ window.attacks = [
         damageType: "bludgeoning",
         kiDiceMode: "kiwave",
 
-        logOutputTemplate: "{name} focuses their ki into a palm heel attack and releases a wave of energy from the center of their palm as they strike: {attackRoll} to hit, dealing {damage} damage; if struck, the target must make a {stunDC} Constitution saving throw or else be stunned for {numRounds} {roundOrRounds}.",  
+        logOutputTemplate: "{name} focuses their ki into a palm heel attack and releases a wave of energy from the center of their palm as they strike: {attackRoll} to hit, dealing {damage} damage; if struck, the target must make a {stunDC} Constitution saving throw or else be stunned for {numRounds} {roundOrRounds}.  Supers can add their Adjusted Level to their constitution saving throw and only risk being stunned for 1 round.",  
         // DC and rounds stunned change if the palm heel is a critical hit
         resolver: "palmheelkiwave"
     },
@@ -2111,7 +2111,7 @@ window.attacks = [
 
         damageType: "bludgeoning",
 
-        logOutputTemplate: "{name} attempts to grab their opponent, and triggers an opportunity attack. If {attack} exceeds the target's touch AC they can attempt to grab their opponent: {name}'s strength check is {strengthcheck}, and the throw is successful if it exceeds the target's opposed strength check. You can throw your opponent for 10 ft per point you exceed their strength check by, and they may take damage if thrown into terrain or other solid objects. The cost is one action.",   
+        logOutputTemplate: "{name} attempts to grab their opponent, and triggers an opportunity attack. If the grab exceeds the target's touch AC they can attempt to grab their opponent: {name}'s strength check is {strengthcheck}, and the throw is successful if it exceeds the target's opposed strength check. You can throw your opponent for 10 ft per point you exceed their strength check by, and they may take damage if thrown into terrain or other solid objects. The cost is one action.",   
         // DC and rounds stunned change if the palm heel is a critical hit
         resolver: "manthrowaction"
     },
@@ -2129,7 +2129,7 @@ window.attacks = [
 
         damageType: "bludgeoning",
 
-        logOutputTemplate: "{name} attempts to grab their opponent in response to a sloppy attack (attacker rolled {touchac-5} or lower), as long as it wasn't part of a flurry. If {attack} exceeds the target's touch AC they can attempt to grab their opponent: {name}'s strength check is {strengthcheck}, and the throw is successful if it exceeds the target's opposed strength check. You can throw your opponent for 10 ft per point you exceed their strength check by, and they may take damage if thrown into terrain or other solid objects. The cost is one reaction.",  
+        logOutputTemplate: "{name} attempts to grab their opponent in response to a sloppy attack (attacker rolled {touchacminus5} or lower), as long as it wasn't part of a flurry. If the grab exceeds the target's touch AC they can attempt to grab their opponent: {name}'s strength check is {strengthcheck}, and the throw is successful if it exceeds the target's opposed strength check. You can throw your opponent for 10 ft per point you exceed their strength check by, and they may take damage if thrown into terrain or other solid objects. The cost is one reaction.",  
         // DC and rounds stunned change if the palm heel is a critical hit
         resolver: "manthrowreaction"
     },
@@ -2146,7 +2146,7 @@ window.attacks = [
 
         damageType: "none",
 
-        logOutputTemplate: "{name} attempts to grab their opponent's weapon, and triggers an opportunity attack. If {attack} exceeds the target's touch AC they can attempt to disarm their opponent: {name}'s attack roll is {attackminus4}, and the disarm maneuver is successful if it exceeds the target's opposed attack roll. If {name} wins by 5 or more they get control of the weapon, while if their foe wins by 5 or more they get a free attack against {name}. The cost is one action.",  
+        logOutputTemplate: "{name} attempts to grab their opponent's weapon, and triggers an opportunity attack. If the grab or maneuver exceeds the target's touch AC they can attempt to disarm their opponent: {name}'s attack roll is {attackminus4}, and the disarm maneuver is successful if it exceeds the target's opposed attack roll. If {name} wins by 5 or more they get control of the weapon, while if their foe wins by 5 or more they get a free attack against {name}. The cost is one action.",  
         // DC and rounds stunned change if the palm heel is a critical hit
         resolver: "mandisarmaction"
     },
@@ -2163,7 +2163,7 @@ window.attacks = [
 
         damageType: "none",
 
-        logOutputTemplate: "{name} attempts to grab their opponent's weapon in response to a sloppy attack (attacker rolled {touchac-5} or lower). If {attack} exceeds the target's touch AC they can attempt to disarm their opponent: {name}'s attack roll is {attackminus4}, and the disarm maneuver is successful if it exceeds the target's opposed attack roll. If {name} wins by 5 or more they get control of the weapon, while if their foe wins by 5 or more they get a free attack against {name}. The cost is one reaction.",  
+        logOutputTemplate: "{name} attempts to grab their opponent's weapon in response to a sloppy attack (attacker rolled {touchacminus5} or lower). If the grab or maneuver exceeds the target's touch AC they can attempt to disarm their opponent: {name}'s attack roll is {attackminus4}, and the disarm maneuver is successful if it exceeds the target's opposed attack roll. If {name} wins by 5 or more they get control of the weapon, while if their foe wins by 5 or more they get a free attack against {name}. The cost is one reaction.",  
         // DC and rounds stunned change if the palm heel is a critical hit
         resolver: "mandisarmreaction"
     }
@@ -2214,87 +2214,396 @@ window.kiattacks = [
     {
         id: "kiwave",
         name: "Ki Wave",
-        logoutput: ""  
-
-        {name} releases a wave of energy from their palm, inflicting {damage} damage and {knockback} knockback to foes in the area of effect unless they use a reaction to evade or make a DC {reflexDC} dexterity saving throw.
+        detonationMode: "none",
+        logoutput: "{name} releases a wave of energy from their palm, inflicting {damage} damage on all targets within the {aoe} ft cone area of effect. Supers can avoid taking damage if they use a reaction to evade using step (roll opposed *proficiency + wis*) or make a DC {reflexDC} dexterity saving throw. If a super takes more than 10% their maximum hp in damage, they must make a DC 18 constitution saving throw or be stunned for 1 round (if stunned, they are also knocked prone until their next turn or if in the air they start to fall until their next turn). Mundane foes who take *any* damage are stunned for {stunduration} rounds unless they make a DC {constitutionDC} constitution saving throw, and they are also knocked prone if they cannot make a DC {strengthordexterityDC} strength or dexterity saving throw.",
+        attackType: "ki",
+        category: "Other",
+        resolver: "kiwave",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "smallOrbKiBlast",
+        name: "Small Orb Ki Blast",
+        detonationMode: "none",
+        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage. The cost is a single action or a reaction used for an opportunity attack.",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "smallorb",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "smallOrbKiBlast_halfDetonate",
+        name: "Small Orb Ki Blast (Half Detonate)",
+        detonationMode: "half",
+        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage; then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack.",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "smallorbhalfdetonate",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+        
+    },
+    {
+        id: "smallOrbKiBlast_Detonate",
+        name: "Small Orb Ki Blast (Detonate)",
+        detonationMode: "full",
+        logoutput: "{name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack.",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "smallorbdetonate",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    
+    },
+    {
+        id: "orbKiBlast",
+        name: "Orb Ki Blast",
+        detonationMode: "none",
+        logoutput: "{name} launches a spherical ki blast: {attack} to attack for {damage} energy damage. The cost is two consecutive actions or a full round action.",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "orb",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "orbKiBlast_halfDetonate",
+        name: "Orb Ki Blast (Half Detonate)",
+        detonationMode: "half",
+        logoutput: "{name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action.",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "orbhalfdetonate",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "orbKiBlast_Detonate",
+        name: "Orb Ki Blast (Detonate)",
+        detonationMode: "full",
+        logoutput: "{name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center. {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two consecutive actions or a full round action. ",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "orbdetonate",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+  
+    },
+    {
+        id: "overchargedOrbKiBlast",
+        name: "Swollen Ki Orb (up to double ki dice)",
+        detonationMode: "full",
+        logoutput: "{name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. -- expect half of the dice are used for damage and the other half for the expanded radius (expanded radius increases the aoe)", // TO DO: Resume here
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "overchargedorb",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "orbKiBlastMelee",
+        name: "Orb Ki Blast (Melee)",
+        detonationMode: "half",
+        logoutput: "{name} uses an action to charge a ball of burning ki and then uses a second action (or completes a full round action) to attack their foe with it in melee, pushing it against them: {attack} to attack for {damage} energy damage. The orb explodes in a cone affecting only this foe, doing {damage2} fire and sonic damage and inflicting {knockback} ft of knockback. The cost is an action to charge the blast and another action to attack with it. A single full round action can also be used.",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "orbmelee",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "doubleKiBlast",
+        name: "Double Ki Blast",
+        detonationMode: "none",
+        logoutput: "{name} rapidly fires two small ki blasts: {attack1} to attack for {damage1} damage and {attack2} to attack for {damage2} energy damage. The cost is a single action or a reaction used for an opportunity attack.",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "doublekiblast",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "cometBlast",
+        name: "Comet Blast",
+        detonationMode: "none",
+        logoutput: "{name} charges a large, dense ball of burning ki which they launch at their foe with so much speed it resembles a comet with a tail: {attack} to attack for {damage} energy damage. The cost is two consecutive actions or one full round action.",
+        attackType: "ki",
+        category: "Orb Ki Blasts",
+        resolver: "cometblast",
+        criticalThreat: 20,
+        criticalMultiplier: 3
+    },
+    {
+        id: "rayKiBlast",
+        name: "Ray Ki Blast",
+        detonationMode: "none",
+        logoutput: "{name} fires a beam of concentrated energy from their fingertip: {attack} to attack for {damage} energy damage. The cost is a single action.",
+        attackType: "ki",
+        category: "Ray Ki Blasts",
+        resolver: "ray" ,
+        criticalThreat: 18,
+        criticalMultiplier: 3
+    },
+    {
+        id: "slashingRayKiBlast_twoSquares",
+        name: "Slashing Ray Ki Blast (2 squares)",
+        detonationMode: "none",
+        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in two adjacent squares. The cost is a full round action or one action to charge and a second action to attack.",
+        attackType: "ki",
+        category: "Ray Ki Blasts",
+        resolver: "slashingray_two",
+        criticalThreat: 19,
+        criticalMultiplier: 3 
+    },
+    {
+        id: "slashingRayKiBlast_threeSquares",
+        name: "Slashing Ray Ki Blast (3 squares)",
+        detonationMode: "none",
+        logoutput: "slashing ray ki blast (three squares): {name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in three adjacent squares. The cost is a full round action or one action to charge and a second action to attack.",
+        attackType: "ki",
+        category: "Ray Ki Blasts",
+        resolver: "slashingray_three",
+        criticalThreat: 19,
+        criticalMultiplier: 3
+    },
+    {
+        id: "slashingRayKiBlast_fourSquares",
+        name: "Slashing Ray Ki Blast (4 squares)",
+        detonationMode: "none",
+        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in four adjacent squares. The cost is a full round action or one action to charge and a second action to attack.",
+        attackType: "ki",
+        category: "Ray Ki Blasts",
+        resolver: "slashingray_four",
+        criticalThreat: 19,
+        criticalMultiplier: 3
+    },
+    {
+    //note: ray attacks can be overcharged up to 1.5x maximum ki dice; with special beam cannon, it's up to 2x and also special beam cannon is better at penetrating force fields and DR. Both regular ray attacks and the SBC have better criticals than most other ki blasts.
+        id: "overchargedRayAttack",
+        name: "Overcharged Ray Attack",
+        detonationMode: "none",
+        logoutput: "{name} spends {rounds} concentrating their ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the beam of energy: {attack} to attack for {damage} energy damage.",
+        attackType: "ki",
+        category: "Ray Ki Blasts",
+        resolver: "overchargedRay",
+        criticalThreat: 18,
+        criticalMultiplier: 3
+    },
+    {
+    // Only shows in the ki attack drop down menu if you have the technique 
+        id: "specialbeamcannon",
+        name: "Special Beam Cannon",
+        detonationMode: "none",
+        logoutput: "{name} brings their middle and index fingers to a point in between their eyes and focuses intently for {rounds} while they concentrate ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if struck they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the hyper-concentrated beam of energy: {attack} to attack for {damage} energy damage. The special beam cannon is doubly effective at penetrating force fields and DR compared to a normal ray attack.",
+        attackType: "ki",
+        category: "Ray Ki Blasts",
+        requiredTechnique: "specialBeamCannon",
+        resolver: "overchargedRay",
+        criticalThreat: 18,
+        criticalMultiplier: 3
+    },
+    {
+        id: "beamAttack",
+        name: "Beam Attack",
+        detonationMode: "none",
+        logoutput: "{name} charges a ball of energy and then launches a beam ki blast from it: {attack} to attack for {damage} energy damage. The beam attack can be sustained over multiple actions or rounds (continuing to do damage each time you spend an action), but you are vulnerable while doing so - you take -6 to ac and can't move, but you may be able to drift a little if flying. The cost is a full round action or one action to charge the beam ki blast and another to launch it.",
+        attackType: "ki",
+        category: "Beam Ki Blasts",
+        resolver: "beamattack",
+        criticalThreat: 19,
+        criticalMultiplier: 2
+    },
+	{
+        id: "beamAttack_sustain",
+        name: "Beam Attack (Sustain)",
+        detonationMode: "none",
+        logoutput: "{name} continues to channel energy into their beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action.",
+        attackType: "ki",
+        category: "Beam Ki Blasts",
+        resolver: "beamsustain",
+        criticalThreat: 19,
+        criticalMultiplier: 2
+    },
+    {
+        id: "beamAttack_detonate",
+        name: "Beam Attack (Detonate)",
+        detonationMode: "full",
+        logoutput: "Instead of sustaining the beam attack, {name} channels their energy into the front of the beam to detonate it in a cone AoE affecting the current target: the directed detonation deals {damage} points of fire and sonic damage and {knockback} feet of knockback. The cost is a single action",
+        attackType: "ki",
+        category: "Beam Ki Blasts",
+        resolver: "beamdetonate",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "beamAttack_immediate",
+        name: "Beam Attack (Immediate Blast)",
+        detonationMode: "none",
+        logoutput: "{name} launches a short beam attack from their palm: {attack} to attack for {damage} energy damage. This version of a beam attack is cut off quickly and so cannot be sustained. The cost is one action or a reaction used for an opportunity attack.",
+        attackType: "ki",
+        category: "Beam Ki Blasts",
+        resolver: "beamimmediate",
+        criticalThreat: 19,
+        criticalMultiplier: 2
+    },
+    {
+        id: "superBeamAttack",
+        name: "Super Beam Attack",
+        detonationMode: "none",
+        logoutput: "{name} charges a large, bright ball of energy and then launches a huge radiant beam ki blast from it: {attack} to attack for {damage} energy damage. The beam attack can be sustained over multiple actions or rounds (continuing to do damage each time you spend an action), but you are vulnerable while doing so - you take -6 to ac and can't move, but you may be able to drift a little if flying. The cost is a full round action or one action to charge the beam ki blast and another to launch it.",
+        attackType: "ki",
+        category: "Beam Ki Blasts",
+        requiredTechnique: "superBeamAttack",
+        resolver: "superbeam",
+        criticalThreat: 19,
+        criticalMultiplier: 2
+    },
+    {
+        id: "superBeamAttack_Sustain",
+        name: "Super Beam Attack (Sustain)",
+        detonationMode: "none",
+        logoutput: "{name} continues to channel energy into their super beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action.",
+        attackType: "ki",
+        category: "Beam Ki Blasts",
+        requiredTechnique: "superBeamAttack",
+        resolver: "superbeamsustain",
+        criticalThreat: 19,
+        criticalMultiplier: 2
+    },
+    {
+        id: "superBeamAttack_Detonate",
+        name: "Super Beam Attack (Detonate)",
+        detonationMode: "full",
+        logoutput: "Instead of sustaining the super beam attack, {name} channels their energy into the front of the beam to detonate it in a cone AoE affecting the current target: the directed detonation deals {damage} points of fire and sonic damage and {knockback} feet of knockback. The cost is a single action.",
+        attackType: "ki",
+        category: "Beam Ki Blasts",
+        requiredTechnique: "superBeamAttack",
+        resolver: "superbeamdetonate",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "diskKiBlast",
+        name: "Disk Ki Blast",
+        detonationMode: "none",
+        logoutput: "{name} shapes their ki into a spinning disk of energy and then launches it at their target: {attack} to attack for {damage} slashing and/or energy damage. The cost is a full round action or one action to shape the disk and a second one to launch it. ___________also code for if it's a critical can lose a limb", // TO DO: Resume here
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "diskKiBlast",
+        resolver: "disk",
+        criticalThreat: 19,
+        criticalMultiplier: 3
+    },
+    {
+        id: "superKiBlastVolley",
+        name: "Super Ki Blast Volley",
+        detonationMode: "none",
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have", // TO DO: Resume here
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "superKiBlastVolley",
+        resolver: "supervolley",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    
+    },
+    {
+        id: "superKiBlastVolley",
+        name: "Super Ki Volley (2 dice per blast)",
+        detonationMode: "none",
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have", // TO DO: Resume here
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "superKiBlastVolley",
+        resolver: "supervolley2",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    
+    },
+    {
+        id: "superKiBlastVolley",
+        name: "Super Ki Volley (3 dice per blast)",
+        detonationMode: "none",
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have", // TO DO: Resume here
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "superKiBlastVolley",
+        resolver: "supervolley3",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "radiantKiBlast_Orb",
+        name: "Radiant Ki Blast (Orb)",
+        detonationMode: "none",
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it.",
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "radiantKiBlast",
+        resolver: "radiant",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "radiantKiBlast_Ray",
+        name: "Radiant Ki Blast (Ray)",
+        detonationMode: "none",
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it." // TO DO: Resume here, rewrite
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "radiantKiBlast",
+        resolver: "radiantRay",
+        criticalThreat: 18,
+        criticalMultiplier: 3
+    },
+    {
+        id: "radiantKiBlast_Beam",
+        name: "Radiant Ki Blast (Beam)",
+        detonationMode: "none",
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it." // TO DO: Resume here, rewrite
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "radiantKiBlast",
+        resolver: "radiantBeam",
+        criticalThreat: 19,
+        criticalMultiplier: 2
+    },
+    {
+        id: "deathBall",
+        name: "Death Ball",
+        detonationMode: "none",
+        logoutput: "{name} charges an orb of black crackling necrotic energy and launches it at their target: {attack} to attack for {damage} points of necrotic damage. This attack can be dodged or deflected but not blocked with the ki force field (unless the target has Divine Magic proficiency).If hit by it, the target must make a DC 15 constitution or wisdom saving throw or become demoralized and take a -4 penalty to their proficiency bonus (which can become negative) and ac for {demoralizedduration} rounds. You must wait {cooldownrounds} rounds before using this attack again. The cost is a full round action or one action to charge the orb and another to attack with it.",
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "deathBallKiBlast",
+        resolver: "deathball",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "solarFlare",
+        name: "Solar Flare",
+        detonationMode: "none",
+        logoutput: "{name} generates a flash of bright light that can temporarily blind all opponents within a {coneaoe} ft cone AoE unless they hide their eyes or have special optical protection. Roll insight against deception when using this (+6 to deception if the opponent has never seen this technique before). If the foe loses the opposed roll, they are blinded for 1d4 + {wis} rounds (-6 ac and proficiency bonus, can't see). If a target has psychic perception, this only applies a penalty of -3 to proficiency bonus and ac for 1d4 + {wis} rounds. If you have used this against your foe before, they gain a +6 bonus to their insight check. Only useable {1 + wis} times per day.",
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "solarFlareKiAttack",
+        resolver: "solarflare"
+    },
+    {
+        id: "triBeamCannon",
+        name: "Tri Beam Cannon",
+        detonationMode: "none",
+        logoutput: "{name} ________________", // TO DO: Resume here, finish writing this
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "triBeamCannon",
+        resolver: "tribeam",
+        criticalThreat: 20,
+        criticalMultiplier: 2
     }
-    
-    small orb ki blast: {name} fires a small ki blast: {attack} to attack for {damage} energy damage. The cost is a single action or reaction used for an opportunity attack.
-    
-    small orb ki blast (detonate half): {name} fires a small ki blast: {attack} to attack for {damage} energy damage; then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack.
-        * technically the knockback depends on whether it's a z fighter or a sage or an arcane mystic ... don't forget to factor class into damage also. ***still should consider including that bit about terrain maps at 50 ft or 100 ft grid scale***
-   
-    small orb ki blast (detonate): {name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack.
-	
-    orb ki blast (detonate half): {name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action.
-	
-    orb ki blast (detonate): {name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. 
-	
-    overcharged ki orb (up to double ki dice): {name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if struck they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. -- expect half of the dice are used for damage and the other half for the expanded radius
-    
-    orb ki blast (melee): {name} uses an action to charge a ball of burning ki and then uses a second action (or completes a full round action) to attack their foe with it in melee, pushing it against them: {attack} to attack for {damage} energy damage. The orb explodes in a cone affecting only this foe, doing {damage2} fire and sonic damage and inflicting {knockback} ft of knockback. The cost is an action to charge the blast and another action to attack with it. A single full round action can also be used.
-	
-    double ki blast (rapid shot): {name} rapidly fires two small ki blasts: {attack1} to attack for {damage1} damage and {attack2} to attack for {damage2} energy damage. The cost is a single action or a reaction used for an opportunity attack.
-	
-    comet blast: {name} charges a large, dense ball of burning ki which they launch at their foe with so much speed it resembles a comet with a tail: {attack} to attack for {damage} energy damage. The cost is two consecutive actions or one full round action.
-
-    ray ki blast: {name} fires a beam of concentrated energy from their fingertip: {attack} to attack for {damage} energy damage. The cost is a single action. 
-	
-    slashing ray ki blast (two squares): {name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in two adjacent squares. The cost is a full round action or one action to charge and a second action to attack.
-	
-    slashing ray ki blast (three squares): {name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in three adjacent squares. The cost is a full round action or one action to charge and a second action to attack.
-	
-    slashing ray ki blast (four squares): {name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in four adjacent squares. The cost is a full round action or one action to charge and a second action to attack.
-	
-    -- note: ray attacks can be overcharged up to 1.5x maximum ki dice; with special beam cannon, it's up to 2x and also special beam cannon is better at penetrating force fields and DR. Both regular ray attacks and the SBC have better criticals than most other ki blasts.
-    overcharged ray attack: {name} spends {rounds} concentrating their ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if struck they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the beam of energy: {attack} to attack for {damage} energy damage.
-    
-    special beam cannon (special technique filter): {name} brings their middle and index fingers to a point in between their eyes and focuses intently for {rounds} while they concentrate ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if struck they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the hyper-concentrated beam of energy: {attack} to attack for {damage} energy damage. The special beam cannon is doubly effective at penetrating force fields and DR compared to a normal ray attack.
-    
-    beam attack: {name} charges a ball of energy and then launches a beam ki blast from it: {attack} to attack for {damage} energy damage. The beam attack can be sustained over multiple actions or rounds (continuing to do damage each time you spend an action), but you are vulnerable while doing so - you take -6 to ac and can't move, but you may be able to drift a little if flying. The cost is a full round action or one action to charge the beam ki blast and another to launch it.
-	
-    beam attack (sustain): {name} continues to channel energy into their beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action.
-    
-    beam attack (detonate): Instead of sustaining the beam attack, {name} channels their energy into the front of the beam to detonate it in a cone AoE affecting the current target: the directed detonation deals {damage} points of fire and sonic damage and {knockback} feet of knockback. The cost is a single action
-
-	beam attack (immediate blast): {name} launches a short beam attack from their palm: {attack} to attack for {damage} energy damage. This version of a beam attack is cut off quickly and so cannot be sustained. The cost is one action or a reaction used for an opportunity attack. 
-	
-    super beam attack (special technique filter): {name} charges a large, bright ball of energy and then launches a huge radiant beam ki blast from it: {attack} to attack for {damage} energy damage. The beam attack can be sustained over multiple actions or rounds (continuing to do damage each time you spend an action), but you are vulnerable while doing so - you take -6 to ac and can't move, but you may be able to drift a little if flying. The cost is a full round action or one action to charge the beam ki blast and another to launch it.
-	
-    super beam attack (sustain) (special technique filter): {name} continues to channel energy into their super beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action.
-
-    super beam attack (detonate) (special technique filter): Instead of sustaining the super beam attack, {name} channels their energy into the front of the beam to detonate it in a cone AoE affecting the current target: the directed detonation deals {damage} points of fire and sonic damage and {knockback} feet of knockback. The cost is a single action.
-
-    disk ki blast (special technique filter): {name} shapes their ki into a spinning disk of energy and then launches it at their target: {attack} to attack for {damage} slashing and/or energy damage. The cost is a full round action or one action to shape the disk and a second one to launch it. ___________also code for if it's a critical can lose a limb
-
-	super ki blast volley (special technique filter): {name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have
-
-	radiant ki blast (special technique filter): {name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it.
-
-	death ball (special technique filter): {name} charges an orb of black crackling necrotic energy and launches it at their target: {attack} to attack for {damage} points of necrotic damage. This attack can be dodged or deflected but not blocked with the ki force field (unless the target has Divine Magic proficiency).If hit by it, the target must make a DC 15 constitution or wisdom saving throw or become demoralized and take a -4 penalty to their proficiency bonus (which can become negative) and ac for {demoralizedduration} rounds. You must wait {cooldownrounds} rounds before using this attack again. The cost is a full round action or one action to charge the orb and another to attack with it.
-
-	solar flare (special technique filter): {name} generates a flash of bright light that can temporarily blind all opponents within a {coneaoe} ft cone AoE unless they hide their eyes or have special optical protection. Roll insight against deception when using this (+6 to deception if the opponent has never seen this technique before). If the foe loses the opposed roll, they are blinded for 1d4 + {wis} rounds (-6 ac and proficiency bonus, can't see). If a target has psychic perception, this only applies a penalty of -3 to proficiency bonus and ac for 1d4 + {wis} rounds. If you have used this against your foe before, they gain a +6 bonus to their insight check. Only useable {1 + wis} times per day.
-
-{
-    id: "orbkiblast",
-    name: "Orb Ki Blast",
-    attackType: "ki",
-    category: "Orb Ki Blasts",
-    resolver: "orb"
-}
-
-{
-    id: "specialbeamcannon",
-    name: "Special Beam Cannon",
-    attackType: "ki",
-    category: "Ray Ki Blasts",
-
-    requiredTechnique: "specialBeamCannon",
-
-    resolver: "specialbeamcannon"
-}
-
-
 ];
 
 /**
@@ -3149,7 +3458,7 @@ window.items = [
         id: "saiyanArmorGrunt",
         name: "Saiyan Armor (Grunt)",
         category: "Armor",
-        equipmentSlot: "armor",
+        equipmentSlot: "body",
 
         description: "This is high tech armor for supers made with alien super science. It is highly flexible but capable of deflecting attacks or absorbing damage. This mass produced version isn't as effective as the more expensive version used by elites.",
 
@@ -3163,7 +3472,7 @@ window.items = [
         id: "saiyanArmorElite",
         name: "Saiyan Armor (Elite)",
         category: "Armor",
-        equipmentSlot: "armor",
+        equipmentSlot: "body",
 
         description: "This is high tech armor for supers made with alien super science. It is highly flexible but capable of deflecting attacks or absorbing damage. This expensive version used by elites can absorb more damage than the mass produced version.",
 
@@ -3206,7 +3515,16 @@ window.items = [
         id: "forceFieldBelt",
         name: "Force Field Belt",
         category: "Belt",
-        equipmentSlot: "body",
+        equipmentSlot: "belt",
+
+        forceField: {
+            absorptionPerHit: 10,
+            maxCapacity: 100,
+            protectedAgainst: [
+                "energyWeapon",
+                "kiBlast"
+            ]
+        },
 
         description: "The force field generated by this belt can absorb up to 10 points of damage per hit from energy weapons or ki blasts; it can sustain a total of 100 points of damage before being depleted. It has no effect against firearms, primitive projectile weapons, thrown weapons, or melee attacks.",
 
@@ -3223,9 +3541,9 @@ window.items = [
         description: "This super science implant increases the user's intelligence and willpower but has the drawback that prolonged use can be slightly taxing on the user.",
 
          bonuses: {
-            intelligenceBonus: 2,
-            wisdomBonus: 2,
-            constitutionPenalty: -1
+            intelligence: 2,
+            wisdom: 2,
+            constitution: -1
         }   
     },
     {
@@ -3244,7 +3562,12 @@ window.items = [
            { type: "rangedAttackBonus", value: 2 },
            { type: "rangedCriticalThreatBonus", value: 1 },
            { type: "temporaryHP", value: 15 }
-        ]    
+        ],
+        
+        onExpire: 
+        [
+            { type: "hpDamage", value: 5 }
+        ]
     },
     {
         id: "steelSword",
@@ -3253,6 +3576,12 @@ window.items = [
         equipmentSlot: "mainHand",
 
         damageType: "slashing or piercing",
+
+        weaponProperties: {
+            damageResistance: 10,
+            maxHP: 30,
+            drPenetrationMultiplier: 1
+        }
 
         description: "This is an ordinary double-edged sword made from stainless steel. It has DR 10 and 30 hit points. Attacks with a melee weapon against an unarmed opponent have advantage, but a weapon can be sundered or its wielder disarmed.",
 
@@ -3267,6 +3596,12 @@ window.items = [
         equipmentSlot: "mainHand",
 
         damageType: "slashing or piercing",
+
+        weaponProperties: {
+            damageResistance: 30,
+            maxHP: 50,
+            drPenetrationMultiplier: 2
+        }
 
         description: "This is double-edged sword made using Capsule Corporation super science and exotic materials. It has DR 30 and 50 hit points. Because of its hardness and keen edge each point of damage counts twice for penetrating damage resistance, but this doesn't stack with the level 4 DR Penetration ability that supers get. Attacks with a melee weapon against an unarmed opponent have advantage, but a weapon can be sundered or its wielder disarmed.",
 
@@ -3329,7 +3664,7 @@ window.items = [
         effects: [
             {
                 type: "attributeBonus",
-                attribute: "cunning",
+                attribute: "intelligence",
                 value: 4
             }
         ]
