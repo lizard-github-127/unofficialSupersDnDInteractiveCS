@@ -31,10 +31,13 @@
         <input id="characterRace" type="text" placeholder="Human">
       </label>
 
-      <label>Class
-        <input id="characterClass" type="text" placeholder="Z Fighter">
-      </label>
-      <!-- Should be a drop down list containing Z Fighter, Sage, and eventually Arcane Mystic --> 
+      <label for="characterClass">Class</label>
+
+      <select id="characterClass">
+        <option value="ZFighter">Z Fighter</option>
+        <option value="Sage">Sage</option>
+        <option value="ArcaneMystic">Arcane Mystic</option>
+      </select>
 
       <label>Level
         <input id="characterLevel" type="number" value="1" min="1" max="30">
@@ -212,7 +215,7 @@
        class="race-bonus"
        data-stat="strength"
        type="number"
-       value="2"
+       value="0"
        readonly
       >
 
@@ -221,20 +224,20 @@
       <input
        id="strBonus"
        type="number"
-       value="4"
+       value="0"
        readonly
       >
 
       <span>=</span>
 
       <input
-       id="actualstrength"
+       id="actualStrength"
        type="number"
-       value="16"
+       value="10"
        readonly
       >
 
-      <span id="strMod">(+3)</span>
+      <span id="strengthModifier">+0</span>
 
 </div>
 
@@ -256,7 +259,7 @@
         class="race-bonus"
         data-stat="dexterity"
         type="number"
-        value="2"
+        value="0"
         readonly
       >
 
@@ -265,20 +268,20 @@
       <input
         id="dexBonus"
         type="number"
-        value="4"
+        value="0"
         readonly
       >
 
       <span>=</span>
 
       <input
-        id="actualdexterity"
+        id="actualDexterity"
         type="number"
-        value="16"
+        value="10"
         readonly
       >
 
-     <span id="dexMod">(+3)</span>
+     <span id="dexterityModifier">+0</span>
 
 </div>
 
@@ -300,7 +303,7 @@
        class="race-bonus"
        data-stat="constitution"
        type="number"
-       value="2"
+       value="0"
        readonly
      >
 
@@ -309,20 +312,20 @@
      <input
        id="conBonus"
        type="number"
-       value="4"
+       value="0"
        readonly
       >
 
      <span>=</span>
 
      <input
-       id="actualconstitution"
+       id="actualConstitution"
        type="number"
-       value="16"
+       value="10"
        readonly
      >
 
-     <span id="conMod">(+3)</span>
+     <span id="constitutionModifier">+0</span>
 
 </div>
 
@@ -344,7 +347,7 @@
        class="race-bonus"
        data-stat="intelligence"
        type="number"
-       value="2"
+       value="0"
        readonly
       >
 
@@ -353,20 +356,20 @@
       <input
         id="intBonus"
         type="number"
-        value="4"
+        value="0"
         readonly
       >
 
       <span>=</span>
 
       <input
-        id="actualintelligence"
+        id="actualIntelligence"
         type="number"
-        value="16"
+        value="10"
         readonly
       >
 
-      <span id="intMod">(+3)</span>
+      <span id="intelligenceModifier">+0</span>
 
 </div>
 
@@ -388,7 +391,7 @@
        class="race-bonus"
        data-stat="wisdom"
        type="number"
-       value="2"
+       value="0"
        readonly
      >
 
@@ -397,20 +400,20 @@
      <input
        id="wisBonus"
        type="number"
-       value="4"
+       value="0"
        readonly
      >
 
     <span>=</span>
 
      <input
-       id="actualwisdom"
+       id="actualWisdom"
        type="number"
        value="16"
        readonly
      >
 
-    <span id="wisMod">(+3)</span>
+    <span id="wisdomModifier">+0</span>
 
 </div>
 
@@ -432,7 +435,7 @@
        class="race-bonus"
        data-stat="charisma"
        type="number"
-       value="2"
+       value="0"
        readonly
      >
 
@@ -441,20 +444,20 @@
      <input
        id="chaBonus"
        type="number"
-       value="4"
+       value="0"
        readonly
      >
 
     <span>=</span>
 
     <input
-      id="actualcharisma"
+      id="actualCharisma"
       type="number"
-      value="16"
+      value="0"
       readonly
      >
 
-    <span id="chaMod">(+3)</span>
+    <span id="charismaModifier">+0</span>
 
     </div>
 
@@ -624,7 +627,7 @@
      <!-- ki attacks section, use the thing where i get option groups -->
      <div class="kiattacksbutton-section">
      <label>Channel Ki into a
-       <select id="kiattackList">
+       <select id="kiAttackSelect">
          <option value="str">Ki blast (orb)</option>
          <option value="dex">Beam attack</option>
          <option value="con">Beam attack (sustain)</option>
@@ -645,7 +648,7 @@
     <!-- elemental attacks section -->
     <div class="elementalattacksbutton-section">
       <label>Channel the Elements into a
-        <select id="elementalattackList">
+        <select id="elementalAttackSelect">
           <option value="str">Stream of Fire</option>
           <option value="dex">Bolt of Lightning</option>
           <option value="con">Ball of Plasma</option>
@@ -744,6 +747,24 @@
       <!-- above is the left div; on the right put buttons like charge ki, use reaction, step, boost, beam contest, and maybe others -->
       </div>
       </div>
+      <div class="special-conditions">
+        <h3>Special Conditions</h3>
+
+        <label>
+            <input type="checkbox" id="rootedToEarth">
+            Rooted to the Earth
+        </label>
+
+        <label>
+            <input type="checkbox" id="homingKiBlast">
+            Homing Ki Blast
+        </label>
+
+        <label>
+            <input type="checkbox" id="improvedHomingAttack">
+            Improved Homing Attack
+        </label>
+    </div>
     </section>
 
 
@@ -817,13 +838,7 @@
 <!-- section for background, feats and class features (including ability upgrades, +1 to an attribute), skills (lets you add custom skills in addition to the default ones; keeps track of the values and which ones you are proficient with), techniques (these may add extra options for the attack button), transformations (these add options for the transformation button) -->
 
 <section class="abilities-section">
-<!--
-<input id="emptyAbilitySlots" type="number" value="0" readonly>
--->
-<input id="strengthModifier" readonly>
-<input id="dexterityModifier" readonly>
-<input id="constitutionModifier" readonly>
-<input id="proficiencyBonus" type="number" value="2">
+
     <header class="abilities-header">
         <div>
             <h2>Abilities</h2>
@@ -835,7 +850,7 @@
 
         <div class="ability-slot-summary">
             <span>Available Slots</span>
-            <strong>2</strong> <!-- number goes here -->
+            <strong id="emptyAbilitySlots">0</strong>
         </div>
     </header>
 
@@ -895,6 +910,7 @@
             <div class="ability-list">
 
                 <!-- Automatic class feature -->
+                <template id="classFeatureTemplate">
                 <article class="ability-entry automatic-entry">
                     <div class="ability-entry-header">
                         <div>
@@ -932,6 +948,7 @@ Conditioning I grants one restricted upgrade slot. The character may select +1 S
                         </label>
                     </div>
                 </article>
+                </template>
 
             </div>
         </section>
@@ -1096,7 +1113,7 @@ Conditioning I grants one restricted upgrade slot. The character may select +1 S
                                 View
                             </button>
 
-                            <button type="button" class="secondary-button">
+                            <button type="button" class="secondary-button change-ability">
                                 Change
                             </button>
 
@@ -1140,6 +1157,7 @@ The selected ability's description will appear here.
                     </div>
                 </article>
 
+        <template id="bonusSlotTemplate">        
         <article class="ability-entry">
         <div class="ability-entry-header">
                         <div>
@@ -1154,7 +1172,7 @@ The selected ability's description will appear here.
 
 	<div class="ability-slot-controls">
                         <label>
-                            Selected Upgrade
+                            Selected Ability
                             <select>
                                 <option value="">
                                     Choose an upgrade...
@@ -1177,11 +1195,11 @@ The selected ability's description will appear here.
                         </label>
 
                         <div class="entry-buttons">
-                            <button type="button" class="secondary-button">
+                            <button type="button" class="secondary-button view-ability">
                                 View
                             </button>
 
-                            <button type="button" class="primary-button">
+                            <button type="button" class="primary-button add-ability">
                                 Add
                             </button>
                         </div>
@@ -1194,6 +1212,7 @@ The selected ability's description will appear here.
                         </textarea>
                     </label>
                 </article>
+            </template>
             </div>
         </section>
 
@@ -1211,13 +1230,14 @@ The selected ability's description will appear here.
                     </p>
                 </div>
 
-                <button type="button" class="primary-button">
+                <button id="addCustomSkill" type="button" class="primary-button">
                     Add Custom Skill
                 </button>
 
             </div>
 
 <div id="skillList">
+<template id="skillTemplate">    
 <div class="skill-entry">
 
     <div class="skill-heading">
@@ -1257,6 +1277,7 @@ The selected ability's description will appear here.
     </p>
 
 </div>
+</template>
 </div>
 
         </section>

@@ -2,18 +2,14 @@
 
 window.abilities = [
     {
+        // TO DO: Resume here, change effects for abilities not including the ones i already did
         id: "chin",
         name: "Chin",
         category: "Feats and Upgrades",
         description: "Thanks to sparring a lot you are more resistant to being knocked out. Get a +2 bonus to strength saving throws to avoid being knocked out but at the cost of -1 to intelligence. You can take this a second time for an additional +1 bonus to the saving throw and -1 to intelligence. After that excessive sparring can still damage your brain but will not help you resist being knocked out.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "counterpuncher",
@@ -22,12 +18,7 @@ window.abilities = [
         description: "Requires at least 13 dexterity and being as tall or taller than your opponent and only applicable for martial artists/monks or those with the brawler feat (or boxers). When you get off a counterattack with an unarmed strike against an unarmed opponent, it has advantage.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "brawler",
@@ -36,12 +27,7 @@ window.abilities = [
         description: "Gain unarmed strike proficiency for non-martial artists and non-monks. Base damage is 1d4-1 and you add str modifier to damage. Only martial arts specialists can use dexterity instead of strength for the attack roll. Without this feat non-supers or non-martial artists/monks do not get their proficiency bonus when using unarmed strikes.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "wrestlergrappler",
@@ -50,12 +36,7 @@ window.abilities = [
         description: "Gain grappling proficiency for non-martial artists and non-monks (uses strength). Your melee touch attack to initiate a grapple benefits from your proficiency bonus and your strength, and grapple checks also benefit from your proficiency bonus. Resisting a grapple is possible with athletics or acrobatics. You can put someone to sleep with three consecutive successful grapple checks. You can do a takedown to initiate a grapple which triggers an opportunity attack, but the opportunity attack has disadvantage if you have this feat.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "jiujitsuexpert",
@@ -64,12 +45,7 @@ window.abilities = [
         description: "Requires at least intelligence or dexterity 13. When grappling, you can force an opponent to submit or damage a joint with two consecutive successful grapple checks (see grappling in the martial artist class description for more information). If you grab an opponent as part of a reaction to an attack that misses your touch ac by 5 or more, you can throw them to the ground (requires winning an opposed attack roll) and they take 1d6 + str damage and are rendered prone unless they make a successful DC 15 acrobatics check. If you grab an opponent who attacked you with a melee weapon, you can disarm them (requires winning an opposed attack roll with the defender at -4) or throw them (requires winning an opposed attack roll) and then disable an arm or wrist (requires winning an opposed attack roll at -4). If already proficient in Jiu Jitsu (i.e. martial artist or monk class), this feat gives you a +4 to all Jiu Jitsu related checks.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "fortuneteller",
@@ -78,12 +54,9 @@ window.abilities = [
         description: "Requires witch or channeler class level 3 or higher, divination skill proficiency, and at least wisdom 13 or higher. You can choose to take 10 when using the divination skill.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        stateKey: "featFortuneTeller",
+        stateValue: true,
+        effects: []
     },
     {
         id: "extraeffort",
@@ -92,12 +65,7 @@ window.abilities = [
         description: "Requires at least wisdom 13 and constitution 13. You can get a bonus to any roll involving intense physical or psychic effort, such a strength check or a beam contest. Make a constitution or wisdom saving throw prior to rolling: DC 10 to gain +1 to the roll but lose 2 hp, DC 12 to gain +2 to the roll but lose 4 hp; DC 15 to gain +3 to the roll but lose 6 hp. For supers, the hp damage is doubled since powers don't protect against damage of this type and supers get extra hp per level. If you fail the saving throw, you lose the hit points and don't get any bonus to your roll. You can use this ability once per day plus an additional number of uses equal to the higher of your wisdom and constitution modifiers (before adjusting for active transformations). You can't use this with super beam attack to get more than a +3 to a beam contest roll.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "strengthupgrade",
@@ -105,13 +73,16 @@ window.abilities = [
         category: "Feats and Upgrades",
         description: "Get a permanent +1 upgrade to your strength attribute.",
         levelRequirement: 3,
-        prerequisites: [],
-        effects:
-        {
-            type: "attributeBonus",
-            attribute: "strength",
-            value: 1
-        }
+        prerequisites: [],   
+        stateKey: "upgradesStrength",
+        stateValue: 1,
+        effects: [
+            {
+                type: "attributeBonus",
+                attribute: "strength",
+                value: 1
+            }
+        ]
     },
     {
         id: "dexterityupgrade",
@@ -120,12 +91,13 @@ window.abilities = [
         description: "Get a permanent +1 upgrade to your dexterity attribute.",
         levelRequirement: 3,
         prerequisites: [],
-        effects:
-        {
-            type: "attributeBonus",
-            attribute: "dexterity",
-            value: 1
-        }
+        effects: [
+            {
+                type: "attributeBonus",
+                attribute: "dexterity",
+                value: 1
+            }
+        ]
     },
     {
         id: "constitutionupgrade",
@@ -134,12 +106,13 @@ window.abilities = [
         description: "Get a permanent +1 upgrade to your constitution attribute.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "attributeBonus",
-            attribute: "constitution",
-            value: 1
-        }
+        effects: [
+            {
+                type: "attributeBonus",
+                attribute: "constitution",
+                value: 1
+            }
+        ]
     },
     {
         id: "intelligenceupgrade",
@@ -148,12 +121,13 @@ window.abilities = [
         description: "Get a permanent +1 upgrade to your intelligence attribute.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: 
-        {
-            type: "attributeBonus",
-            attribute: "intelligence",
-            value: 1
-        }
+        effects: [
+            {
+                type: "attributeBonus",
+                attribute: "intelligence",
+                value: 1
+            }
+        ]    
     },
     {
         id: "wisdomupgrade",
@@ -162,12 +136,13 @@ window.abilities = [
         description: "Get a permanent +1 upgrade to your wisdom attribute.",
         levelRequirement: 1,
         prerequisites: [],
-        effects:
-        {
-            type: "attributeBonus",
-            attribute: "wisdom",
-            value: 1
-        }
+        effects: [
+            {
+                type: "attributeBonus",
+                attribute: "wisdom",
+                value: 1
+            }
+        ]
     },
     {
         id: "charismaupgrade",
@@ -176,12 +151,13 @@ window.abilities = [
         description: "Get a permanent +1 upgrade to your charisma attribute.",
         levelRequirement: 3,
         prerequisites: [],
-        effects:
-        {
-            type: "attributeBonus",
-            attribute: "charisma",
-            value: 1
-        }
+        effects: [
+            {
+                type: "attributeBonus",
+                attribute: "charisma",
+                value: 1
+            }
+        ]
     },
     {
         id: "learntwoskills",
@@ -198,46 +174,315 @@ window.abilities = [
         }
     },
     {
-        id: "athlete",
-        name: "Athlete",
+        id: "athlete_brawler",
+        name: "Athlete (Boxer)",
         category: "Backgrounds",
-        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses.",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (Boxer) grants Brawler skill proficiency and a +1 strength bonus.",
         levelRequirement: 1,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "bonusFeat",
+                skillId: "brawler"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "strength",
+                value: 1
+            }
+        ]
+    },
+    {
+        id: "athlete_wreslter",
+        name: "Athlete (Wrestler)",
+        category: "Backgrounds",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (Wrestler) grants Wrestler/Grappler skill proficiency and a +1 strength bonus.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "bonusFeat",
+                skillId: "wrestler_grappler"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "strength",
+                value: 1
+            }
+        ]
+    },
+    {
+        id: "athlete_mma",
+        name: "Athlete (MMA)",
+        category: "Backgrounds",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (MMA) grants the Wrestler/Grappler and Brawler skill proficiencies.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [ 
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "bonusFeat",
+                skillId: "wrestler_grappler"
+            },
+            {
+                type: "bonusFeat",
+                skillId: "brawler"
+            }
+        ]
+    },
+    {
+        id: "athlete_strong",
+        name: "Athlete (Strong)",
+        category: "Backgrounds",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (Strong) grants +2 strength.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "strength",
+                value: 2
+            }
+        ]
+    },
+    {
+        id: "athlete_quick",
+        name: "Athlete (Quick)",
+        category: "Backgrounds",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (Quick) grants +2 dexterity.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [ 
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "dexterity",
+                value: 2
+            }
+        ]
+    },
+    {
+        id: "athlete_endurance",
+        name: "Athlete (Endurance)",
+        category: "Backgrounds",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (Endurance) grants +2 constitution.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "constitution",
+                value: 2
+            }
+        ]
+    },
+    {
+        id: "athlete_tough",
+        name: "Athlete (Tough)",
+        category: "Backgrounds",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (Tough) grants +1 strength and +1 constitution.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "strength",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "constitution",
+                value: 1
+            }
+        ]
+    },
+    {
+        id: "athlete_powerful",
+        name: "Athlete (Powerful)",
+        category: "Backgrounds",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (Powerful) grants +1 strength and +1 dexterity.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "strength",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "dexterity",
+                value: 1
+            }
+        ]
+    },
+    {
+        id: "athlete_balanced",
+        name: "Athlete (Fitness Freak)",
+        category: "Backgrounds",
+        description: "Get athletics proficiency. You get +1 to a physical attribute and can take an athletics related feat such as brawler or wrestler/ grappler. You can get one attribute bonus and one feat, two feats, or two attribute bonuses. Athlete (Fitness Freak) grants +1 constitution and +1 dexterity.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "athletics"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "constitution",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "dexterity",
+                value: 1
+            }
+        ]
     },
     {
         id: "academic",
-        name: "Academic",
+        name: "Academic (Scientist)",
         category: "Backgrounds",
         description: "Get knowledge: general/college educated plus one other related knowledge skill of your choice (such as knowledge: science or knowledge: history and current events – no esoteric knowledge skills like knowledge: metaphysics), add +1 to intelligence and wisdom.",
         levelRequirement: 1,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "knowledge_general_college_educated"
+            },
+            {
+                type: "skillProficiency",
+                skillId: "knowledge_science"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "intelligence",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "wisdom",
+                value: 1
+            }
+        ]
     },
     {
-        id: "musician",
-        name: "Musician",
+        id: "academic",
+        name: "Academic (Historian)",
         category: "Backgrounds",
-        description: "Get perform skill proficiency for a number of instruments up to your intelligence modifier, get +1 charisma and +1 intelligence. Your formal background in music and early training give you a +2 synergy bonus to persuasion or deception checks as well as perform checks.",
+        description: "Get knowledge: general/college educated plus one other related knowledge skill of your choice (such as knowledge: science or knowledge: history and current events – no esoteric knowledge skills like knowledge: metaphysics), add +1 to intelligence and wisdom.",
         levelRequirement: 1,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "knowledge_general_college_educated"
+            },
+            {
+                type: "skillProficiency",
+                skillId: "knowledge_history_current_events"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "intelligence",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "wisdom",
+                value: 1
+            }
+        ]
+    },
+    {
+        id: "musician_classical",
+        name: "Musician (Classical)",
+        category: "Backgrounds",
+        description: "Get perform skill proficiency for a number of instruments up to your intelligence modifier, get +1 charisma and +1 intelligence. Your formal background in music and early training give you a +2 synergy bonus to persuasion or deception checks as well as perform checks. Classical musicians get +2 to persuasion skill checks.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "perform_music"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "charisma",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "intelligence",
+                value: 1
+            },
+            {
+                type: "skillBonus",
+                skillId: "persuasion",
+                value: 2
+            }
+        ]
+    },
+    {
+        id: "musician_rock",
+        name: "Musician (Rock Music)",
+        category: "Backgrounds",
+        description: "Get perform skill proficiency for a number of instruments up to your intelligence modifier, get +1 charisma and +1 intelligence. Your formal background in music and early training give you a +2 synergy bonus to persuasion or deception checks as well as perform checks. Rock musicians are apparently devious and get a +2 to deception skill checks.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [  
+            {
+                type: "skillProficiency",
+                skillId: "perform_music"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "charisma",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "intelligence",
+                value: 1
+            },
+            {
+                type: "skillBonus",
+                skillId: "deception",
+                value: 2
+            }
+        ]
     },
     {
         id: "raisedinthewilderness",
@@ -246,26 +491,76 @@ window.abilities = [
         description: "Gain survival and knowledge: nature proficiency. Get a +1 to constitution and a + 1 to wisdom. You were raised by strong, independent parents outside of any village or town and far away from any cities.",
         levelRequirement: 1,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: [
+            {
+                type: "attributeBonus",
+                attribute: "constitution",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "wisdom",
+                value: 1
+            },
+            {
+                type: "skillProficiency",
+                skill: "survival"
+            },
+            {
+                type: "skillProficiency",
+                skill: "knowledge_nature"
+            }
+        ]
     },
     {
-        id: "blackbelt",
-        name: "Black Belt",
+        id: "blackbelt_karate",
+        name: "Black Belt (Karate)",
         category: "Backgrounds",
         description: "Get acrobatics proficiency and +1 to dexterity. Get unarmed strike or grappling proficiency, or a synergy bonus when using your specialty of choice (+1 to attack and damage for striking or +2 to grapple checks for grappling) if you already get proficiency from your class.",
         levelRequirement: 1,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: [
+            {
+                type: "skillProficiency",
+                skill: "acrobatics"
+            },
+            {
+                type: "meleeAttackBonus",
+                value: 1
+            },
+            {
+                type: "meleeDamageBonus",
+                value: 1
+            },
+            {
+                type: "attributeBonus",
+                attribute: "dexterity",
+                value: 1
+            }
+        ]
+    },
+    {
+        id: "blackbelt_jiujitsu",
+        name: "Black Belt (Jiu Jitsu)",
+        category: "Backgrounds",
+        description: "Get acrobatics proficiency and +1 to dexterity. Get unarmed strike or grappling proficiency, or a synergy bonus when using your specialty of choice (+1 to attack and damage for striking or +2 to grapple checks for grappling) if you already get proficiency from your class.",
+        levelRequirement: 1,
+        prerequisites: [],
+        effects: [
+            {
+                type: "skillProficiency",
+                skill: "acrobatics"
+            },
+            {
+                type: "grapplingBonus", // should apply to disarm or throw attempts as well
+                value: 2
+            },
+            {
+                type: "attributeBonus",
+                attribute: "dexterity",
+                value: 1
+            }
+        ]
     },
     {
         id: "intellectualstoner",
@@ -274,12 +569,22 @@ window.abilities = [
         description: "Get knowledge: metaphysics and +2 wisdom but -1 to intelligence.",
         levelRequirement: 1,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: [
+            {
+                type: "skillProficiency",
+                skill: "knowledge_metaphysics"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "wisdom",
+                value: 2
+            },
+            {
+                type: "attributeBonus",
+                attribute: "intelligence",
+                value: -1
+            }
+        ]
     },
     {
         id: "psychonaut",
@@ -288,12 +593,22 @@ window.abilities = [
         description: "Get knowledge: metaphysics and +2 wisdom but -1 to charisma.",
         levelRequirement: 1,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: [
+            {
+                type: "skillProficiency",
+                skill: "knowledge_metaphysics"
+            },
+            {
+                type: "attributeBonus",
+                attribute: "wisdom",
+                value: 2
+            },
+            {
+                type: "attributeBonus",
+                attribute: "charisma",
+                value: -1
+            }
+        ]
     },
     {
         id: "firemagicprof",
@@ -301,13 +616,7 @@ window.abilities = [
         category: "Techniques",
         description: "Ignite, feed, or extinguish flames; control fire; gain resistance or immunity to fire damage (this is separate from the heat resistance supers already have from their force field).",
         levelRequirement: 3,
-        prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "airmagicprof",
@@ -315,13 +624,7 @@ window.abilities = [
         category: "Techniques",
         description: "Wield lightning as a weapon; better absorb shock damage with super qi; control wind including doing damage to structures, knocking over vehicles, creating a small whirlwind, or knocking enemies prone.",
         levelRequirement: 3,
-        prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "watermagicprof",
@@ -329,13 +632,7 @@ window.abilities = [
         category: "Techniques",
         description: "Control waves (powerful when at sea); control water; get an enhanced swim speed underwater; get the ability to freeze water.",
         levelRequirement: 3,
-        prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "earthmagicprof",
@@ -343,27 +640,15 @@ window.abilities = [
         category: "Techniques",
         description: "Can harden or soften the earth, cause quakes at high levels, or sabotage vehicles or structures; get a bonus to qp regeneration while touching the Earth; outside combat, can encourage plant growth or be used to cultivate plants with magical properties; can fracture rocks or bend metal; can be used to neutralize acid or to gain enhanced resistance to acid attacks (use qp to absorb the damage more efficiently).",
         levelRequirement: 3,
-        prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "afterimage",
         name: "Afterimage",
         category: "Techniques",
-        description: "Requires dexterity 13. You can use a reaction in response to an attack to spend 5 qp to create a temporary afterimage double of yourself before jumping upward or dodging to the side or backward.Roll a dexterity saving throw(supers add wis + dodge ac bonus) vs the opponent's perception skill + dex + dodge ac bonus. If you win, your opponent must attack the afterimage.This provokes an opportunity attack from you.The opportunity attack has advantage and could be melee or ranged.If your opponent wins, their attack automatically hits the real you.When you jump or dodge, you must move at least 5 ft but can move up to 30 ft.The range limit for melee opportunity attacks still applies(see pg 17).",
+        description: "Requires dexterity 13. You can use a reaction in response to an attack to spend 5 qp to create a temporary afterimage double of yourself before jumping upward or dodging to the side or backward.Roll a dexterity saving throw(supers add wis + dodge ac bonus) vs the opponent's perception skill + dex + dodge ac bonus. If you win, your opponent must attack the afterimage.This provokes an opportunity attack from you.The opportunity attack has advantage and could be melee or ranged.If your opponent wins, their attack automatically hits the real you.When you jump or dodge, you must move at least 5 ft but can move up to 30 ft.The range limit for melee opportunity attacks still applies (see pg 17).",
         levelRequirement: 3,
-        prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "burst",
@@ -373,13 +658,7 @@ window.abilities = [
         +
         "\n  - If you have this power, you can use a denser version of force field bubble that protects against physical attacks and physical projectiles as well as energy attacks. You can absorb damage from physical projectiles or opponents attacking you or trying to enter your square (pushing or flying against the barrier uses unarmed damage) at a rate of 1 qp per 3 points of damage. It also works against energy attacks at the normal rate, but you can't do anything else but make your DC 15 concentration check each round while maintaining the bubble. The force bubble breaks if you fail your concentration check or run out of qp. You can spend 12 qp to create the bubble as a reaction or on your turn, and you can 'burst' the bubble by using the burst power as a bonus action on one of your turns. If you use a reaction to create it, you can't cancel it or burst it until your next turn.",
         levelRequirement: 3,
-        prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "solarflare",
@@ -387,13 +666,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom 13 and a level that grants at least two ki blast dice. Blind one or more opponents, costing 2 qp per dice (up to maximum ki blast dice). Has a cone area of effect that can blind opponents caught within 10 ft + 5 ft per dice used. Roll insight against deception to use (+6 to deception if the opponent has never seen this technique before). If the foe loses the opposed roll, they are blinded for 1d4 + wis rounds (-6 ac and proficiency bonus, can't see; use base form wis). If a target has psychic perception, this only applies a penalty of -3 to proficiency bonus and ac for 1d4 + wis rounds. If you have used this against your foe before, they gain a +6 bonus to their insight check. Only useable 1 + wis times per day (again, use base form wis).",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     }, 
     {
         id: "diskkiblast",
@@ -401,13 +674,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom 15 and a level that grants at least one ki blast dice. Takes a full round action or two consecutive actions to shape and launch. Requires passing a DC 12 concentration check to shape the blast, and if you take damage while shaping it you must make a DC 15 concentration check or you lose your turn and any qp spent (DC 18 if the damage is more than 1/3rd your max hp, DC 20 if it is more than half). You are vulnerable while shaping the blast, taking -6 to defense and triggering an opportunity attack from foes who are aware of you, and you cannot attack or do anything that requires concentration. Does slashing damage with d8s and a 19-20 x3 critical chance. On a natural 20 for the critical confirmation roll, if the attack does more than 1/4th the target's maximum hp in damage they lose a limb (roll d6, left arm, right arm, left leg, right leg, head, tail).",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "superkiblastvolley",
@@ -415,13 +682,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires charisma 13 and constitution 13. You can spend a full round action or two consecutive actions to rapid fire ki blasts at a single opponent or multiple in a cone shape (each individual ki blast targets opponents chosen from this aoe). Each ki blast individually gets cha + wis to damage but takes penalty to hit of (-1) * (half the number of ki blasts in the volley rounded down), maximum 12 ki blasts. You can throw a volley of 1d6 + cha + wis blasts, a volley of 2d6 + cha + wis blasts, or a volley of 3d6 + cha + wis blasts, but the total dice cannot exceed your ki blast dice allotment. For instance, if you have 12 ki blast dice you can throw a volley of 6 ki blasts that each deal 2d6 + cha + wis damage but take -3 to hit. If you have dice left over, they are not used and you spend fewer qp.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "poisonkinesis",
@@ -429,13 +690,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires intelligence 15 and wisdom 13 as well as both Earth and Water magic. Spend an action and use a DC 15 concentration check to turn water (at least an ounce or two) plus a small amount of organic material or dirt into elemental poison. Poison does necrotic damage (use the elemental attack chart; costs 5 qp per dice and uses a d6) and can damage a single physical attribute by 2 per round if the character fails a DC 15 + (number of dice used) + int constitution saving throw (roll at the start of each turn, supers add half their adjusted level). The attribute affected depends on the type of poison, which becomes inert after 1d4 rounds. Any type of healing magic or tech that restores the lost hit points will reverse the attribute damage as well. If an attribute is reduced to 0, the character dies.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "heal",
@@ -443,13 +698,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires a divine or angelic super qi lineage, wisdom 13, and charisma 13. Sages and Healers get the ability to heal automatically and don't benefit from taking this feat. You can use super qi to heal up to (level)/2 rounded down worth of d4's of hp per encounter. It requires a DC 15 concentration check to use, and you lose the action and qp if you fail. Add cha + wis to the amount healed each round. You don't have to use the dice all at once, so taking longer will allow you to benefit more from your wis and cha. Each dice costs 2 qp.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "radiantkiblast",
@@ -457,13 +706,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires the ability to heal with super qi. You can use a ki blast technique of your choice that deals extra damage to evil undead, demons, or possessed people. Z Fighters multiply their ki blast damage by 3 instead of 2 after rolling. Sages and Healers multiply their ki blast damage by 3 after rolling. Costs an additional 1 qp per dice.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "spiritbomb",
@@ -471,13 +714,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires a pure heart and level 7. The spirit bomb is like an orb shaped ki blast, except the dice are all d20s for evil foes caught in the blast, or d4s versus non-evil targets. The capacity of a spirit bomb is increased beyond your normal limitations because the energy is not all yours. Each action you spend overcharging it gives 1 extra ki dice up to 2 * (your max base form ki dice) + (dice from transformations) in addition to increasing its size and hence its detonation aoe. Each round you spend doubles its diameter up to a max of 12 ft. Also, using a full round action lets you charge 1 more ki dice. Costs 3 qp per dice for the initial blast, then 2 qp per extra dice after that. Forming the initial blast requires two full rounds, and during this time or while overcharging you cannot attack and take a -6 to ac. If hit you must make a DC 15 constitution saving throw or concentration check (DC 18 if the damage is more than 1/3rd your max hp, or DC 20 if it is more than 1/2 your max hp) or you lose the spirit bomb and qp you spent. Only works if you have pure intentions and your opponent is evil and intends to harm innocents. Gets +wis and +4 proficiency bonus to attack against an evil foe. Damage is not doubled for Z Fighters; instead, both Z Fighters and Sages or Healers multiply the damage by 1.5x after rolling. Useable once per encounter, but you can try again after 2d4 rounds if you are interrupted before launching the attack.",
         levelRequirement: 7,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "deathball",
@@ -485,13 +722,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires a demonic lineage or possession by an evil spirit or entity – also, you must be non-good unless you are possessed. You can form a ki blast that is pure black and does necrotic damage. It can't be blocked (unless you are like Jesus), only deflected or dodged. If hit by it, you must make a DC 15 constitution or wisdom saving throw or become demoralized and take a -4 penalty to your proficiency bonus (which can become negative) and ac for 1d4 rounds. Costs 2 extra qp per dice and has a 1d4 round cooldown.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "magictelekinesis",
@@ -499,13 +730,7 @@ window.abilities = [
         category: "Techniques",
         description: "This ability usually requires a magical lineage in addition to being able to use super qi. Witches and Channelers class can learn this, but they will be limited by the small amounts of mp they have unless they pool their mp together. In power it is like controlled telekinesis but with twice the strength and range. It cannot be used to induce sudden accelerations. This means it is not good for flinging projectiles, but it can lift heavier objects. Another use is to cast 'hold person', which works like freeze (see page 22) but has twice the range and gets +4 to the TK modifier. Costs the same as controlled telekinesis, but uses qp or mp, and requires a DC 12 or more concentration check to use.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "astralprojection",
@@ -513,13 +738,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom 13. Sages, Healers, Witches, and Channelers get this automatically. This can be used to explore the world in between the material and spirit worlds outside of body, or to share a mental space with an ally in order to train while linked through meditation. If attacked, you can instantly return to your body.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "shield",
@@ -527,13 +746,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires magic telekinesis. You can erect a telekinetic force barrier to protect yourself and allies. It requires an action and 12 qp plus 8 qp per adjacent ally to set up. Maintaining it requires a DC 15 concentration check each round or when you take damage, and during this time you can't use actions or reactions or else it cancels the force barrier. The shield absorbs damage from physical projectiles at a rate of 1 qp per 10 points of damage, and from elemental or energy attacks (including explosions) at a rate of 1 qp per 2 damage.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "fusion",
@@ -541,13 +754,7 @@ window.abilities = [
         category: "Techniques",
         description: "Only useable by natural supers; requires level 5 and wisdom 13. If both you and an ally have this ability, you can fuse into a new, more powerful humanoid. Requires spending 20 qp and a full round action. Both supers must pass a DC 15 proficiency + wis + int check. If both fail, the fusion is just unsuccessful and they both lose 20 qp and they have to wait 2d4+1 rounds to try again. If only one fails, then it is partially successful but the new character has the lower of their two power levels and ability scores, and must stay in this state for at least one minute (10 rounds). If both succeed, the new character has double the weaker character's power level (just add them if they are the same). The fused character knows both of their skills and techniques and transformations, and has the better of each of their attributes. If the new level is above 25, see page 10. If the fusion is successful it lasts for 25 + con + cha minutes (use the fused character's attributes; each minute is 10 rounds). You can use Tier I or Tier II transformations while fused, but not Tier III transformations. Tier II transformations shorten the duration of fusion and can cause it to end prematurely: SSJ I or MK I makes the clock run at twice the rate, while SSJ II or MK II makes it run at three times the rate, and SSJ3/SN/OSS at four times the rate. Fusion has 1+con uses per day.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "homingkiblast",
@@ -555,13 +762,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom 13 or higher and the ability to use ki blasts. When using a beam attack, orb, or disk (but not ray attacks), you can add your wis + cha to the attack roll using your base form cha and wis. This costs 5 qp plus an additional +2 qp per dice.",
         levelRequirement: 3,
-        prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "timemanipulation",
@@ -569,13 +770,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom 18 and level 11. If the character has a magical lineage, they can create an altered time rate field of no more than a few cubic feet in size (depends on power level) that makes time flow faster or slower for things within. This is generally not useable against other organics or supers, with the exception of small animals or insects. It costs a lot of energy to use, and it's unlikely a super or magic user could maintain an altered time rate field for more than a few minutes. For supers, this ability lets them enhance their altered time rate and super speed, giving bonuses for that round. Costs a bonus action and 30 qp to use, gain 1 extra action and reaction, and gain a +20% bonus to flight speed and a +4 to ac until your next turn. Has a 1d4 round cooldown.",
         levelRequirement: 11,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "immolationblast",
@@ -583,13 +778,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires charisma 15 and level 13. This is the attack that Vegeta uses a few times where he puts his hands on the opponent's chest and incinerates them with a big ki blast. It only works if your opponent is half your adjusted level or lower. You must succeed on a melee touch attack, and then make an opposed proficiency + cha roll (use base form cha). If you win, deal maximum damage using d10's and at least 6 dice, but it costs 5 qp per dice. If you lose, your opponent gets an opportunity attack against you with advantage.",
         levelRequirement: 13,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "instanttransformation",
@@ -597,13 +786,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom and charisma 13 and level 7. You can use a reaction to use a Tier I or Tier II transformation, or do it as a bonus action on your turn. Also, the qp cost to initiate these transformations is reduced by half.",
         levelRequirement: 7,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "specialbeamcannon",
@@ -611,13 +794,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom 15, proficiency with the concentration skill, and the ability to use ki blasts. You can overcharge a ray attack to up to 2x the normal damage dice instead of just 1.5x. In addition, once overcharged to at least 1.5x max dice, its damage costs 4 qp per 1 damage to resist using super qi (or a super science force field) instead of 2 qp per 1 damage, and each point of damage counts as double against damage reduction. I.e., if you use this against armor plating that provides DR 10 and you roll 20 damage, the first 5 points of damage negate the DR and the remaining 15 points can damage the target.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "superbeamattack",
@@ -625,13 +802,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom or charisma 13 and constitution 15 and the ability to use ki blasts. You can spend an extra 1 qp per dice to do a beam attack that does d12 per dice instead of d10, and you can keep the blast going by spending 5 qp per 2 dice; if you are rooted to the Earth, you can instead spend 3 qp per 2 dice to maintain the blast. This technique cannot be used as a reaction to initiate a beam contest unless your opponent is also using a super beam attack technique (because it takes longer to charge). You can turn a beam attack into a super beam attack while doing damage or during a beam contest, but you must pay the extra 1 qp per 2 dice per action; doing this will give you a +2 bonus to the opposed rolls for a beam contest. Otherwise the same rules apply as for a regular beam attack.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "stormavatar",
@@ -639,13 +810,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires intelligence and wisdom 13 and proficiency with air magic. When using a lightning attack against a foe, you can make it branch out to a number of nearby foes (up to half the attack's range away from the primary target) equal to 3 + int. In addition, when targeted with shock damage, you can absorb up to your own maximum elemental damage dice worth of damage. Instead of damaging you, you absorb 2 qp for each damage dice. Damage in excess of this can be negated normally by spending qp.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "instanttransmission",
@@ -653,13 +818,7 @@ window.abilities = [
         category: "Techniques",
         description: "Requires wisdom 15 and level 9. You can teleport up to three times as far as using step (and unlike with step you can teleport through things), but it requires a full round action and passing a DC 15 concentration check. If you have more than one action per turn, you can use two consecutive actions instead, and you still have to pass the DC 15 concentration check. The qp cost is the same as if you were using step. You can assume your character uses some form of psychic perception if they can't see their destination. Areas can be blocked off from teleportation using super science or magic.",
         levelRequirement: 9,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "multiform",
@@ -671,13 +830,7 @@ window.abilities = [
         +
         "\n  – For two duplicates, reduce your ME by (current level * 400). Split this ME with your two duplicates. You and they are four levels lower than normal. Otherwise this works the same.",
         levelRequirement: 5,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
         id: "advancedqicultivation",
@@ -685,69 +838,47 @@ window.abilities = [
         category: "Techniques",
         description: "Requires still mind and Martial Artist/Monk level 9. You have learned a secret way of harnessing super qi. You retroactively get 4 + cha + wis qp per level. You get ki blast and ki wave dice and telekinesis as a Z Fighter of half your level (ki blast damage is not doubled). You get the slow fall ability so falling long distances cannot hurt you and your maximum jump height or distance is multiplied by your level. You get +5 ft to movement and +1 dodge ac every other level starting at level 9, and you get an extra use per round of flurry of blows at levels 11 and 15. Iron body and tiger's paw bonuses increase by 2 at level 9 and every odd level after that with this feat, and iron body improves so it protects against other physical damage types too now (but not elemental or energy attacks). You can absorb damage with qp like a super, and you add half your level to a check anytime a super would add their adjusted level. Your maximum level increases from 12 to 15, hp per level retroactively becomes 10 + con, and at level 15 you get another reaction and your unarmed dice is upgraded to a d8. You can learn elemental magic and super qi techniques.",
         levelRequirement: 9,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: []
     },
     {
+        // Supers shouldn't be able to select this - design prerequisites so it doesn't show in the list of abilities to select
         id: "destroyer",
         name: "Destroyer",
         category: "Techniques",
         description: "Requires advanced qi cultivation. You get +50% damage with ki blasts and a permanent +1 to attack bonus.",
         levelRequirement: 11,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
+        // Supers shouldn't be able to select this - design prerequisites so it doesn't show in the list of abilities to select
         id: "healer",
         name: "Healer",
         category: "Techniques",
         description: "Requires advanced qi cultivation. You get the heal skill and get healing dice as a Sage or Healer half your level. You get remove disease 1/week at level 12 and remove poison 1/encounter at level 15, but you don't get any other healing abilities from that class.",
         levelRequirement: 11,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        } 
+        prerequisites: [],
+        effects: []
     },
     {
+        // Supers shouldn't be able to select this - design prerequisites so it doesn't show in the list of abilities to select
         id: "flight",
         name: "Flight",
         category: "Techniques",
         description: "Requires advanced qi cultivation. You can fly at triple your ground speed. This ability works the same as it does for supers, including rules for boosting and accelerating.",
         levelRequirement: 11,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
+        // Supers shouldn't be able to select this - design prerequisites so it doesn't show in the list of abilities to select
         id: "hermitmaster",
         name: "Hermit Master",
         category: "Techniques",
         description: "Requires advanced qi cultivation. Every decade is like a year to you and your maximum level increases to 20. Proficiency bonus increases at levels 13, 17, and 19.",
         levelRequirement: 11,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
         id: "berserki",
@@ -755,13 +886,8 @@ window.abilities = [
         category: "Transformations",
         description: "Requires level 3. Berserk I gives 2 additional ki blast and ki wave dice; it increases flight speed by +50 ft (+5 ft on the ground) or by 15% of your base flight speed if that would be higher; it increases melee proficiency bonus by 3 and melee damage by 7; it increases hp per level by 5 and qp capacity per level by 2; however, it gives -2 to ac due to recklessness, or double that without proficiency. It also boosts lifting strength by about 1.5x. It lasts for 5 + con rounds, or for 3 + con rounds without proficiency; it costs 15 qp to use, and if you are using this ability without proficiency you must pass a DC 15 con + cha check (+3 bonus if you are a Saiyan) or else you lose the 15 qp without transforming. You are fatigued for 2d4 rounds afterward (-2 to physical attributes) and can't use this ability again until the fatigue wears off. +2 adjusted level (+200 power level). Dark green aura.",
         levelRequirement: 3,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
         id: "berserkii",
@@ -769,13 +895,8 @@ window.abilities = [
         category: "Transformations",
         description: "Requires level 5. Berserk II gives 4 additional ki blast and ki wave dice; it increases flight speed by +80 ft (+10 ft on the ground) or by 20% of your base flight speed if that would be higher; it increases melee proficiency bonus by 4 and melee damage by 10; it increases hp per level by 10 and qp capacity per level by 4; however, it gives -3 to ac, or double that without proficiency. It costs 20 qp to initiate, and you must pass a DC 18 con + cha check (+3 bonus for Saiyans) if using it without proficiency; otherwise it is the same as Berserk I but the fatigue penalty goes up to -3, and it gives one extra reaction per turn. Boosts lifting strength by about 1.75x. Going up to Berserk II while Berserk I is active requires an action and 10 qp but doesn't require another check. It applies +cha rounds to the transformation duration and will increase the fatigue penalty. +4 adjusted level (+400 power level). Dark green aura.",
         levelRequirement: 5,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
         id: "kaiokeni",
@@ -783,13 +904,8 @@ window.abilities = [
         category: "Transformations",
         description: "Requires level 5. Kaioken I gives 3 additional ki blast and ki wave dice; it increases flight speed by +60 ft (+10 ft on the ground) or by 18% of your base flight speed if that would be higher; it increases combat proficiency bonus and dodge ac by 3; increases melee damage by 7; increases hp per level by 6 and qp capacity per level by 2; costs 12 qp to initiate then burns through -5 hp per turn. Boosts lifting strength by about 1.5x. +3 adjusted level (+300 power level). Dark red aura.",
         levelRequirement: 5,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
         id: "kaiokenii",
@@ -797,13 +913,8 @@ window.abilities = [
         category: "Transformations",
         description: "Requires level 7. Kaioken II gives 5 additional ki blast and ki wave dice; it increases flight speed by +100 ft (+15 ft on the ground) or by 25% of your base flight speed if that would be higher; it increases combat proficiency bonus and dodge ac by 5; increases melee damage by 10; it increases hp per level by 12 and qp capacity per level by 4; it costs 18 qp to initiate then burns through -10 hp per turn. Boosts lifting strength by about 1.75x. You can go up from Kaioken I to Kaioken II by spending a bonus action and 6 qp, but you have to pay the extra 5 hp that round. Gives one extra reaction per turn. +5 adjusted level. (+500 power level). Dark red aura.",
         levelRequirement: 7,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
         id: "bufftransformation",
@@ -811,13 +922,8 @@ window.abilities = [
         category: "Transformations",
         description: "This is a stable Tier II transformation that requires level 9, and is most notably used by Master Roshi. It is identical to Berserk II in terms of the bonuses gained, but it is not anger based and instead the user grows in size and muscularity. Also, there is no defense penalty due to recklessness. In addition to the bonuses from increasing power level, it affects your base stats. The physical part of the transformation increases base strength and constitution by 4, but reduces dexterity by 4. Costs 30 qp to initiate, then lasts for up to 12 + con rounds. You can spend an additional 5 qp to further increase base strength and constitution by another 2 points, but at the cost of further reducing dexterity by 2 points. It boosts lifting strength by changing the base strength in addition to the 1.75x from the power level increase. After activating this transformation, the user gets 1d12 * con temporary qp. After it ends, you have to wait 1d4 hours before using it again since the shapechange stresses the body. Aura may intensify but no special color associated with this transformation. Useable 1 + con times per day. +6 adjusted level (+600 power level).",
         levelRequirement: 9,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
         id: "ssji",
@@ -833,13 +939,8 @@ window.abilities = [
         +
         "\n  The transformation costs n * 10 qp plus a full round action, and you must already be transformed into a Super Saiyan. Beyond Super Saiyan requires level 13 and it is only useable with SSJ I (and it doesn't require an additional odd level ability slot).",
         levelRequirement: 11,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
         id: "ssjii",
@@ -847,13 +948,8 @@ window.abilities = [
         category: "Transformations",
         description: "Requires level 15 and Super Saiyan I. Super Saiyan II gives 11 additional ki blast and ki wave dice; gives +280 ft flight speed (+35 ft ground speed) or +50% flight speed if higher; gives +10 to combat proficiency bonus and dodge ac; gives +24 to melee damage; increases hp per level by 24; and it gives +16 to charisma for determining ki blast and ki wave damage, qp capacity, and for calculating values associated with other psychic powers; costs 60 qp to initiate unless you already have Super Saiyan I active – then you can spend only 20 qp and an action; gives one extra action plus two extra reactions. Boosts lifting strength by about 3x. Adjusted level is +12 (+1200 power level). Golden aura, glowing irises, and even more sparks and psychic turbulence when transforming than SSJ I. Useable 1 + con times per day. Once you attain SSJ II, you get +3 uses per day of SSJ I.",
         levelRequirement: 15,
-        preresuisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        prerequisites: [],
+        effects: []
     },
     {
         id: "magickaiokeni",
@@ -862,12 +958,7 @@ window.abilities = [
         description: "Requires level 11 and charisma or wisdom 13. Magic Kaioken I gives 6 additional ki blast and ki wave dice; it gives 5 additional elemental dice, and boosts cone and radius aoe for elemental effects by 25%; it increases flight speed by +160 ft (+20 ft ground speed) or +35% if higher; increases wisdom and charisma by +10 for determining ki blast and ki wave damage, elemental effect magnitudes, qp capacity, wis to ac, and for other psychic powers; it increases combat proficiency bonus by 10 and melee damage by 12; it increases dodge ac by 6; and it increases hp per level by 12. Gives an extra action (which could be an extra attack) plus an extra reaction per turn. Increases lifting strength by about 1.75x and moreso increases lifting stamina due to increased rate of super qi metabolism (as opposed to just increasing power level). Also, this transformation increases qp recharge rate by 10% if using a full round action or by 5% if using individual actions (using up to 3 actions this way). Costs 35 qp to initiate then lasts until the end of the encounter. Adjusted level is +9 (+900 power level). The aura and iris color depend on the individual (a blue aura is common), and the aura need not be monochrome. Useable 1 + con times per day.",
         levelRequirement: 11,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "magickaiokenii",
@@ -876,12 +967,7 @@ window.abilities = [
         description: "Requires level 15 and Magic Kaioken I. Magic Kaioken II gives 9 additional ki blast and ki wave dice; it gives 7 additional elemental dice, and boosts cone and radius aoe for elemental effects by 50% (including the increments for extended range, i.e. damage is reduced by 25% every 15 ft for Sages and Healers); increases flight speed by 280 ft (+30 ft ground speed) or 50% if higher; it gives +14 to wisdom and charisma for determining ki blast and ki wave damage, elemental effect magnitudes, qp capacity, wis to ac, and for other psychic powers; it increases combat proficiency bonus by 12 and melee damage by 18; it increases dodge ac by 8; it increases hp per level by 18; and it gives an extra action plus two extra reactions per turn; costs 50 qp to initiate unless already using Magic Kaioken I, then it only costs 15 qp and an action. Increases lifting strength by about 2.25x and greatly increases lifting stamina. Increases qp recharge rate by 10% if using a full round action or by 5% if using individual actions (using up to 3 actions this way). Adjusted level is +12 (+1200 power level). Aura depends on individual, and it might be brighter or more complex than MK I's aura. Useable 1 + con times per day. +3 daily uses of MK I.",
         levelRequirement: 15,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "ssjiii",
@@ -890,12 +976,7 @@ window.abilities = [
         description: "Requires level 17 and Super Saiyan II. Super Saiyan III is Super Saiyan taken to an extreme. It is a reckless transformation that can massively boost power at the cost of life force and risk to the user. It gives 13 additional ki blast and ki wave dice; gives +400 ft flight speed (+45 ft ground speed) or +60% flight speed if higher; gives +13 to combat proficiency bonus and dodge ac; gives +34 to melee damage; increases hp per level by 34; and it gives +4 qp per level in addition to +16 to charisma for determining ki blast and ki wave damage, qp capacity, and for calculating values associated with other psychic powers; costs 80 qp to initiate unless you already have Super Saiyan II active – then you can spend only 20 qp and an action; gives one extra action plus two extra reactions. Boosts lifting strength by about 3.5x. Lasts for 7 + con rounds and useable only once per encounter. Adjusted level is +14 (+1400 power level). Brilliant golden aura and the user becomes the center of an electric storm of power when transforming. Each use costs two uses of SSJ II.",
         levelRequirement: 17,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "supernamekian",
@@ -904,12 +985,7 @@ window.abilities = [
         description: "This is a version of a Tier II transformation available to Namekians that requires level 17 as well as wisdom 15 and charisma 13. Super Namekian gives 12 additional ki blast and ki wave dice; it gives 9 additional elemental dice; it gives +320 ft flight speed (+40 ft ground speed) or +55% if higher; it gives +12 to combat proficiency bonus, +28 to melee damage, and +9 to dodge ac; it increases hp per level by 28; and it gives +12 to wisdom and +8 to charisma for determining ki blast and ki wave damage, qp capacity, wis to ac, and for calculating values associated with other psychic powers. Gives one extra action plus two extra reactions. It costs 70 qp and an action to initiate. In addition, this transformation increases the Namekian's size by a small amount, giving +4 to base strength and constitution and -2 to dexterity, while also granting an extra 2 qp per level (for a total +12 qp per level including the bonuses to wisdom and charisma). It boosts lifting strength by increasing base strength as well as power level. The increase to power level boosts lifting strength by 3.25x. Adjusted power level is +13 (+1300 power level). Usually a sparkly orange aura and glowing irises. Useable 1 + con times per day. Gohan went “Mystic” after receiving a similar power up (except a more permanent one) from Elder Kai.",
         levelRequirement: 17,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "ssjiv",
@@ -918,12 +994,7 @@ window.abilities = [
         description: "This is basically Super Saiyan 4 from Dragon Ball GT. It requires level 19 and the character to be a Saiyan with a tail who has mastered Super Saiyan I and II. It is a Tier II transformation fueled by the energy that accumulates in the tail that would normally be used for the Great Ape (Oozaru) transformation. It gives 14 additional ki blast and ki wave dice; +600 ft to flight speed (+50 ft ground speed) or +65% if that would be higher; +13 to combat proficiency bonus and and +35 to melee damage; +13 dodge ac; no charisma bonus. Boosts hp per level by 35 and qp per level by 10. This transformation has a physical component that boosts strength and constitution by 6 while reducing dexterity by 4 (to a minimum of 10 dexterity). Boosts lifting strength by increasing base strength and then by about 3.5x due to the increase in power level. It costs 75 qp and an action to initiate, and it gives one extra action plus two extra reactions. Lasts for the duration of the encounter. Adjusted level is +15 (+1500 power level). Usually a reddish purple aura and glowing irises. Useable 1 + con times per month. To use this with fusion, both characters must be Saiyans.",
         levelRequirement: 19,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "godkikaioken",
@@ -932,12 +1003,7 @@ window.abilities = [
         description: "This power doesn't require an upgrade slot if you are level 21 and already know Kaioken. Also, it doesn't damage your body unlike regular Kaioken. Gives 14 additional ki blast and ki wave dice; gives 10 additional elemental dice, and boosts cone and radius elemental aoe by 50% (also increases extended range increments, as with MK II); +700 ft flight speed (+55 ft ground speed) or +70% if that would be higher; +12 wisdom and charisma; +15 combat proficiency bonus; increases melee damage and hp per level by 40; +10 to dodge ac; costs 80 qp to initiate but lasts for the rest of the encounter (requires passing DC 35 proficiency + cha + wis checks every minute to maintain after that). Increases lifting strength by about 3.5x. It gives two extra actions and two extra reactions per turn. +16 adjusted level (+1600 power level). This form has a red-magenta aura and red iris color. God ki can be used to transform 1 + con times per week.",
         levelRequirement: 21,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "godkisupersaiyan",
@@ -948,12 +1014,7 @@ window.abilities = [
         "\n  – You get access to 'blur magic', a state of enhanced reality warping ability ('blurring the lines between real and unreal') that relies on god ki and and boosted psychic ability. Blur magic lets you heal 4d20 + cha hp or 3d20 + cha qp up to three times per encounter by passing a DC 30 charisma saving throw as a bonus action on your turn or as a reaction on an opponent's turn. It is up to the players and game master what other feats of reality warping might be possible, and they generally require more difficult charisma saving throws and higher qp costs based on the scale of reality warping.",
         levelRequirement: 21,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "godkimagickaioken",
@@ -962,12 +1023,7 @@ window.abilities = [
         description: "Requires god ki, level 21, and MK II. Gives 15 additional ki blast and ki wave dice; gives 12 additional elemental dice, and boosts cone elemental aoe by 75% and radius elemental aoe by 100% (also increases extended range increments, as with MK II); +800 ft flight speed (+55 ft ground speed) or +75% if that would be higher; +18 wisdom and charisma; +16 combat proficiency bonus; increases melee damage by 44; +10 to dodge ac; increases hp per level by 45; costs 85 qp to initiate but lasts for the rest of the encounter (requires passing DC 40 proficiency + cha + wis checks every minute to maintain after that). It gives two extra actions and three extra reactions. Gain such mastery over super qi that you can manifest physical constructs, for instance a sword made of super qi that has the same damage as your unarmed strike but has double the critical threat range and grants advantage on attacks against an unarmed super or other foe. Requires a DC 45 proficiency + cha + wis check (using boosted attributes) and spending 50 qp; the sword lasts for 1d4 + cha rounds. As with Magic Kaioken, greatly increases lifting stamina and increases lifting strength by about 3.5x. Increases qp recharge rate by 10% if using a full round action or by 5% if using individual actions (using up to 3 actions). +18 adjusted level (+1800 power level). +2 uses of god ki per week. Brilliant blue aura and iris color.",
         levelRequirement: 21,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "godkibeastform",
@@ -976,12 +1032,7 @@ window.abilities = [
         description: "Requires god ki, level 21, and SSJ. A combination of aspects of Super Saiyan God and of other Tier III forms only available to Saiyan hybrids. Take God Ki Kaioken as the base, but: it gives 16 extra ki blast and ki wave dice and 10 extra elemental dice, +50 bonus melee damage and hp per level, +16 to combat proficiency bonus, +11 to dodge ac, +16 charisma and +12 wisdom, boosts lifting strength by about 3.75x, and costs 85 qp to transform. Gives two extra actions and three extra reactions. You can use Saiyan Blur Magic as with Super Saiyan God or manifest physical constructs as with God Ki Magic Kaioken. Your character gets the ability to passively regenerate 8 qp per round. +18 AL (+1800 power level). +2 uses of god ki per week. Usually a silvery white aura and red irises.",
         levelRequirement: 21,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "ssjrose",
@@ -990,12 +1041,7 @@ window.abilities = [
         description: "Requires god ki as well as SSJ or MK and level 21 – the character does not actually have to be a Saiyan. Take Beast Form as the base, but you can't use Blur Magic. Instead, you get +2 charisma and a +5 bonus to any rolls involving magic or manifestation powers (doesn't increase PB but does increase damage with manifested weapons and the DC for offensive spells). Also, the damage bonus is +46, the bonus hp per level is 45, and the lifting strength multiplier is 3.5x. +18 AL (+1800 power level). +2 uses of god ki per week.",
         levelRequirement: 21,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "godformultrainstinct",
@@ -1010,12 +1056,7 @@ window.abilities = [
         "\n  – Evil version just requires you to have a black soul, and once you achieve it you are considered a 'demon' rather than a mortal. Permanently get +4 charisma and -2 wisdom, which replace the bonuses from Divine Transformation. Lets you absorb life force from fallen foes to heal yourself (+8 hp per level of slain foe) or gain temporary hp (your total hp can be up to twice your hp capacity). Your attacks (unarmed, weapons made of ki, ki blasts, or spells) do bonus 2d8 un-blockable necrotic damage. Gives you a shadowy aura that demoralizes opponents. They must make a DC 15 + cha wisdom saving throw or take -4 to proficiency bonus and ac for 1d4 + cha rounds (only once per encounter).",
         levelRequirement: 25,
         prerequisites: [],
-        effects: 
-        {
-            type: "",
-            attribute: "",
-            value: 0
-        }
+        effects: []
     },
     {
         id: "divineMagicI",
@@ -1023,7 +1064,7 @@ window.abilities = [
         category: "Magic",
         description: "Divine magic gives supers similar powers to what Sages and Healers get, but with an arcane flavor. The second and third level feats for Divine magic represent increased ability to channel and manipulate Divine energy. See pages 6 and 7 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "divineMagicII",
@@ -1031,7 +1072,7 @@ window.abilities = [
         category: "Magic",
         description: "Divine magic gives supers similar powers to what Sages and Healers get, but with an arcane flavor. The second and third level feats for Divine magic represent increased ability to channel and manipulate Divine energy. See pages 6 and 7 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["divineMagicI"]
+        prerequisites: ["divineMagicI"]
     },
     {
         id: "divineMagicIII",
@@ -1039,7 +1080,7 @@ window.abilities = [
         category: "Magic",
         description: "Divine magic gives supers similar powers to what Sages and Healers get, but with an arcane flavor. The second and third level feats for Divine magic represent increased ability to channel and manipulate Divine energy. See pages 6 and 7 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["divineMagicII", "divineMagicIII"]
+        prerequisites: ["divineMagicII", "divineMagicIII"]
     },
     {
         id: "evocationMagicI",
@@ -1047,7 +1088,7 @@ window.abilities = [
         category: "Magic",
         description: "Evocation lets supers use magical energy and ki to manifest physically tangible constructs. In combination with elemental magic, Evocation lets them use elemental ki blasts or add elemental damage to their melee attacks. The second and third level Evocation feats represent increased ability to harness and shape magical and subtle energies. See pages 8 - 11 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "evocationMagicII",
@@ -1055,7 +1096,7 @@ window.abilities = [
         category: "Magic",
         description: "Evocation lets supers use magical energy and ki to manifest physically tangible constructs. In combination with elemental magic, Evocation lets them use elemental ki blasts or add elemental damage to their melee attacks. The second and third level Evocation feats represent increased ability to harness and shape magical and subtle energies. See pages 8 - 11 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["evocationMagicI"]
+        prerequisites: ["evocationMagicI"]
     },
     {
         id: "evocationMagicIII",
@@ -1063,7 +1104,7 @@ window.abilities = [
         category: "Magic",
         description: "Evocation lets supers use magical energy and ki to manifest physically tangible constructs. In combination with elemental magic, Evocation lets them use elemental ki blasts or add elemental damage to their melee attacks. The second and third level Evocation feats represent increased ability to harness and shape magical and subtle energies. See pages 8 - 11 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["evocationMagicI", "evocationMagicII"]
+        prerequisites: ["evocationMagicI", "evocationMagicII"]
     },
     {
         id: "cosmicMagicI",
@@ -1071,7 +1112,7 @@ window.abilities = [
         category: "Magic",
         description: "Cosmic magic gives supers power over gravity and the space-time continuum; eventually they can learn to travel between dimensions. So, the domain of cosmic magic is not just the material world and physics but also the supernatural layers of reality and metaphysics. There are many powers that proficiency with this school of magic can grant, but some of the main ones relevant to supers are: level 1 improves their step power and gives them some control over gravity and pocket dimensions, level 2 gives them the ability to teleport by warping space time and the ability to temporarily phase into another dimension to avoid attacks, and level 3 lets them travel in between the physical universe and Otherworld or Hell. Proficiency with Cosmic magic plus other schools of magic can grant a few other useful powers. See pages 12 and 13 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "cosmicMagicII",
@@ -1079,7 +1120,7 @@ window.abilities = [
         category: "Magic",
         description: "Cosmic magic gives supers power over gravity and the space-time continuum; eventually they can learn to travel between dimensions. So, the domain of cosmic magic is not just the material world and physics but also the supernatural layers of reality and metaphysics. There are many powers that proficiency with this school of magic can grant, but some of the main ones relevant to supers are: level 1 improves their step power and gives them some control over gravity and pocket dimensions, level 2 gives them the ability to teleport by warping space time and the ability to temporarily phase into another dimension to avoid attacks, and level 3 lets them travel in between the physical universe and Otherworld or Hell. Proficiency with Cosmic magic plus other schools of magic can grant a few other useful powers. See pages 12 and 13 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["cosmicMagicI"]
+        prerequisites: ["cosmicMagicI"]
     },
     {
         id: "cosmicMagicIII",
@@ -1087,7 +1128,7 @@ window.abilities = [
         category: "Magic",
         description: "Cosmic magic gives supers power over gravity and the space-time continuum; eventually they can learn to travel between dimensions. So, the domain of cosmic magic is not just the material world and physics but also the supernatural layers of reality and metaphysics. There are many powers that proficiency with this school of magic can grant, but some of the main ones relevant to supers are: level 1 improves their step power and gives them some control over gravity and pocket dimensions, level 2 gives them the ability to teleport by warping space time and the ability to temporarily phase into another dimension to avoid attacks, and level 3 lets them travel in between the physical universe and Otherworld or Hell. Proficiency with Cosmic magic plus other schools of magic can grant a few other useful powers. See pages 12 and 13 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["cosmicMagicI", "cosmicMagicII"]
+        prerequisites: ["cosmicMagicI", "cosmicMagicII"]
     },
     {
         id: "transmutationMagicI",
@@ -1095,7 +1136,7 @@ window.abilities = [
         category: "Magic",
         description: "Transmutation magic lets supers alter matter and energy. This could be direct physical alteration, or it could be alteration of physical, energetic, or magical properties. This alteration is usually temporary, but at higher levels it might be possible to transmute something semi-permanently. Supers can use transmutation magic to change properties such as mass, time rate, and size. Transmutation has synergy with a few other magic schools. See pages 14 - 17 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "transmutationMagicII",
@@ -1103,7 +1144,7 @@ window.abilities = [
         category: "Magic",
         description: "Transmutation magic lets supers alter matter and energy. This could be direct physical alteration, or it could be alteration of physical, energetic, or magical properties. This alteration is usually temporary, but at higher levels it might be possible to transmute something semi-permanently. Supers can use transmutation magic to change properties such as mass, time rate, and size. Transmutation has synergy with a few other magic schools. See pages 14 - 17 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["transmutationMagicI"]
+        prerequisites: ["transmutationMagicI"]
     },
     {
         id: "transmutationMagicIII",
@@ -1111,7 +1152,7 @@ window.abilities = [
         category: "Magic",
         description: "Transmutation magic lets supers alter matter and energy. This could be direct physical alteration, or it could be alteration of physical, energetic, or magical properties. This alteration is usually temporary, but at higher levels it might be possible to transmute something semi-permanently. Supers can use transmutation magic to change properties such as mass, time rate, and size. Transmutation has synergy with a few other magic schools. See pages 14 - 17 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["transmutationMagicI", "transmutationMagicII"]
+        prerequisites: ["transmutationMagicI", "transmutationMagicII"]
     },
     {
         id: "arcaneMagicI",
@@ -1119,7 +1160,7 @@ window.abilities = [
         category: "Magic",
         description: "The Arcana school is concerned with the nature and workings of magic and of the magic reality warping field itself. Arcana specialists are highly attunted to magic. They learn to channel magic more efficiently; they are better at detecting magic and at analyzing magical auras; they can learn to nullify, reflect, or absorb spells cast at them; and they get the ability to create, mend, or destroy enchanted items. This magic school has synergy with many others. See pages 17 - 19 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "arcaneMagicII",
@@ -1127,7 +1168,7 @@ window.abilities = [
         category: "Magic",
         description: "The Arcana school is concerned with the nature and workings of magic and of the magic reality warping field itself. Arcana specialists are highly attunted to magic. They learn to channel magic more efficiently; they are better at detecting magic and at analyzing magical auras; they can learn to nullify, reflect, or absorb spells cast at them; and they get the ability to create, mend, or destroy enchanted items. This magic school has synergy with many others. See pages 17 - 19 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["arcaneMagicI"]
+        prerequisites: ["arcaneMagicI"]
     },
     {
         id: "arcaneMagicIII",
@@ -1135,7 +1176,7 @@ window.abilities = [
         category: "Magic",
         description: "The Arcana school is concerned with the nature and workings of magic and of the magic reality warping field itself. Arcana specialists are highly attunted to magic. They learn to channel magic more efficiently; they are better at detecting magic and at analyzing magical auras; they can learn to nullify, reflect, or absorb spells cast at them; and they get the ability to create, mend, or destroy enchanted items. This magic school has synergy with many others. See pages 17 - 19 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["arcaneMagicI", "arcaneMagicII"]
+        prerequisites: ["arcaneMagicI", "arcaneMagicII"]
     },
     {
         id: "shadowMagicI",
@@ -1143,7 +1184,7 @@ window.abilities = [
         category: "Magic",
         description: "Shadow magic is opposed to Divine magic. It is rare but not unheard of for a mage to become skilled at channeling the dark and light sides of magic, but it is impossible to truly devote oneself to both. Shadow magic can grant dark powers over life and death to those who are willing to go against their better natures to learn to channel it, but it is inherently evil with a tendency to corrupt its users. See pages 19 - 21 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "shadowMagicII",
@@ -1151,7 +1192,7 @@ window.abilities = [
         category: "Magic",
         description: "Shadow magic is opposed to Divine magic. It is rare but not unheard of for a mage to become skilled at channeling the dark and light sides of magic, but it is impossible to truly devote oneself to both. Shadow magic can grant dark powers over life and death to those who are willing to go against their better natures to learn to channel it, but it is inherently evil with a tendency to corrupt its users. See pages 19 - 21 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["shadowMagicI"]
+        prerequisites: ["shadowMagicI"]
     },
     {
         id: "shadowMagicIII",
@@ -1159,7 +1200,7 @@ window.abilities = [
         category: "Magic",
         description: "Shadow magic is opposed to Divine magic. It is rare but not unheard of for a mage to become skilled at channeling the dark and light sides of magic, but it is impossible to truly devote oneself to both. Shadow magic can grant dark powers over life and death to those who are willing to go against their better natures to learn to channel it, but it is inherently evil with a tendency to corrupt its users. See pages 19 - 21 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["shadowMagicI", "shadowMagicII"]
+        prerequisites: ["shadowMagicI", "shadowMagicII"]
     },
     {
         id: "faerieMagicI",
@@ -1167,7 +1208,7 @@ window.abilities = [
         category: "Magic",
         description: "Faerie magic is tied to nature spirits and other beings who inhabit regions close to the astral plane. It is used by these beings to fulfill the purpose for which they were originally created, which is to watch over the animals, plants, fungi, and other living things that belong to the natural world. Mortals can also learn to harness this type of magic to gain powers that affect living things directly at the biological level as well as at the energetic, magical, or spiritual levels. See pages 21 - 23 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "faerieMagicII",
@@ -1175,7 +1216,7 @@ window.abilities = [
         category: "Magic",
         description: "Faerie magic is tied to nature spirits and other beings who inhabit regions close to the astral plane. It is used by these beings to fulfill the purpose for which they were originally created, which is to watch over the animals, plants, fungi, and other living things that belong to the natural world. Mortals can also learn to harness this type of magic to gain powers that affect living things directly at the biological level as well as at the energetic, magical, or spiritual levels. See pages 21 - 23 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["faerieMagicI"]
+        prerequisites: ["faerieMagicI"]
     },
     {
         id: "faerieMagicIII",
@@ -1183,7 +1224,7 @@ window.abilities = [
         category: "Magic",
         description: "Faerie magic is tied to nature spirits and other beings who inhabit regions close to the astral plane. It is used by these beings to fulfill the purpose for which they were originally created, which is to watch over the animals, plants, fungi, and other living things that belong to the natural world. Mortals can also learn to harness this type of magic to gain powers that affect living things directly at the biological level as well as at the energetic, magical, or spiritual levels. See pages 21 - 23 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["faerieMagicI", "faerieMagicII"]
+        prerequisites: ["faerieMagicI", "faerieMagicII"]
     },
     {
         id: "enchantmentMagicI",
@@ -1191,7 +1232,7 @@ window.abilities = [
         category: "Magic",
         description: "The Enchantment school of magic works directly on the minds and hearts of other intelligent beings. It is usually used to control or manipulate them, but it has some benign uses as well. It is a very powerful type of magic, but mastering it requires a strong will as well as a lot of subtlety and natural empathic ability. See pages 23 - 25 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "enchantmentMagicII",
@@ -1199,7 +1240,7 @@ window.abilities = [
         category: "Magic",
         description: "The Enchantment school of magic works directly on the minds and hearts of other intelligent beings. It is usually used to control or manipulate them, but it has some benign uses as well. It is a very powerful type of magic, but mastering it requires a strong will as well as a lot of subtlety and natural empathic ability. See pages 23 - 25 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["enchantmentMagicI"]
+        prerequisites: ["enchantmentMagicI"]
     },
     {
         id: "enchantmentMagicIII",
@@ -1207,7 +1248,7 @@ window.abilities = [
         category: "Magic",
         description: "The Enchantment school of magic works directly on the minds and hearts of other intelligent beings. It is usually used to control or manipulate them, but it has some benign uses as well. It is a very powerful type of magic, but mastering it requires a strong will as well as a lot of subtlety and natural empathic ability. See pages 23 - 25 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["enchantmentMagicI", "enchantmentMagicII"]
+        prerequisites: ["enchantmentMagicI", "enchantmentMagicII"]
     },
     {
         id: "illusionMagicI",
@@ -1215,7 +1256,7 @@ window.abilities = [
         category: "Magic",
         description: "Illusion magic gives skilled users the ability to create convincing illusions. These may be made of real light and sound, though they lack physical substance unless Evocation magic is also used. Illusion can be especially effective against opponents who don't have a way of telling the caster's llusions from reality. Some powers useful to supers include making illusory copies of themselves while fighting, disguising themselves or others to look like someone else while adventuring, making themselves partially or fully invisible, or tricking their opponents in order to gain advantage during combat. See pages 25 - 27 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "illusionMagicII",
@@ -1223,7 +1264,7 @@ window.abilities = [
         category: "Magic",
         description: "Illusion magic gives skilled users the ability to create convincing illusions. These may be made of real light and sound, though they lack physical substance unless Evocation magic is also used. Illusion can be especially effective against opponents who don't have a way of telling the caster's llusions from reality. Some powers useful to supers include making illusory copies of themselves while fighting, disguising themselves or others to look like someone else while adventuring, making themselves partially or fully invisible, or tricking their opponents in order to gain advantage during combat. See pages 25 - 27 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["illusionMagicI"]
+        prerequisites: ["illusionMagicI"]
     },
     {
         id: "illusionMagicIII",
@@ -1231,7 +1272,7 @@ window.abilities = [
         category: "Magic",
         description: "Illusion magic gives skilled users the ability to create convincing illusions. These may be made of real light and sound, though they lack physical substance unless Evocation magic is also used. Illusion can be especially effective against opponents who don't have a way of telling the caster's llusions from reality. Some powers useful to supers include making illusory copies of themselves while fighting, disguising themselves or others to look like someone else while adventuring, making themselves partially or fully invisible, or tricking their opponents in order to gain advantage during combat. See pages 25 - 27 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: ["illusionMagicI", "illusionMagicII"]
+        prerequisites: ["illusionMagicI", "illusionMagicII"]
     },
     {
         id: "proficientUltraInstinct",
@@ -1241,7 +1282,7 @@ window.abilities = [
         +
         "\n  - Additional +2 combat proficiency bonus, ac, and qp regeneration while using the UI god form. +1 additional use per week of god ki.",
         levelRequirement: 27,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "masteredUltraInstinct",
@@ -1251,31 +1292,31 @@ window.abilities = [
         +
         "\n  - Additional +2 combat proficiency bonus, ac, and qp regeneration while using the UI god form. +1 additional use per week of god ki.",
         levelRequirement: 29,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "hakai",
         name: "Hakai",
-        category: "Techniques",
+        category: "Techniques", // TO DO: Resume here, rewrite the text I changed
         description: "This feat is for mortals, not Destroyer gods. Hakai requires Ultra Ego (the neutral version of God Form that Z Fighters get) and level 27."
         +
-        "\n  – You have learned to use energy of destruction as a technique. You can use this for energy blasts but not for a Hakai aura unless you actually become a Destroyer god. As an energy attack, Hakai can annihilate (disintegrate and utterly destroy) objects, living beings, and even spirits or souls. Hakai as a ki blast is usually concentrated into an orb but could be used as a blast. It costs 10 qp per dice and uses the 20 sided dice. If it does enough damage to destroy its target, the target is completely annihilated (even their subtle bodies in the case of living beings). In addition, it ignores all damage resistance (DR) and costs 5 qp per point of damage to resist with super qi."
+        "\n  – You have learned to use energy of destruction as a technique while Ultra Ego is active. You can use this for energy blasts but not for a Hakai aura unless you actually become a Destroyer god. As an energy attack, Hakai can annihilate (disintegrate and utterly destroy) objects, living beings, and even spirits or souls. Hakai as a ki blast is usually concentrated into an orb but could be used as a blast. Either way, it uses two consecutive actions or one full round action and does the same damage. It costs 8 qp per dice and uses the 20 sided dice; you don't double the damage after rolling. If it does enough damage to destroy its target, the target is completely annihilated (even their subtle bodies in the case of living beings). In addition, it ignores all damage resistance (DR) and costs 1 qp per point of damage to resist with super qi."
         +
-        "\n  – If you are damaged by Hakai energy, you begin to disintegrate and you take 5% of your max hp points worth of damage per round. You can stop this effect with divine ki that is pure enough (for instance, transforming into the good alignment god form or receiving healing from a powerful angel), by nullifying the source of the Hakai effect (defeating your opponent or knocking them out of destroyer mode), or by removing the part of you that is disintegrating. If a character is very strong (epic level), each round they can reduce the damage by 1% of max hp per 8 qp they spend (down to a minimum of 1%, which costs 36 qp each round)."
+        "\n  – If you are damaged by Hakai energy, you begin to disintegrate and you take 50 hp worth of damage per round. You can stop this effect with divine ki that is pure enough (for instance, transforming into the good alignment god form or receiving healing from a powerful angel), by nullifying the source of the Hakai effect (defeating your opponent or knocking them out of destroyer mode), or by removing the part of you that is disintegrating. You can reduce damage from disintegration at a rate of 1 qp per -1 hp."
         +
-        "\n  – Hakai can be used up to 1 + con times per encounter (use base form con). Taking this feat gives you +1 uses of god ki per week.",
+        "\n  – Hakai can be used up to 2 times per encounter (by mortals with this feat; gods of destruction can use it more often). Taking this feat gives you +1 uses of god ki per week.",
         levelRequirement: 27,
-        preresuisites: []
+        prerequisites: []
     },
     {
-        id: "demigodOfDestcution",
+        id: "demigodOfDestruction",
         name: "Demigod of Destruction",
         category: "Techniques",
         description: "This feat requires Ultra Ego and Hakai and level 29."
         +
         "\n  – This feat gives +1 uses of god ki per week and +2 uses of Hakai per encounter. The user is still mortal and doesn't get the Hakai aura because they are not considered a true Destroyer god.",
         levelRequirement: 29,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "shadowVampire",
@@ -1287,7 +1328,7 @@ window.abilities = [
         +
         "\n  - Cure poison and disease and replaced by 'inspire dark affliction', and 'remove curse' is replaced by 'bestow curse'. Up to you and your GM what kinds of afflictions and curses the character can use. Afflictions include poisons, diseases, or energy sicknesses affecting the physical and subtle bodies, while curses are stronger and potentially can have more magical complexity than regular afflictions. Optionally, instead of rebuking undead, you can control them. If you choose this route your drain life force ability can heal undead, and inspire dark affliction can be used to buff them. You can take these shadow/vampire/necromancer themed powers as far as you want. Your GM must make sure the effect magnitudes and qp costs are reasonable. You can look at the powers from the Shadow magic school to get an idea of how to do that.",
         levelRequirement: 27,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "evilContainmentWave",
@@ -1301,7 +1342,7 @@ window.abilities = [
         +
         "\n  – If you succeed on your ranged touch attack, it requires a few seconds to put the villain in the container, so you provoke opportunity attacks from nearby foes. If you take damage and fail a concentration check, the spell fails. If your character is not epic level, using this power costs them their life, even if they are interrupted before imprisoning their target. Otherwise, it can be used 1 + con times per week.",
         levelRequirement: 5,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "triBeamCannon",
@@ -1319,9 +1360,10 @@ window.abilities = [
         +
         "\n  – The tri-beam cannon is only useable 1 + con times per encounter.",
         levelRequirement: 5,
-        preresuisites: []
+        prerequisites: []
     },
     {
+        // Supers should not be able to select this - design the prerequisites so it doesn't show up
         id: "undeath",
         name: "Undeath",
         category: "Techniques",
@@ -1329,9 +1371,10 @@ window.abilities = [
         +
         "\n  – Your character becomes undead (like a master shadow mage). They don't age but are still subject to entropy so may need to absorb ME periodically. Your maximum level increases to 20.",
         levelRequirement: 11,
-        preresuisites: []
+        prerequisites: []
     },
     {
+        // Supers should not be able to select this - design the prerequisites so it doesn't show up
         id: "ageglessness",
         name: "Agelessness",
         category: "Techniques",
@@ -1339,7 +1382,7 @@ window.abilities = [
         +
         "\n  – Your character becomes a Fae (like a super who has mastered Faerie magic). They still age but only at a rate of 1 year per decade. Your maximum level increases to 20. You can use ritual magic to enter the realm of the Fae, and you no longer dream.",
         levelRequirement: 11,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "improvedHomingAttack",
@@ -1349,7 +1392,7 @@ window.abilities = [
         +
         "\n  – You can spend +1 qp per dice to add your intelligence modifier (int) to attack rolls with ki blasts, elemental attacks, and magical or telekinetic projectiles. This is similar to Homing Ki Blast from page 50 of the main manual; you can learn that technique separately, but you can't add both your int and wis+cha to an attack with a ki blast. You can use improved homing attack to feint with a ki blast and get a bonus to attack using your deception skill (see 'cunning warrior' on page 2 of DBZ Arcana).",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "splitKiBlast",
@@ -1363,7 +1406,7 @@ window.abilities = [
         +
         "\n  – Super ki blast volley is stronger than this ability but can't be used to attack multiple foes that are very far apart.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "multiKiBlast",
@@ -1377,7 +1420,7 @@ window.abilities = [
         +
         "\n  – Multi-ki blast is particularly useful when fighting against multiple foes, but can be used effectively against a single opponent as well.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     }
 ];
 
@@ -1392,7 +1435,7 @@ window.classFeatures = [
         id: "zfighterproficiencies",
         name: "Z Fighter Proficiencies",
         category: "Z Fighters",
-        description: "Weapon and armor proficiencies include: unarmed strike, melee weapons (if they are not magical or otherwiseespecially durable, they are likely to break past the first few levels). Can wear light ormedium high tech armor that applies minimal penalty to movement speed or dexterity. Z Fighters get 3 + int skills at level 1 from: acrobatics (dexterity), athletics (strength), knowledge: metaphysics(intelligence), insight (wisdom), concentration (wisdom), perception (wisdom), or otherskills you want to be available to them (i.e. arcana or alchemy for supers with magic).",
+        description: "Weapon and armor proficiencies include: unarmed strike, melee weapons (if they are not magical or otherwise especially durable, they are likely to break past the first few levels). Can wear light ormedium high tech armor that applies minimal penalty to movement speed or dexterity. Z Fighters get 3 + int skills at level 1 from: acrobatics (dexterity), athletics (strength), knowledge: metaphysics(intelligence), insight (wisdom), concentration (wisdom), perception (wisdom), or otherskills you want to be available to them (i.e. arcana or alchemy for supers with magic).",
         levelgranted: 1
     },
     {
@@ -1463,28 +1506,61 @@ window.classFeatures = [
         name: "Conditioning I",
         category: "Z Fighters",
         description: "At levels 4, 9, 14, and 19 you get +1 to a physical attribute of your choice. Conditioning i, ii, iii, and iv are for Z Fighters only.",
-        levelgranted: 4
+        levelgranted: 4,
+        bonusSlots: [
+        {
+            allowedAbilityIds: [
+                "strengthupgrade",
+                "dexterityupgrade",
+                "constitutionupgrade"
+            ]
+        }
+    ]
     },
-    {
+    {   
         id: "conditioningii",
         name: "Conditioning II",
         category: "Z Fighters",
         description: "At levels 4, 9, 14, and 19 you get +1 to a physical attribute of your choice. Conditioning i, ii, iii, and iv are for Z Fighters only.",
-        levelgranted: 9
+        levelgranted: 9,
+        bonusSlots: [
+        {
+            allowedAbilityIds: [
+                "strengthupgrade",
+                "dexterityupgrade",
+                "constitutionupgrade"
+            ]
+        }]
     },
     {
         id: "conditioningiii",
         name: "Conditioning III",
         category: "Z Fighters",
         description: "At levels 4, 9, 14, and 19 you get +1 to a physical attribute of your choice. Conditioning i, ii, iii, and iv are for Z Fighters only.",
-        levelgranted: 14
+        levelgranted: 14,
+        bonusSlots: [
+        {
+            allowedAbilityIds: [
+                "strengthupgrade",
+                "dexterityupgrade",
+                "constitutionupgrade"
+            ]
+        }]
     },
     {
         id: "conditioningiv",
         name: "Conditioning IV",
         category: "Z Fighters",
         description: "At levels 4, 9, 14, and 19 you get +1 to a physical attribute of your choice. Conditioning i, ii, iii, and iv are for Z Fighters only.",
-        levelgranted: 19
+        levelgranted: 19,
+        bonusSlots: [
+        {
+            allowedAbilityIds: [
+                "strengthupgrade",
+                "dexterityupgrade",
+                "constitutionupgrade"
+            ]
+        }]
     },
     {
         id: "classfeature_drpenetration",
@@ -1694,7 +1770,12 @@ window.classFeatures = [
   Non-exclusive list: athletics (strength), acrobatics (dexterity), computer use (intelligence), repair (intelligence), security (intelligence), biohacking (intelligence), stealth (dexterity), sleight of hand (dexterity), pilot: mech (dexterity), pilot: vehicle (dexterity), arcana (intelligence), alchemy (wisdom), divination (wisdom), culinary arts (intelligence or wisdom), perform: specific instrument (charisma), persuasion (charisma), intimidate (charisma or strength), deception (charisma), knowledge: nature (intelligence), knowledge: history and current events (intelligence), knowledge: science (intelligence), knowledge: super science (intelligence), knowledge: metaphysics (intelligence), survival (wisdom), medicine (intelligence), insight (wisdom), investigate (intelligence), perception (wisdom), concentration (wisdom), knowledge: general/college educated (intelligence)
  */
 
-// forget how i'm supposed to keep track of proficiency and expertise in skills ....
+const skillProficiencyMultipliers = {
+    0: 0,
+    1: 1,
+    2: 1.5,
+    3: 2
+};
 
 // AI wrote most of these descriptions, I will not lie
 window.skills = [
@@ -1787,6 +1868,12 @@ window.skills = [
         name: "Culinary Arts",
         attribute: "intelligence",
         description: "Used to prepare food, understand cooking techniques, and create meals from available ingredients."
+    },
+    {
+        id: "perform_music",
+        name: "Perform: Musical Expert",
+        attribute: "charisma",
+        description: "Used to perform music with a number of instruments up to the character's base intelligence modifier."
     },
     {
         id: "performInstrumentFlute",
@@ -2172,6 +2259,8 @@ window.attacks = [
 
 //#endregion
 
+//#region ki_attacks
+
 /**
  * ki attacks drop down (must filter based on what the player knows)
 	Ki Wave
@@ -2215,7 +2304,7 @@ window.kiattacks = [
         id: "kiwave",
         name: "Ki Wave",
         detonationMode: "none",
-        logoutput: "{name} releases a wave of energy from their palm, inflicting {damage} damage on all targets within the {aoe} ft cone area of effect. Supers can avoid taking damage if they use a reaction to evade using step (roll opposed *proficiency + wis*) or make a DC {reflexDC} dexterity saving throw. If a super takes more than 10% their maximum hp in damage, they must make a DC 18 constitution saving throw or be stunned for 1 round (if stunned, they are also knocked prone until their next turn or if in the air they start to fall until their next turn). Mundane foes who take *any* damage are stunned for {stunduration} rounds unless they make a DC {constitutionDC} constitution saving throw, and they are also knocked prone if they cannot make a DC {strengthordexterityDC} strength or dexterity saving throw.",
+        logoutput: "{name} releases a wave of energy from their palm, inflicting {damage} damage on all targets within the {aoe} ft cone area of effect. Supers can avoid taking damage if they use a reaction to evade using step (roll opposed *proficiency + wis*) or make a DC {reflexDC} dexterity saving throw. If a super takes more than 10% their maximum hp in damage, they must make a DC 18 constitution saving throw or be stunned for 1 round (if stunned, they are also knocked prone until their next turn or if in the air they start to fall until their next turn). Mundane foes who take *any* damage are stunned for {stunduration} rounds unless they make a DC {constitutionDC} constitution saving throw, and they are also knocked prone if they cannot make a DC {strengthordexterityDC} strength or dexterity saving throw. {criticalhittext}",
         attackType: "ki",
         category: "Other",
         resolver: "kiwave",
@@ -2226,7 +2315,7 @@ window.kiattacks = [
         id: "smallOrbKiBlast",
         name: "Small Orb Ki Blast",
         detonationMode: "none",
-        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage. The cost is a single action or a reaction used for an opportunity attack.",
+        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage. The cost is a single action or a reaction used for an opportunity attack. {criticalhittext}",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "smallorb",
@@ -2237,7 +2326,7 @@ window.kiattacks = [
         id: "smallOrbKiBlast_halfDetonate",
         name: "Small Orb Ki Blast (Half Detonate)",
         detonationMode: "half",
-        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage; then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack.",
+        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage. Then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "smallorbhalfdetonate",
@@ -2249,7 +2338,7 @@ window.kiattacks = [
         id: "smallOrbKiBlast_Detonate",
         name: "Small Orb Ki Blast (Detonate)",
         detonationMode: "full",
-        logoutput: "{name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack.",
+        logoutput: "{name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "smallorbdetonate",
@@ -2261,7 +2350,7 @@ window.kiattacks = [
         id: "orbKiBlast",
         name: "Orb Ki Blast",
         detonationMode: "none",
-        logoutput: "{name} launches a spherical ki blast: {attack} to attack for {damage} energy damage. The cost is two consecutive actions or a full round action.",
+        logoutput: "{name} launches a spherical ki blast: {attack} to attack for {damage} energy damage. The cost is two consecutive actions or a full round action. {criticalhittext}",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "orb",
@@ -2272,7 +2361,7 @@ window.kiattacks = [
         id: "orbKiBlast_halfDetonate",
         name: "Orb Ki Blast (Half Detonate)",
         detonationMode: "half",
-        logoutput: "{name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action.",
+        logoutput: "{name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals{explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "orbhalfdetonate",
@@ -2283,7 +2372,7 @@ window.kiattacks = [
         id: "orbKiBlast_Detonate",
         name: "Orb Ki Blast (Detonate)",
         detonationMode: "full",
-        logoutput: "{name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center. {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two consecutive actions or a full round action. ",
+        logoutput: "{name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center. {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two consecutive actions or a full round action.", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "orbdetonate",
@@ -2295,7 +2384,7 @@ window.kiattacks = [
         id: "overchargedOrbKiBlast",
         name: "Swollen Ki Orb (up to double ki dice)",
         detonationMode: "full",
-        logoutput: "{name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. -- expect half of the dice are used for damage and the other half for the expanded radius (expanded radius increases the aoe)", // TO DO: Resume here
+        logoutput: "{name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. _____________expect half of the dice are used for damage and the other half for the expanded radius (expanded radius increases the aoe). {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "overchargedorb",
@@ -2306,7 +2395,7 @@ window.kiattacks = [
         id: "orbKiBlastMelee",
         name: "Orb Ki Blast (Melee)",
         detonationMode: "half",
-        logoutput: "{name} uses an action to charge a ball of burning ki and then uses a second action (or completes a full round action) to attack their foe with it in melee, pushing it against them: {attack} to attack for {damage} energy damage. The orb explodes in a cone affecting only this foe, doing {damage2} fire and sonic damage and inflicting {knockback} ft of knockback. The cost is an action to charge the blast and another action to attack with it. A single full round action can also be used.",
+        logoutput: "{name} uses an action to charge a ball of burning ki and then uses a second action (or completes a full round action) to attack their foe with it in melee, pushing it against them: {attack} to attack for {damage} energy damage. The orb explodes in a cone affecting only this foe, doing {damage2} fire and sonic damage and inflicting {knockback} ft of knockback. The cost is an action to charge the blast and another action to attack with it. A single full round action can also be used. {criticalhittext}",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "orbmelee",
@@ -2317,7 +2406,7 @@ window.kiattacks = [
         id: "doubleKiBlast",
         name: "Double Ki Blast",
         detonationMode: "none",
-        logoutput: "{name} rapidly fires two small ki blasts: {attack1} to attack for {damage1} damage and {attack2} to attack for {damage2} energy damage. The cost is a single action or a reaction used for an opportunity attack.",
+        logoutput: "{name} rapidly fires two small ki blasts: {attack1} to attack for {damage1} damage and {attack2} to attack for {damage2} energy damage. The cost is a single action or a reaction used for an opportunity attack. {criticalhittext}",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "doublekiblast",
@@ -2328,7 +2417,7 @@ window.kiattacks = [
         id: "cometBlast",
         name: "Comet Blast",
         detonationMode: "none",
-        logoutput: "{name} charges a large, dense ball of burning ki which they launch at their foe with so much speed it resembles a comet with a tail: {attack} to attack for {damage} energy damage. The cost is two consecutive actions or one full round action.",
+        logoutput: "{name} charges a large, dense ball of burning ki which they launch at their foe with so much speed it resembles a comet with a tail: {attack} to attack for {damage} energy damage. The cost is two consecutive actions or one full round action. {criticalhittext}",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "cometblast",
@@ -2339,7 +2428,7 @@ window.kiattacks = [
         id: "rayKiBlast",
         name: "Ray Ki Blast",
         detonationMode: "none",
-        logoutput: "{name} fires a beam of concentrated energy from their fingertip: {attack} to attack for {damage} energy damage. The cost is a single action.",
+        logoutput: "{name} fires a beam of concentrated energy from their fingertip: {attack} to attack for {damage} energy damage. The cost is a single action. {criticalhittext}",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "ray" ,
@@ -2350,7 +2439,7 @@ window.kiattacks = [
         id: "slashingRayKiBlast_twoSquares",
         name: "Slashing Ray Ki Blast (2 squares)",
         detonationMode: "none",
-        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in two adjacent squares. The cost is a full round action or one action to charge and a second action to attack.",
+        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in two adjacent squares. The cost is a full round action or one action to charge and a second action to attack. {criticalhittext}",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "slashingray_two",
@@ -2361,7 +2450,7 @@ window.kiattacks = [
         id: "slashingRayKiBlast_threeSquares",
         name: "Slashing Ray Ki Blast (3 squares)",
         detonationMode: "none",
-        logoutput: "slashing ray ki blast (three squares): {name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in three adjacent squares. The cost is a full round action or one action to charge and a second action to attack.",
+        logoutput: "slashing ray ki blast (three squares): {name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in three adjacent squares. The cost is a full round action or one action to charge and a second action to attack. {criticalhittext}",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "slashingray_three",
@@ -2372,7 +2461,7 @@ window.kiattacks = [
         id: "slashingRayKiBlast_fourSquares",
         name: "Slashing Ray Ki Blast (4 squares)",
         detonationMode: "none",
-        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in four adjacent squares. The cost is a full round action or one action to charge and a second action to attack.",
+        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in four adjacent squares. The cost is a full round action or one action to charge and a second action to attack. {criticalhittext}",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "slashingray_four",
@@ -2384,7 +2473,7 @@ window.kiattacks = [
         id: "overchargedRayAttack",
         name: "Overcharged Ray Attack",
         detonationMode: "none",
-        logoutput: "{name} spends {rounds} concentrating their ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the beam of energy: {attack} to attack for {damage} energy damage.",
+        logoutput: "{name} spends {rounds} concentrating their ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the beam of energy: {attack} to attack for {damage} energy damage. {criticalhittext}",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "overchargedRay",
@@ -2396,7 +2485,7 @@ window.kiattacks = [
         id: "specialbeamcannon",
         name: "Special Beam Cannon",
         detonationMode: "none",
-        logoutput: "{name} brings their middle and index fingers to a point in between their eyes and focuses intently for {rounds} while they concentrate ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if struck they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the hyper-concentrated beam of energy: {attack} to attack for {damage} energy damage. The special beam cannon is doubly effective at penetrating force fields and DR compared to a normal ray attack.",
+        logoutput: "{name} brings their middle and index fingers to a point in between their eyes and focuses intently for {rounds} while they concentrate ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if struck they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the hyper-concentrated beam of energy: {attack} to attack for {damage} energy damage. The special beam cannon is doubly effective at penetrating force fields and DR compared to a normal ray attack. {criticalhittext}",
         attackType: "ki",
         category: "Ray Ki Blasts",
         requiredTechnique: "specialBeamCannon",
@@ -2408,7 +2497,7 @@ window.kiattacks = [
         id: "beamAttack",
         name: "Beam Attack",
         detonationMode: "none",
-        logoutput: "{name} charges a ball of energy and then launches a beam ki blast from it: {attack} to attack for {damage} energy damage. The beam attack can be sustained over multiple actions or rounds (continuing to do damage each time you spend an action), but you are vulnerable while doing so - you take -6 to ac and can't move, but you may be able to drift a little if flying. The cost is a full round action or one action to charge the beam ki blast and another to launch it.",
+        logoutput: "{name} charges a ball of energy and then launches a beam ki blast from it: {attack} to attack for {damage} energy damage. The beam attack can be sustained over multiple actions or rounds (continuing to do damage each time you spend an action), but you are vulnerable while doing so - you take -6 to ac and can't move, but you may be able to drift a little if flying. The cost is a full round action or one action to charge the beam ki blast and another to launch it. {criticalhittext}",
         attackType: "ki",
         category: "Beam Ki Blasts",
         resolver: "beamattack",
@@ -2419,7 +2508,7 @@ window.kiattacks = [
         id: "beamAttack_sustain",
         name: "Beam Attack (Sustain)",
         detonationMode: "none",
-        logoutput: "{name} continues to channel energy into their beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action.",
+        logoutput: "{name} continues to channel energy into their beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action. {criticalhittext}",
         attackType: "ki",
         category: "Beam Ki Blasts",
         resolver: "beamsustain",
@@ -2430,7 +2519,7 @@ window.kiattacks = [
         id: "beamAttack_detonate",
         name: "Beam Attack (Detonate)",
         detonationMode: "full",
-        logoutput: "Instead of sustaining the beam attack, {name} channels their energy into the front of the beam to detonate it in a cone AoE affecting the current target: the directed detonation deals {damage} points of fire and sonic damage and {knockback} feet of knockback. The cost is a single action",
+        logoutput: "Instead of sustaining the beam attack, {name} channels their energy into the front of the beam to detonate it in a cone AoE affecting the current target: the directed detonation deals {damage} points of fire and sonic damage and {knockback} feet of knockback. The cost is a single action.",
         attackType: "ki",
         category: "Beam Ki Blasts",
         resolver: "beamdetonate",
@@ -2441,7 +2530,7 @@ window.kiattacks = [
         id: "beamAttack_immediate",
         name: "Beam Attack (Immediate Blast)",
         detonationMode: "none",
-        logoutput: "{name} launches a short beam attack from their palm: {attack} to attack for {damage} energy damage. This version of a beam attack is cut off quickly and so cannot be sustained. The cost is one action or a reaction used for an opportunity attack.",
+        logoutput: "{name} launches a short beam attack from their palm: {attack} to attack for {damage} energy damage. This version of a beam attack is cut off quickly and so cannot be sustained. The cost is one action or a reaction used for an opportunity attack. {criticalhittext}",
         attackType: "ki",
         category: "Beam Ki Blasts",
         resolver: "beamimmediate",
@@ -2452,7 +2541,7 @@ window.kiattacks = [
         id: "superBeamAttack",
         name: "Super Beam Attack",
         detonationMode: "none",
-        logoutput: "{name} charges a large, bright ball of energy and then launches a huge radiant beam ki blast from it: {attack} to attack for {damage} energy damage. The beam attack can be sustained over multiple actions or rounds (continuing to do damage each time you spend an action), but you are vulnerable while doing so - you take -6 to ac and can't move, but you may be able to drift a little if flying. The cost is a full round action or one action to charge the beam ki blast and another to launch it.",
+        logoutput: "{name} charges a large, bright ball of energy and then launches a huge radiant beam ki blast from it: {attack} to attack for {damage} energy damage. The beam attack can be sustained over multiple actions or rounds (continuing to do damage each time you spend an action), but you are vulnerable while doing so - you take -6 to ac and can't move, but you may be able to drift a little if flying. The cost is a full round action or one action to charge the beam ki blast and another to launch it. {criticalhittext}",
         attackType: "ki",
         category: "Beam Ki Blasts",
         requiredTechnique: "superBeamAttack",
@@ -2464,7 +2553,7 @@ window.kiattacks = [
         id: "superBeamAttack_Sustain",
         name: "Super Beam Attack (Sustain)",
         detonationMode: "none",
-        logoutput: "{name} continues to channel energy into their super beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action.",
+        logoutput: "{name} continues to channel energy into their super beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action. {criticalhittext}",
         attackType: "ki",
         category: "Beam Ki Blasts",
         requiredTechnique: "superBeamAttack",
@@ -2488,7 +2577,7 @@ window.kiattacks = [
         id: "diskKiBlast",
         name: "Disk Ki Blast",
         detonationMode: "none",
-        logoutput: "{name} shapes their ki into a spinning disk of energy and then launches it at their target: {attack} to attack for {damage} slashing and/or energy damage. The cost is a full round action or one action to shape the disk and a second one to launch it. ___________also code for if it's a critical can lose a limb", // TO DO: Resume here
+        logoutput: "{name} shapes their ki into a spinning disk of energy and then launches it at their target: {attack} to attack for {damage} slashing and/or energy damage. The cost is a full round action or one action to shape the disk and a second one to launch it. {criticalhittext}",
         attackType: "ki",
         category: "Other",
         requiredTechnique: "diskKiBlast",
@@ -2500,7 +2589,7 @@ window.kiattacks = [
         id: "superKiBlastVolley",
         name: "Super Ki Blast Volley",
         detonationMode: "none",
-        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have", // TO DO: Resume here
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Other",
         requiredTechnique: "superKiBlastVolley",
@@ -2513,7 +2602,7 @@ window.kiattacks = [
         id: "superKiBlastVolley",
         name: "Super Ki Volley (2 dice per blast)",
         detonationMode: "none",
-        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have", // TO DO: Resume here
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Other",
         requiredTechnique: "superKiBlastVolley",
@@ -2526,7 +2615,7 @@ window.kiattacks = [
         id: "superKiBlastVolley",
         name: "Super Ki Volley (3 dice per blast)",
         detonationMode: "none",
-        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have", // TO DO: Resume here
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Other",
         requiredTechnique: "superKiBlastVolley",
@@ -2538,7 +2627,7 @@ window.kiattacks = [
         id: "radiantKiBlast_Orb",
         name: "Radiant Ki Blast (Orb)",
         detonationMode: "none",
-        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it.",
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}",
         attackType: "ki",
         category: "Other",
         requiredTechnique: "radiantKiBlast",
@@ -2550,7 +2639,7 @@ window.kiattacks = [
         id: "radiantKiBlast_Ray",
         name: "Radiant Ki Blast (Ray)",
         detonationMode: "none",
-        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it." // TO DO: Resume here, rewrite
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}", // TO DO: Resume here, rewrite
         attackType: "ki",
         category: "Other",
         requiredTechnique: "radiantKiBlast",
@@ -2562,7 +2651,7 @@ window.kiattacks = [
         id: "radiantKiBlast_Beam",
         name: "Radiant Ki Blast (Beam)",
         detonationMode: "none",
-        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it." // TO DO: Resume here, rewrite
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}", // TO DO: Resume here, rewrite
         attackType: "ki",
         category: "Other",
         requiredTechnique: "radiantKiBlast",
@@ -2574,7 +2663,7 @@ window.kiattacks = [
         id: "deathBall",
         name: "Death Ball",
         detonationMode: "none",
-        logoutput: "{name} charges an orb of black crackling necrotic energy and launches it at their target: {attack} to attack for {damage} points of necrotic damage. This attack can be dodged or deflected but not blocked with the ki force field (unless the target has Divine Magic proficiency).If hit by it, the target must make a DC 15 constitution or wisdom saving throw or become demoralized and take a -4 penalty to their proficiency bonus (which can become negative) and ac for {demoralizedduration} rounds. You must wait {cooldownrounds} rounds before using this attack again. The cost is a full round action or one action to charge the orb and another to attack with it.",
+        logoutput: "{name} charges an orb of black crackling necrotic energy and launches it at their target: {attack} to attack for {damage} points of necrotic damage. This attack can be dodged or deflected but not blocked with the ki force field (unless the target has Divine Magic proficiency).If hit by it, the target must make a DC 15 constitution or wisdom saving throw or become demoralized and take a -4 penalty to their proficiency bonus (which can become negative) and ac for {demoralizedduration} rounds. You must wait {cooldownrounds} rounds before using this attack again. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}",
         attackType: "ki",
         category: "Other",
         requiredTechnique: "deathBallKiBlast",
@@ -2606,6 +2695,10 @@ window.kiattacks = [
     }
 ];
 
+// #endregion
+
+// #region elemental_attacks
+
 /**
 elemental attacks drop down (must filter based on what the player knows)
 	Fire Magic
@@ -2634,7 +2727,10 @@ elemental attacks drop down (must filter based on what the player knows)
 elemental magic also affects the "defend" button because it can give more resistance
 	plus there are many uses besides these ones, both in and out of combat - should make that clear somewhere (rulesref.html?).
 
+*/
+/**
 window.elementalattacks = [
+    // Note: Chat helped with the wording of sinkhole (sand) and freezing wind because my dad was not available to help proof-read.
     {
         id: "flames",
         name: "Flames",
@@ -2643,62 +2739,6 @@ window.elementalattacks = [
         logoutput: "{name} channels their power into magical fire to attack their foe with: {attack} to attack for {damage} fire damage. The cost is a single action or a reaction used for an opportunity attack."  
     },
 
-    -- Note: Chat helped with the wording of sinkhole (sand) and freezing wind because my dad was not available to help proof-read.
-
-    ____________need to add how many actions (or single full round action) it costs
-
-    flames cone: {name} channels their power into magical fire to burn all targets within a {coneaoe} cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damage} points of fire damage. The cost is a single action.
-
-    lightning bolt: {name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action.
-    
-    lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action.
-
-    shock (cone): {name} lashes out at foes in a cone AoE with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action.
-
-    stun (melee touch attack): {name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. Supers must make a DC {shockstundcsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsuper} rounds, while non-supers must make a DC {shockstundcnonsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsupernonsupers} rounds. The cost of this attack is a single action. 
-
-    quake (radius): {name} channels power into the Earth and causes it to quake violently in a {radius} ft radius around them. Buildings and structures take {structuraldamage} points of damage - the Game Master must decide what this means. Generally a structure can keep doing what it was built to do as long as it still has HP (for instance, a bridge doesn't collapse until it has 0 hp), while a building that has taken damage might lose some utilities but still stay upright and remain inhabitable as long as it still has hp. Mechs caught in the AoE are at risk of falling over if their pilot doesn't make a DC {mechpilotdc} piloting check. The cost of this power is two consecutive actions or a full round action.
-
-    pothole (line): {name} channels their power into the ground. They shape Earth with their will to form a {potholedepth} foot deep hole in the Earth (range limit is within {rangelimit} ft of their hand). The pilot of a targeted mech must make a DC {mechpilotdc} piloting check to avoid falling over; the pilot of a four-wheeled vehicle (but not a tank) must make a DC {vehiclepilotdc} piloting check to avoid getting stuck. The cost of this power is two consecutive actions or a full round action.
-
-    sinkhole (dirt, cone): {name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climb dc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
-    
-    sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets cane escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
-
-    ice spear (line): {name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. This attack has a secondary effect based on where it hits: {secondaryicespear}. The cost of this attack is a single action.___secondary effects include -x combat pb, -x dodge ac, and -y% ground speed.
-
-    ice shards (cone): {name} fires hardened shards of ice in a cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions.
-
-    plasma orb (line, Fire and Air): {name} compresses and heats air into a ball of plasma, then launches it at at their target: {attack} to attack for {damage} damage. The damage type can count as either fire or energy. The cost of this attack is either a full round action or one action to charge the plasma ball plus a second action to launch it.
-
-    acid splash (line, Earth and Water): {name} transmutes Earth and Water into bubbling Elemental acid and attacks their foe with it: {attack} to attack for {damage} acid damage. Mundane clothing or armor may take half damage (they use the character's Dexterity ST). The target must make a DC {acidDC} Dexterity saving throw or use their power to neutralize the acid to avoid the blinding effect, which can only be removed with healing or a cure poison effect. Blinded supers have psychic perception so they only take a -2 penalty to their proficiency bonus and dodge ac bonus instead of the normal penalties - they can sense energy but can't actually see to read or make out details like color or texture. The cost of this attack is either a full round action or one action to create the Elemental acid plus a second action to attack with it.
-
-    burning sand (line, Fire and Earth): {name} channels heat into the flowing sands and attacks their opponent's face with it: {attack} to attack for {damage} fire damage. The target must make a DC {burningsandDC} Dexterity saving throw or else be blinded - supers are blinded for {blindingduration} rounds while non-supers are blinded permanently until they receive high tech or magical healing. Proper head gear or eyewear can grant immunity to the blinding effect or else grant a bonus to the Dexterity saving throw. The cost of this attack is a single action. 
-
-    dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action.
-    
-    freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental cold and unleashing a freezing wind at their foe(s): targets in the AoE must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.
-
-    poinson kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it).
-    
-    boost: {name}'s aura intensifies: they spend {qp} ki points to increase their total flight speed by {boost} ft this round. The cost is a bonus action.
-
-    boost evade (reaction): {name} speeds up and imposes disadvantage on their opponent's attack; they must move at least 10 ft as part of the reaction but no more than {5ftper15ftofmovementbutlessthan50} ft.
-
-    step (bonus action): {name} moves so rapidly they appear to teleport {stepdistance} feet away. If they get behind or above an opponent this way their next attack gets advantage, but they must win an opposed psychcic perception check. Otherwise, they don't get advantage and their opponent has the option of spending one reaction to dodge their attack using step and optionally can spend a second reaction to counterattack.
-
-    step (reaction): {name} uses step to avoid an attack. Note: when using step to avoid an attack, your opponent can make an opposed psychic perception roll against you. If you win you can spend another reaction for a counterattack with advantage. If they win, they get advantage on their next attack against you.
-
-    instant transmission: {name} concentrates intently and then teleports {teleportdistance} feet away. They can teleport through objects, but areas can be shielded from teleportation using super science or magic. The cost is a full round action or two consecutive actions. 
-
-    beam contest: {name} spends {kidice} ki points and rolls a {opposedroll} for a beam contest; once they win a third consecutive opposed roll, the beam contest ends and they do {damage} points of energy damage to their opponent. If they have ki points remaining, they can sustain the beam attack using additional actions or starting on their next turn. Only one beam contest roll is required per turn to maintain a beam contest; optionally, the other actions can be used to regenerate ki points. A target who is being hit by a sustained beam attack can try to knock away the beam using a reaction on {name}'s turn (see page 19 of the manual).
-
-    beam contest (super beam attack): 
-    beam contest (extra effort): 
-    beam contest (extra effort + super beam attack): 
-
-    ___ remember to roll twice and take the better roll when an attack has advantage (i.e. step with counterattack, melee weapons when your foe is unarmed)_____________
-        
     {
         id: "fireball",
         name: "Fireball",
@@ -2753,7 +2793,72 @@ window.elementalattacks = [
     ],
 
     resolver: "burningSand"
-}
+
+
+    ____________need to add how many actions (or single full round action) it costs
+
+    flames cone: {name} channels their power into magical fire to burn all targets within a {coneaoe} cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damage} points of fire damage. The cost is a single action.
+
+    lightning bolt: {name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action.
+    
+    lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action.
+
+    shock (cone): {name} lashes out at foes in a cone AoE with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action.
+
+    stun (melee touch attack): {name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. Supers must make a DC {shockstundcsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsuper} rounds, while non-supers must make a DC {shockstundcnonsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsupernonsupers} rounds. The cost of this attack is a single action. 
+
+    quake (radius): {name} channels power into the Earth and causes it to quake violently in a {radius} ft radius around them. Buildings and structures take {structuraldamage} points of damage - the Game Master must decide what this means. Generally a structure can keep doing what it was built to do as long as it still has HP (for instance, a bridge doesn't collapse until it has 0 hp), while a building that has taken damage might lose some utilities but still stay upright and remain inhabitable as long as it still has hp. Mechs caught in the AoE are at risk of falling over if their pilot doesn't make a DC {mechpilotdc} piloting check. The cost of this power is two consecutive actions or a full round action.
+
+    pothole (line): {name} channels their power into the ground. They shape Earth with their will to form a {potholedepth} foot deep hole in the Earth (range limit is within {rangelimit} ft of their hand). The pilot of a targeted mech must make a DC {mechpilotdc} piloting check to avoid falling over; the pilot of a four-wheeled vehicle (but not a tank) must make a DC {vehiclepilotdc} piloting check to avoid getting stuck. The cost of this power is two consecutive actions or a full round action.
+
+    sinkhole (dirt, cone): {name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climb dc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
+    
+    sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets cane escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
+
+    ice spear (line): {name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. This attack has a secondary effect based on where it hits: {secondaryicespear}. The cost of this attack is a single action.___secondary effects include -x combat pb, -x dodge ac, and -y% ground speed.
+
+    ice shards (cone): {name} fires hardened shards of ice in a cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions.
+
+    plasma orb (line, Fire and Air): {name} compresses and heats air into a ball of plasma, then launches it at at their target: {attack} to attack for {damage} damage. The damage type can count as either fire or energy. The cost of this attack is either a full round action or one action to charge the plasma ball plus a second action to launch it.
+
+    acid splash (line, Earth and Water): {name} transmutes Earth and Water into bubbling Elemental acid and attacks their foe with it: {attack} to attack for {damage} acid damage. Mundane clothing or armor may take half damage (they use the character's Dexterity ST). The target must make a DC {acidDC} Dexterity saving throw or use their power to neutralize the acid to avoid the blinding effect, which can only be removed with healing or a cure poison effect. Blinded supers have psychic perception so they only take a -2 penalty to their proficiency bonus and dodge ac bonus instead of the normal penalties - they can sense energy but can't actually see to read or make out details like color or texture. The cost of this attack is either a full round action or one action to create the Elemental acid plus a second action to attack with it.
+
+    burning sand (line, Fire and Earth): {name} channels heat into the flowing sands and attacks their opponent's face with it: {attack} to attack for {damage} fire damage. The target must make a DC {burningsandDC} Dexterity saving throw or else be blinded - supers are blinded for {blindingduration} rounds while non-supers are blinded permanently until they receive high tech or magical healing. Proper head gear or eyewear can grant immunity to the blinding effect or else grant a bonus to the Dexterity saving throw. The cost of this attack is a single action. 
+
+    dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action.
+    
+    freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental cold and unleashing a freezing wind at their foe(s): targets in the AoE must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.
+
+    poinson kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it).
+    
+    ];
+
+ */
+
+    // #endregion
+
+// #region Other Combat Buttons
+
+/**
+    boost: {name}'s aura intensifies: they spend {qp} ki points to increase their total flight speed by {boost} ft this round. The cost is a bonus action.
+
+    boost evade (reaction): {name} speeds up and imposes disadvantage on their opponent's attack; they must move at least 10 ft as part of the reaction but no more than {5ftper15ftofmovementbutlessthan50} ft.
+
+    step (bonus action): {name} moves so rapidly they appear to teleport {stepdistance} feet away. If they get behind or above an opponent this way their next attack gets advantage, but they must win an opposed psychcic perception check. Otherwise, they don't get advantage and their opponent has the option of spending one reaction to dodge their attack using step and optionally can spend a second reaction to counterattack.
+
+    step (reaction): {name} uses step to avoid an attack. Note: when using step to avoid an attack, your opponent can make an opposed psychic perception roll against you. If you win you can spend another reaction for a counterattack with advantage. If they win, they get advantage on their next attack against you.
+
+    instant transmission: {name} concentrates intently and then teleports {teleportdistance} feet away. They can teleport through objects, but areas can be shielded from teleportation using super science or magic. The cost is a full round action or two consecutive actions. 
+
+    beam contest: {name} spends {kidice} ki points and rolls a {opposedroll} for a beam contest; once they win a third consecutive opposed roll, the beam contest ends and they do {damage} points of energy damage to their opponent. If they have ki points remaining, they can sustain the beam attack using additional actions or starting on their next turn. Only one beam contest roll is required per turn to maintain a beam contest; optionally, the other actions can be used to regenerate ki points. A target who is being hit by a sustained beam attack can try to knock away the beam using a reaction on {name}'s turn (see page 19 of the manual).
+
+    beam contest (super beam attack): 
+    beam contest (extra effort): 
+    beam contest (extra effort + super beam attack): 
+
+    ___ remember to roll twice and take the better roll when an attack has advantage (i.e. step with counterattack, melee weapons when your foe is unarmed)_____________
+        
+    
 
 ];
 */
@@ -2892,12 +2997,40 @@ window.dodgeACBonusScaling = [
 
 // #region Transformations
 
+
 window.transformations = [    
-    {id: "berserki"}
+    /**{id: "berserki"}
     {id: "kaiokeni"}
     {id: "berserkii"}
     {id: "kaiokenii"}
-    {id: "bufftransformation"}
+    {
+        id: "bufftransformation",
+        name: "Buff Transformation",
+
+        bonusHpPerLevel: ,
+        bonusQpPerLevel: ,
+        bonusCombatPb: ,
+        dodgeAcBonus: ,
+        bonusMeleeDamage: ,
+        bonusLiftingStr: ,
+        bonusSpeed: ,
+        bonusSpeedPercentage: ,
+        bonusGroundSpeed: ,
+        bonusKiDice: ,
+        bonusElementalDice: ,
+        bonusWisdom: ,
+        bonusCharisma: ,
+        unarmedDiceProgressionBonus: ,
+        bonusActionsPerRound: ,
+        bonusReactionsPerRound: ,
+        adjustedLevelIncrease: ,
+
+        duration: ,
+        qpCost: ,
+
+        special: "The user gains the standard benefits of Buff Transformation.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: " transformed into larger, hulking version of themselves."
+    },*/
     {
         id: "ssji",
         name: "Super Saiyan",
@@ -2925,14 +3058,14 @@ window.transformations = [
 
         special: "The user gains the standard benefits of Super Saiyan.",
         logOutput: " transformed into a Super Saiyan."
-    }
-    /**
+    }/**
+    
     {
-        id: "buffssj",
+        id: "buffssj",  // available if you have unlocked ssj i
         name: ,
         category: "Transformations",
         description: ,
-        levelRequirement: 11,
+        //levelRequirement: 11,
         prerequisites: []
     },
     {
@@ -2940,7 +3073,7 @@ window.transformations = [
         name: ,
         category: "Transformations",
         description: ,
-        levelRequirement: 13,
+        //levelRequirement: 13,
         prerequisites: []
     },
     {
@@ -2948,7 +3081,7 @@ window.transformations = [
         name: ,
         category: "Transformations",
         description: ,
-        levelRequirement: 13,
+        //levelRequirement: 13,
         prerequisites: []
     },
     {
@@ -2956,13 +3089,25 @@ window.transformations = [
         name: ,
         category: "Transformations",
         description: ,
-        levelRequirement: 13,
+        //levelRequirement: 13,
         prerequisites: []
     },
     ssjii
     buffssjii
     ssjiii
     buffssjiii
+
+    mki
+    mkii
+
+    supernamekian
+    oss (canon ssj4)
+
+    gkk (canon ssg)
+    ssg (similar to canon ssgss)
+    gkmk
+    ssjrose
+    beastform
 
     godformultrainstinct
     godformgoodsage
@@ -2972,6 +3117,7 @@ window.transformations = [
     godformevilsage
  */
 ];
+
 
 // #endregion
 
@@ -3173,7 +3319,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom 13 and a level that grants at least two ki blast dice. Blind one or more opponents, costing 2 qp per dice (up to maximum ki blast dice). Has a cone area of effect that can blind opponents caught within 10 ft + 5 ft per dice used. Roll insight against deception to use (+6 to deception if the opponent has never seen this technique before). If the foe loses the opposed roll, they are blinded for 1d4 + wis rounds (-6 ac and proficiency bonus, can't see; use base form wis). If a target has psychic perception, this only applies a penalty of -3 to proficiency bonus and ac for 1d4 + wis rounds. If you have used this against your foe before, they gain a +6 bonus to their insight check. Only useable 1 + wis times per day (again, use base form wis).",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     }, 
     {
         id: "diskkiblast",
@@ -3181,7 +3327,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom 15 and a level that grants at least one ki blast dice. Takes a full round action or two consecutive actions to shape and launch. Requires passing a DC 12 concentration check to shape the blast, and if you take damage while shaping it you must make a DC 15 concentration check or you lose your turn and any qp spent (DC 18 if the damage is more than 1/3rd your max hp, DC 20 if it is more than half). You are vulnerable while shaping the blast, taking -6 to defense and triggering an opportunity attack from foes who are aware of you, and you cannot attack or do anything that requires concentration. Does slashing damage with d8s and a 19-20 x3 critical chance. On a natural 20 for the critical confirmation roll, if the attack does more than 1/4th the target's maximum hp in damage they lose a limb (roll d6, left arm, right arm, left leg, right leg, head, tail).",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "superkiblastvolley",
@@ -3189,7 +3335,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires charisma 13 and constitution 13. You can spend a full round action or two consecutive actions to rapid fire ki blasts at a single opponent or multiple in a cone shape (each individual ki blast targets opponents chosen from this aoe). Each ki blast individually gets cha + wis to damage but takes penalty to hit of (-1) * (half the number of ki blasts in the volley rounded down), maximum 12 ki blasts. You can throw a volley of 1d6 + cha + wis blasts, a volley of 2d6 + cha + wis blasts, or a volley of 3d6 + cha + wis blasts, but the total dice cannot exceed your ki blast dice allotment. For instance, if you have 12 ki blast dice you can throw a volley of 6 ki blasts that each deal 2d6 + cha + wis damage but take -3 to hit. If you have dice left over, they are not used and you spend fewer qp.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "poisonkinesis",
@@ -3197,7 +3343,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires intelligence 15 and wisdom 13 as well as both Earth and Water magic. Spend an action and use a DC 15 concentration check to turn water (at least an ounce or two) plus a small amount of organic material or dirt into elemental poison. Poison does necrotic damage (use the elemental attack chart; costs 5 qp per dice and uses a d6) and can damage a single physical attribute by 2 per round if the character fails a DC 15 + (number of dice used) + int constitution saving throw (roll at the start of each turn, supers add half their adjusted level). The attribute affected depends on the type of poison, which becomes inert after 1d4 rounds. Any type of healing magic or tech that restores the lost hit points will reverse the attribute damage as well. If an attribute is reduced to 0, the character dies.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "heal",
@@ -3205,7 +3351,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires a divine or angelic super qi lineage, wisdom 13, and charisma 13. Sages and Healers get the ability to heal automatically and don't benefit from taking this feat. You can use super qi to heal up to (level)/2 rounded down worth of d4's of hp per encounter. It requires a DC 15 concentration check to use, and you lose the action and qp if you fail. Add cha + wis to the amount healed each round. You don't have to use the dice all at once, so taking longer will allow you to benefit more from your wis and cha. Each dice costs 2 qp.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "radiantkiblast",
@@ -3213,7 +3359,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires the ability to heal with super qi. You can use a ki blast technique of your choice that deals extra damage to evil undead, demons, or possessed people. Z Fighters multiply their ki blast damage by 3 instead of 2 after rolling. Sages and Healers multiply their ki blast damage by 3 after rolling. Costs an additional 1 qp per dice.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "spiritbomb",
@@ -3221,7 +3367,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires a pure heart and level 7. The spirit bomb is like an orb shaped ki blast, except the dice are all d20s for evil foes caught in the blast, or d4s versus non-evil targets. The capacity of a spirit bomb is increased beyond your normal limitations because the energy is not all yours. Each action you spend overcharging it gives 1 extra ki dice up to 2 * (your max base form ki dice) + (dice from transformations) in addition to increasing its size and hence its detonation aoe. Each round you spend doubles its diameter up to a max of 12 ft. Also, using a full round action lets you charge 1 more ki dice. Costs 3 qp per dice for the initial blast, then 2 qp per extra dice after that. Forming the initial blast requires two full rounds, and during this time or while overcharging you cannot attack and take a -6 to ac. If hit you must make a DC 15 constitution saving throw or concentration check (DC 18 if the damage is more than 1/3rd your max hp, or DC 20 if it is more than 1/2 your max hp) or you lose the spirit bomb and qp you spent. Only works if you have pure intentions and your opponent is evil and intends to harm innocents. Gets +wis and +4 proficiency bonus to attack against an evil foe. Damage is not doubled for Z Fighters; instead, both Z Fighters and Sages or Healers multiply the damage by 1.5x after rolling. Useable once per encounter, but you can try again after 2d4 rounds if you are interrupted before launching the attack.",
         levelRequirement: 7,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "deathball",
@@ -3229,7 +3375,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires a demonic lineage or possession by an evil spirit or entity – also, you must be non-good unless you are possessed. You can form a ki blast that is pure black and does necrotic damage. It can't be blocked (unless you are like Jesus), only deflected or dodged. If hit by it, you must make a DC 15 constitution or wisdom saving throw or become demoralized and take a -4 penalty to your proficiency bonus (which can become negative) and ac for 1d4 rounds. Costs 2 extra qp per dice and has a 1d4 round cooldown.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "magictelekinesis",
@@ -3237,7 +3383,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "This ability usually requires a magical lineage in addition to being able to use super qi. Witches and Channelers class can learn this, but they will be limited by the small amounts of mp they have unless they pool their mp together. In power it is like controlled telekinesis but with twice the strength and range. It cannot be used to induce sudden accelerations. This means it is not good for flinging projectiles, but it can lift heavier objects. Another use is to cast 'hold person', which works like freeze (see page 22) but has twice the range and gets +4 to the TK modifier. Costs the same as controlled telekinesis, but uses qp or mp, and requires a DC 12 or more concentration check to use.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "astralprojection",
@@ -3245,7 +3391,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom 13. Sages, Healers, Witches, and Channelers get this automatically. This can be used to explore the world in between the material and spirit worlds outside of body, or to share a mental space with an ally in order to train while linked through meditation. If attacked, you can instantly return to your body.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "shield",
@@ -3253,7 +3399,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires magic telekinesis. You can erect a telekinetic force barrier to protect yourself and allies. It requires an action and 12 qp plus 8 qp per adjacent ally to set up. Maintaining it requires a DC 15 concentration check each round or when you take damage, and during this time you can't use actions or reactions or else it cancels the force barrier. The shield absorbs damage from physical projectiles at a rate of 1 qp per 10 points of damage, and from elemental or energy attacks (including explosions) at a rate of 1 qp per 2 damage.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "fusion",
@@ -3261,7 +3407,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Only useable by natural supers; requires level 5 and wisdom 13. If both you and an ally have this ability, you can fuse into a new, more powerful humanoid. Requires spending 20 qp and a full round action. Both supers must pass a DC 15 proficiency + wis + int check. If both fail, the fusion is just unsuccessful and they both lose 20 qp and they have to wait 2d4+1 rounds to try again. If only one fails, then it is partially successful but the new character has the lower of their two power levels and ability scores, and must stay in this state for at least one minute (10 rounds). If both succeed, the new character has double the weaker character's power level (just add them if they are the same). The fused character knows both of their skills and techniques and transformations, and has the better of each of their attributes. If the new level is above 25, see page 10. If the fusion is successful it lasts for 25 + con + cha minutes (use the fused character's attributes; each minute is 10 rounds). You can use Tier I or Tier II transformations while fused, but not Tier III transformations. Tier II transformations shorten the duration of fusion and can cause it to end prematurely: SSJ I or MK I makes the clock run at twice the rate, while SSJ II or MK II makes it run at three times the rate, and SSJ3/SN/OSS at four times the rate. Fusion has 1+con uses per day.",
         levelRequirement: 3,
-        preresuisites: [] 
+        prerequisites: [] 
     },
     {
         id: "homingkiblast",
@@ -3277,7 +3423,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom 18 and level 11. If the character has a magical lineage, they can create an altered time rate field of no more than a few cubic feet in size (depends on power level) that makes time flow faster or slower for things within. This is generally not useable against other organics or supers, with the exception of small animals or insects. It costs a lot of energy to use, and it's unlikely a super or magic user could maintain an altered time rate field for more than a few minutes. For supers, this ability lets them enhance their altered time rate and super speed, giving bonuses for that round. Costs a bonus action and 30 qp to use, gain 1 extra action and reaction, and gain a +20% bonus to flight speed and a +4 to ac until your next turn. Has a 1d4 round cooldown.",
         levelRequirement: 11,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "immolationblast",
@@ -3285,7 +3431,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires charisma 15 and level 13. This is the attack that Vegeta uses a few times where he puts his hands on the opponent's chest and incinerates them with a big ki blast. It only works if your opponent is half your adjusted level or lower. You must succeed on a melee touch attack, and then make an opposed proficiency + cha roll (use base form cha). If you win, deal maximum damage using d10's and at least 6 dice, but it costs 5 qp per dice. If you lose, your opponent gets an opportunity attack against you with advantage.",
         levelRequirement: 13,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "instanttransformation",
@@ -3293,7 +3439,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom and charisma 13 and level 7. You can use a reaction to use a Tier I or Tier II transformation, or do it as a bonus action on your turn. Also, the qp cost to initiate these transformations is reduced by half.",
         levelRequirement: 7,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "specialbeamcannon",
@@ -3301,7 +3447,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom 15, proficiency with the concentration skill, and the ability to use ki blasts. You can overcharge a ray attack to up to 2x the normal damage dice instead of just 1.5x. In addition, once overcharged to at least 1.5x max dice, its damage costs 4 qp per 1 damage to resist using super qi (or a super science force field) instead of 2 qp per 1 damage, and each point of damage counts as double against damage reduction. I.e., if you use this against armor plating that provides DR 10 and you roll 20 damage, the first 5 points of damage negate the DR and the remaining 15 points can damage the target.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "superbeamattack",
@@ -3309,7 +3455,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom or charisma 13 and constitution 15 and the ability to use ki blasts. You can spend an extra 1 qp per dice to do a beam attack that does d12 per dice instead of d10, and you can keep the blast going by spending 5 qp per 2 dice; if you are rooted to the Earth, you can instead spend 3 qp per 2 dice to maintain the blast. This technique cannot be used as a reaction to initiate a beam contest unless your opponent is also using a super beam attack technique (because it takes longer to charge). You can turn a beam attack into a super beam attack while doing damage or during a beam contest, but you must pay the extra 1 qp per 2 dice per action; doing this will give you a +2 bonus to the opposed rolls for a beam contest. Otherwise the same rules apply as for a regular beam attack.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "stormavatar",
@@ -3317,7 +3463,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires intelligence and wisdom 13 and proficiency with air magic. When using a lightning attack against a foe, you can make it branch out to a number of nearby foes (up to half the attack's range away from the primary target) equal to 3 + int. In addition, when targeted with shock damage, you can absorb up to your own maximum elemental damage dice worth of damage. Instead of damaging you, you absorb 2 qp for each damage dice. Damage in excess of this can be negated normally by spending qp.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "instanttransmission",
@@ -3325,7 +3471,7 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom 15 and level 9. You can teleport up to three times as far as using step (and unlike with step you can teleport through things), but it requires a full round action and passing a DC 15 concentration check. If you have more than one action per turn, you can use two consecutive actions instead, and you still have to pass the DC 15 concentration check. The qp cost is the same as if you were using step. You can assume your character uses some form of psychic perception if they can't see their destination. Areas can be blocked off from teleportation using super science or magic.",
         levelRequirement: 9,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "multiform",
@@ -3337,7 +3483,7 @@ window.magicAndOtherTechniques = [
         +
         "\n  – For two duplicates, reduce your ME by (current level * 400). Split this ME with your two duplicates. You and they are four levels lower than normal. Otherwise this works the same.",
         levelRequirement: 5,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "divineMagic",
@@ -3345,7 +3491,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "Divine magic gives supers similar powers to what Sages and Healers get, but with an arcane flavor. The second and third level feats for Divine magic represent increased ability to channel and manipulate Divine energy. See pages 6 and 7 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "evocationMagic",
@@ -3353,7 +3499,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "Evocation lets supers use magical energy and ki to manifest physically tangible constructs. In combination with elemental magic, Evocation lets them use elemental ki blasts or add elemental damage to their melee attacks. The second and third level Evocation feats represent increased ability to harness and shape magical and subtle energies. See pages 8 - 11 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "cosmicMagic",
@@ -3361,7 +3507,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "Cosmic magic gives supers power over gravity and the space-time continuum; eventually they can learn to travel between dimensions. So, the domain of cosmic magic is not just the material world and physics but also the supernatural layers of reality and metaphysics. There are many powers that proficiency with this school of magic can grant, but some of the main ones relevant to supers are: level 1 improves their step power and gives them some control over gravity and pocket dimensions, level 2 gives them the ability to teleport by warping space time and the ability to temporarily phase into another dimension to avoid attacks, and level 3 lets them travel in between the physical universe and Otherworld or Hell. Proficiency with Cosmic magic plus other schools of magic can grant a few other useful powers. See pages 12 and 13 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "transmutationMagic",
@@ -3369,7 +3515,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "Transmutation magic lets supers alter matter and energy. This could be direct physical alteration, or it could be alteration of physical, energetic, or magical properties. This alteration is usually temporary, but at higher levels it might be possible to transmute something semi-permanently. Supers can use transmutation magic to change properties such as mass, time rate, and size. Transmutation has synergy with a few other magic schools. See pages 14 - 17 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "arcaneMagic",
@@ -3377,7 +3523,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "The Arcana school is concerned with the nature and workings of magic and of the magic reality warping field itself. Arcana specialists are highly attunted to magic. They learn to channel magic more efficiently; they are better at detecting magic and at analyzing magical auras; they can learn to nullify, reflect, or absorb spells cast at them; and they get the ability to create, mend, or destroy enchanted items. This magic school has synergy with many others. See pages 17 - 19 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "shadowMagic",
@@ -3385,7 +3531,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "Shadow magic is opposed to Divine magic. It is rare but not unheard of for a mage to become skilled at channeling the dark and light sides of magic, but it is impossible to truly devote oneself to both. Shadow magic can grant dark powers over life and death to those who are willing to go against their better natures to learn to channel it, but it is inherently evil with a tendency to corrupt its users. See pages 19 - 21 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "faerieMagic",
@@ -3393,7 +3539,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "Faerie magic is tied to nature spirits and other beings who inhabit regions close to the astral plane. It is used by these beings to fulfill the purpose for which they were originally created, which is to watch over the animals, plants, fungi, and other living things that belong to the natural world. Mortals can also learn to harness this type of magic to gain powers that affect living things directly at the biological level as well as at the energetic, magical, or spiritual levels. See pages 21 - 23 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "enchantmentMagic",
@@ -3401,7 +3547,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "The Enchantment school of magic works directly on the minds and hearts of other intelligent beings. It is usually used to control or manipulate them, but it has some benign uses as well. It is a very powerful type of magic, but mastering it requires a strong will as well as a lot of subtlety and natural empathic ability. See pages 23 - 25 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     },
     {
         id: "illusionMagic",
@@ -3409,7 +3555,7 @@ window.magicAndOtherTechniques = [
         category: "Magic",
         description: "Illusion magic gives skilled users the ability to create convincing illusions. These may be made of real light and sound, though they lack physical substance unless Evocation magic is also used. Illusion can be especially effective against opponents who don't have a way of telling the caster's llusions from reality. Some powers useful to supers include making illusory copies of themselves while fighting, disguising themselves or others to look like someone else while adventuring, making themselves partially or fully invisible, or tricking their opponents in order to gain advantage during combat. See pages 25 - 27 in DBZ Arcana for the full description of spells and abilities granted at each tier.",
         levelRequirement: 3,
-        preresuisites: []
+        prerequisites: []
     }
 ];
 
@@ -3581,7 +3727,7 @@ window.items = [
             damageResistance: 10,
             maxHP: 30,
             drPenetrationMultiplier: 1
-        }
+        },
 
         description: "This is an ordinary double-edged sword made from stainless steel. It has DR 10 and 30 hit points. Attacks with a melee weapon against an unarmed opponent have advantage, but a weapon can be sundered or its wielder disarmed.",
 
@@ -3601,7 +3747,7 @@ window.items = [
             damageResistance: 30,
             maxHP: 50,
             drPenetrationMultiplier: 2
-        }
+        },
 
         description: "This is double-edged sword made using Capsule Corporation super science and exotic materials. It has DR 30 and 50 hit points. Because of its hardness and keen edge each point of damage counts twice for penetrating damage resistance, but this doesn't stack with the level 4 DR Penetration ability that supers get. Attacks with a melee weapon against an unarmed opponent have advantage, but a weapon can be sundered or its wielder disarmed.",
 

@@ -238,7 +238,7 @@ const characterState = {
         special: ""
     },
 
-    inventory = [],
+    inventory: [],
     /*{
         itemId: "steelSword",
         quantity: 1
@@ -249,7 +249,7 @@ const characterState = {
     }*/
     
 
-    equipmentSlots = {
+    equipmentSlots: {
         armor: null,    // fill it with something like "saiyanArmorGrunt", an item id
         mainHand: null, // fill it with something like "steelSword", an item id
         offHand: null,
@@ -291,6 +291,15 @@ const characterState = {
         improvedHomingAttack: false
     },
 
+    grantedClassFeatures: [],
+
+    availableBonusSlots: [],
+
+    abilitySlots: {
+
+
+    },
+
     // class features, backgrounds, feats and upgrades, techniques, transformations, and skills
     selectedAbilities: {
         backgroundId: null,
@@ -315,7 +324,13 @@ const characterState = {
         martialArtsI: false,
         martialArtsII: false,
         martialArtsIII: false
-    }
+    },
+
+    skillSelections: {},
+
+    skillProficiencies: {},
+
+    skillBonuses: {},
 
 };
 
@@ -392,11 +407,27 @@ function setupStatListeners() {
     });
     // equipment bonuses and transformation bonuses are handled with the "transformn" and "equip" buttons
     */
+
+    document.getElementById("characterLevel").addEventListener("change", event => {
+    if (event.target.value === "") return;
+
+    characterState.calculatedStats.level = Number(event.target.value);
+
+    console.log("Character level updated:", characterState.calculatedStats.level);
+
+    calculateAllStats();
+    renderAllStats();
+});
 }
 
-
 function calculateAllStats() {
-    calculateAbilityBonuses();
+    console.log("calculateAllStats started");
+
+    resetSkillState();
+    calculateGrantedClassFeatures();
+    validateAbilitySlots();
+    calculateSelectedAbilities();
+
     calculateActualAttributes();
 
     calculateLevelBasedStats();
@@ -416,6 +447,8 @@ function calculateAllStats() {
     calculateFlightSpeed();
     calculateLiftingStrengthMultiplier();
     calculateDamageResistance();
+
+    console.log("calculateAllStats completed");
 }
 
 function calculateLevelBasedStats() {
@@ -432,8 +465,8 @@ function calculateLevelBasedStats() {
     stats.proficiencyBonus =
         getProficiencyBonus(stats.level);
 
-    stats.battlePower =
-        getBattlePower(stats.level);
+    stats.battlePower = 1250;
+        // getBattlePower(stats.level); TO DO: Resume here, have to actually write the getBattlePower function
 
     stats.groundSpeed =
         calculateGroundSpeed(stats.level) +
@@ -505,13 +538,13 @@ function calculateDicePools() {
     const level =
         characterState.calculatedStats.level;
 
-    characterState.calculatedStats.maxKiDice =
-        getMaxKiDiceFromLevel(level) +
-        (characterState.transformationBonuses.bonusKiDice || 0);
+    characterState.calculatedStats.maxKiDice = 5;   // TO DO: Resume here, write getMaxKiDiceFromLevel and do whatever else I have to do
+        //getMaxKiDiceFromLevel(level) +
+        //(characterState.transformationBonuses.bonusKiDice || 0);
 
-    characterState.calculatedStats.maxElementalDice =
-        getMaxElementalDiceFromLevel(level) +
-        (characterState.transformationBonuses.bonusElementalDice || 0);
+    characterState.calculatedStats.maxElementalDice = 5; // TO DO: Resume here, write getMaxKiDiceFromLevel and do whatever else I have to do
+        //getMaxElementalDiceFromLevel(level) +
+        //(characterState.transformationBonuses.bonusElementalDice || 0);
 }
 
 function calculateSavingThrows() {
@@ -663,8 +696,8 @@ function calculateFlightSpeed() {
     const level =
         characterState.calculatedStats.level;
 
-    const baseFlightSpeed =
-        getFlightSpeedFromLevel(level);
+    const baseFlightSpeed = 1000;   // TO DO: Resume here, write getFlightSpeedFromLevel
+        //getFlightSpeedFromLevel(level);
 
     const transformationBonus =
         calculateTransformationSpeedBonus(
@@ -678,14 +711,14 @@ function calculateFlightSpeed() {
 }
 
 function calculateLiftingStrengthMultiplier() {
-    const baseMultiplier =
-        getLiftingStrengthMultiplierFromLevel(
-            characterState.calculatedStats.level
-        );
+    const baseMultiplier = 2;   // TO DO: Resume here, fill it out properly
+        //getLiftingStrengthMultiplierFromLevel(
+            //characterState.calculatedStats.level
+        //);
 
-    const transformationMultiplier =
-        characterState.transformationBonuses
-            .bonusLiftingStrengthMultiplier || 1;
+    const transformationMultiplier = 1;     // TO DO: Resume here, fill it out properly
+        //characterState.transformationBonuses
+            //.bonusLiftingStrengthMultiplier || 1;
 
     characterState.calculatedStats.liftingStrengthMultiplier =
         baseMultiplier * transformationMultiplier;
@@ -718,15 +751,43 @@ function renderAllStats() {
 }*/
 
 function renderAllStats() {
+    console.log("renderAllStats called");
+
     renderBaseStats();
     renderActualAttributes();
     renderAttributeModifiers();
     renderResources();
     renderCombatStats();
-    renderMovementStats();
+    //renderMovementStats();    // TO DO: Resume here, write the function
     renderActiveTransformation();
     renderEquipment();
+
+    renderAbilityPanels();
+
     updateAllSkillBonuses();
+
+    renderSpecialConditions();
+}
+
+function renderBaseStats() {
+    document.getElementById("characterName").value =
+        characterState.name;
+
+    document.getElementById("characterClass").value =
+        characterState.characterClass;
+
+    document.getElementById("characterLevel").value =
+        characterState.calculatedStats.level;
+
+    // TODO: Render race.
+
+    // TODO: Render XP.
+
+    // TODO: Render base attribute scores.
+    document.getElementById("strength").value =
+        characterState.baseStats.strength;
+
+    // TODO: Render other player-controlled values.
 }
 
 function renderActualAttributes() {
@@ -767,6 +828,10 @@ function renderAttributeModifiers() {
 
     document.getElementById("charismaModifier").textContent =
         formatMod(getAbilityModifier("charisma"));
+}
+
+function renderCombatStats() {
+    // TO DO: Render calculated combat statistics.
 }
 
 function setInputValue(id, value) {
@@ -839,6 +904,14 @@ function updateSheet() {
     }
 }
 
+document.getElementById("characterClass")
+    .addEventListener("change", function () {
+        characterState.characterClass = this.value;
+
+        calculateAllStats();
+        renderAllStats();
+    });
+
 //#endregion
 
 
@@ -847,6 +920,16 @@ function updateSheet() {
 // ======================================================
 
 //#region Initialization / DOMContentLoaded
+
+document.addEventListener("DOMContentLoaded", function () {
+    initializeAbilitySlots();
+    setupSpecialConditionListeners();
+    setupStatListeners();
+    renderSkills();
+
+    calculateAllStats();
+    renderAllStats();
+});
 
 function getActualAttribute(attribute) {
     const base =
@@ -948,30 +1031,6 @@ function getConditioningBonus(
     return total;
 }
 
-function calculateAbilityBonuses() {
-    characterState.bonusesAbilities = {
-        strength: 0,
-        dexterity: 0,
-        constitution: 0,
-        intelligence: 0,
-        wisdom: 0,
-        charisma: 0
-    };
-
-    characterState.abilities.forEach(ability => {
-        if (ability.effects) {
-            const attribute = ability.effects.attribute;
-            const amount = ability.attributeBonus.value;
-
-            characterState.bonusesAbilities[attribute] += amount;
-        }
-    });
-
-    characterState.conditioningChoices.forEach(attribute => {
-    characterState.bonusesAbilities[attribute] += 1;
-    });
-}
-
 function getAbilityModifier(attribute) {
     const actualAttributeNames = {
         strength: "actualStrength",
@@ -1038,14 +1097,14 @@ function calculateTransformationSpeedBonus(
     preTransformationSpeed,
     transformation
 ) {
-    const flatBonus =
-        Number(transformation.bonusSpeed) || 0;
+    const flatBonus = 0;    // TO DO: Resume here, fill this out properly
+        //Number(transformation.bonusSpeed) || 0;
 
-    const percentageBonus =
-        preTransformationSpeed *
-        ((Number(
-            transformation.bonusSpeedPercentage
-        ) || 0) / 100);
+    const percentageBonus = 0;  // TO DO: Resume here, fill this out properly
+        //preTransformationSpeed *
+        //((Number(
+            //transformation.bonusSpeedPercentage
+        //) || 0) / 100);
 
     return Math.max(
         flatBonus,
@@ -1214,18 +1273,18 @@ function recalculateCharacter() {
 
 // javascript for abilities section
 
-document.addEventListener("DOMContentLoaded", function () {
-    const levelInput = document.getElementById("characterLevel");
+let normalSlotTemplate = null;
 
+function initializeAbilitySlots() {
     const abilityList =
         document.querySelector("#abilities .ability-list");
 
-    if (!levelInput || !abilityList) {
-        console.error("Could not find the ability-slot elements.");
+    if (!abilityList) {
+        console.error("Could not find the ability list.");
         return;
     }
 
-    const normalSlotTemplate = Array.from(
+    normalSlotTemplate = Array.from(
         abilityList.querySelectorAll(".ability-entry")
     ).find(function (entry) {
         const source = entry.querySelector(".ability-source");
@@ -1239,60 +1298,61 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    normalSlotTemplate.remove();
+}
 
-    function createAbilitySlots() {
-        const characterLevel =
-            Math.max(0, Number.parseInt(levelInput.value, 10) || 0);
+function createAbilitySlots() {
+    console.log("createAbilitySlots called");
+    console.log("Slot template:", normalSlotTemplate);
+    console.log("Level:", characterState.calculatedStats.level);
 
-        /*
-         * Remove previously generated general slots.
-         * Bonus slots are not removed.
-         */
-        abilityList
-            .querySelectorAll(".ability-entry[data-general-slot='true']")
-            .forEach(function (entry) {
-                entry.remove();
-            });
+    const abilityList =
+        document.querySelector("#abilities .ability-list");
 
-        /*
-         * Remove the original example/template from view.
-         * We retain normalSlotTemplate in memory so it can still be cloned.
-         */
-        normalSlotTemplate.remove();
-
-
-        /*
-         * Level 3, 5, 7, 9, and so on.
-         *
-         * If the character is level 6, the loop stops at level 5.
-         * If the character is level 7, it includes level 7.
-         */
-        for (let slotLevel = 3; slotLevel <= characterLevel; slotLevel += 2) {
-            const slot = normalSlotTemplate.cloneNode(true);
-
-            slot.dataset.generalSlot = "true";
-            slot.dataset.slotLevel = String(slotLevel);
-
-            prepareEmptySlot(slot, slotLevel);
-
-            /*
-             * Insert general slots before the first bonus slot.
-             */
-            const firstBonusSlot = findFirstBonusSlot(abilityList);
-
-            if (firstBonusSlot) {
-                abilityList.insertBefore(slot, firstBonusSlot);
-            } else {
-                abilityList.appendChild(slot);
-            }
-        }
-
+    if (!abilityList || !normalSlotTemplate) {
+        console.error("General ability slots not initialized.");
+        return;
     }
 
-    function prepareEmptySlot(slot, slotLevel) {
+    const characterLevel =
+        characterState.calculatedStats.level;
+
+    // Remove previously generated general slots.
+    abilityList
+        .querySelectorAll(".ability-entry[data-general-slot='true']")
+        .forEach(function (entry) {
+            entry.remove();
+        });
+
+    // Generate slots for levels 3, 5, 7, 9, etc.
+    for (let slotLevel = 3; slotLevel <= characterLevel; slotLevel += 2) {
+        const slot = normalSlotTemplate.cloneNode(true);
+
+        slot.dataset.generalSlot = "true";
+        slot.dataset.slotLevel = String(slotLevel);
+
+        prepareEmptySlot(slot, slotLevel);
+
+        const firstBonusSlot = findFirstBonusSlot(abilityList);
+
+        if (firstBonusSlot) {
+            abilityList.insertBefore(slot, firstBonusSlot);
+        } else {
+            abilityList.appendChild(slot);
+        }
+    }
+}
+
+// things i took out of the DOM
+
+function prepareEmptySlot(slot, slotLevel) {
     const heading = slot.querySelector("h4");
     const levelBadge = slot.querySelector(".ability-level");
     const select = slot.querySelector("select");
+
+    // NEW: Identify the button and the unique slot.
+    const changeButton = slot.querySelector(".change-ability");
+    const slotId = `general-${slotLevel}`;
 
     const textInputs = slot.querySelectorAll(
         ".ability-entry-fields input"
@@ -1311,17 +1371,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (select) {
-    populateAbilitySelect(
-        select,
-        function (ability) {
-            return ability.category !== "Backgrounds";
-        }
-    );
+        populateAbilitySelect(
+            select,
+            function (ability) {
+                return ability.category !== "Backgrounds";
+            }
+        );
 
-    select.addEventListener("change", function () {
-        previewSelectedAbility(slot);
-    });
-}
+        select.addEventListener("change", function () {
+            previewSelectedAbility(slot);
+        });
+    }
 
     textInputs.forEach(function (input) {
         const labelText = input
@@ -1342,6 +1402,27 @@ document.addEventListener("DOMContentLoaded", function () {
         description.placeholder =
             "The selected ability's description will appear here.";
     }
+
+    // NEW: Restore the previously committed selection.
+    if (select) {
+        select.value =
+            characterState.abilitySlots[slotId] ?? "";
+
+        previewSelectedAbility(slot);
+    }
+
+    // NEW: Commit the selection when Change is clicked.
+    if (changeButton && select) {
+        changeButton.addEventListener("click", function () {
+            const abilityId = select.value;
+
+            if (abilityId) {
+                selectAbility(slotId, abilityId);
+            } else {
+                deselectAbility(slotId);
+            }
+        });
+    }
 }
 
     function findFirstBonusSlot(list) {
@@ -1354,18 +1435,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 source.textContent.trim() === "Bonus Slot";
         });
     }
-
-    /*
-     * Build the initial slots when the page loads.
-     */
-    createAbilitySlots();
-
-    /*
-     * Rebuild them whenever the character level changes.
-     */
-    levelInput.addEventListener("change", createAbilitySlots);
-    levelInput.addEventListener("input", createAbilitySlots);
-});
 
 // fill drop downs
 
@@ -1598,8 +1667,11 @@ function setSelectedBackground() {
         return;
     }
 
-    characterState.backgroundId =
+    characterState.selectedAbilities.backgroundId =
         background.id;
+
+    calculateAllStats();
+    renderAllStats();
 
     renderBackground();
 
@@ -1626,7 +1698,7 @@ function renderBackground() {
 
     const background =
         getBackgroundById(
-            characterState.backgroundId
+            characterState.selectedAbilities.backgroundId
         );
 
     if (!background) {
@@ -1648,19 +1720,6 @@ document.addEventListener(
     }
 );
 
-function applyAbilityState(ability) {
-    const key = ability.stateKey;
-    const value = ability.stateValue;
-
-    if (!key) return;
-
-    if (typeof value === "boolean") {
-        characterState.selectedAbilities[key] = value;
-    } else if (typeof value === "number") {
-        characterState.selectedAbilities[key] += value;
-    }
-}
-
 function removeAbilityState(ability) {
     const key = ability.stateKey;
     const value = ability.stateValue;
@@ -1674,23 +1733,393 @@ function removeAbilityState(ability) {
     }
 }
 
+
 function calculateClassFeatures(characterClass, level) {
-    return classFeatures[characterClass].filter(
-        feature => feature.requiredLevel <= level
+    const classCategoryMap = {
+        ZFighter: "Z Fighters",
+        Sage: "Sages",
+        ArcaneMystic: "Arcane Mystics"
+    };
+
+    const category = classCategoryMap[characterClass];
+
+    return classFeatures.filter(function (feature) {
+        return (
+            feature.levelgranted <= level &&
+            (
+                feature.category === category ||
+                feature.category === "All Supers"
+            )
+        );
+    });
+}
+
+function renderClassFeatures(grantedFeatures) {
+    const abilityList = document.querySelector(
+        "#class-features .ability-list"
     );
+
+    const template = document.getElementById(
+        "classFeatureTemplate"
+    );
+
+    if (!abilityList || !template) {
+        console.error("Class feature elements not found.");
+        return;
+    }
+
+    // Remove previously rendered class features.
+    abilityList.querySelectorAll(".automatic-entry")
+        .forEach(function (entry) {
+            entry.remove();
+        });
+
+    // Generate an entry for each granted class feature.
+    grantedFeatures.forEach(function (feature) {
+        const entry = template.content
+            .firstElementChild.cloneNode(true);
+
+        const heading = entry.querySelector("h4");
+        const levelBadge = entry.querySelector(".ability-level");
+        const textInputs = entry.querySelectorAll("input");
+        const description = entry.querySelector("textarea");
+
+        heading.textContent = feature.name;
+        levelBadge.textContent = `Level ${feature.levelgranted}`;
+
+        textInputs[0].value = "Class Feature";
+        textInputs[1].value = feature.category;
+
+        description.value = feature.description;
+
+        abilityList.appendChild(entry);
+    });
 }
 
-// Maybe I should write this? TO DO: Resume here
-function calculateSelectedAbilities() {}
+function selectAbility(slotId, abilityId) {
+    characterState.abilitySlots[slotId] = abilityId;
 
-function selectAbility(abilityId) {
-    characterState.selectedAbilities[abilityId] = true;
+    calculateAllStats();
+    renderAllStats();
 }
 
-function deselectAbility(abilityId) {
-    characterState.selectedAbilities[abilityId] = false;
+function deselectAbility(slotId) {
+    delete characterState.abilitySlots[slotId];
+
+    calculateAllStats();
+    renderAllStats();
+}
+function applyAbilityState(ability) {
+    const key = ability.stateKey;
+    const value = ability.stateValue;
+    const selected = characterState.selectedAbilities;
+
+    if (!key) return;
+
+    if (!Object.hasOwn(selected, key)) {
+        console.warn(`Unknown ability state key: ${key}`);
+        return;
+    }
+
+    if (typeof value !== typeof selected[key]) {
+        console.warn(`Incorrect state value type for: ${key}`);
+        return;
+    }
+
+    if (typeof value === "boolean") {
+        selected[key] = value;
+    } else if (typeof value === "number") {
+        selected[key] += value;
+    }
 }
 
+function applyAbilityEffects(ability) {
+    for (const effect of ability.effects ?? []) {
+        switch (effect.type) {
+
+            case "attributeBonus":
+                characterState.bonusesAbilities[
+                    effect.attribute
+                ] += effect.value;
+                break;
+
+            case "skillProficiency":
+              grantSkillProficiency(
+              effect.skillId,
+              effect.rank ?? 1
+            );
+            break;
+
+            case "skillBonus":
+              characterState.skillBonuses[effect.skillId] =
+              (characterState.skillBonuses[effect.skillId] ?? 0)
+              + effect.value;
+            break;
+
+            default:
+                console.warn(
+                    `Unknown effect type: ${effect.type}`
+                );
+                break;
+        }
+    }
+}
+
+function calculateSelectedAbilities() {
+
+    resetAbilityState();
+
+    // Apply the selected background.
+    const background = getBackgroundById(
+        characterState.selectedAbilities.backgroundId
+    );
+
+    if (background) {
+        applyAbilityState(background);
+        applyAbilityEffects(background);
+    }
+
+    // Apply abilities assigned to slots.
+    for (const abilityId of Object.values(
+        characterState.abilitySlots
+    )) {
+        if (!abilityId) continue;
+
+        const ability = window.abilities.find(
+            ability => ability.id === abilityId
+        );
+
+        if (!ability) {
+            console.warn(`Unknown ability ID: ${abilityId}`);
+            continue;
+        }
+
+        applyAbilityState(ability);
+        applyAbilityEffects(ability);
+    }
+}
+
+function resetAbilityState() {
+    const selected = characterState.selectedAbilities;
+
+    for (const key of Object.keys(selected)) {
+        if (typeof selected[key] === "boolean") {
+            selected[key] = false;
+        } else if (typeof selected[key] === "number") {
+            selected[key] = 0;
+        }
+    }
+
+    const attributes = [
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma"
+    ];
+
+    for (const attribute of attributes) {
+        characterState.bonusesAbilities[attribute] = 0;
+    }
+}
+
+function calculateBonusSlots(grantedFeatures) {
+    const bonusSlots = [];
+
+    grantedFeatures.forEach(function (feature) {
+        if (!feature.bonusSlots) {
+            return;
+        }
+
+        feature.bonusSlots.forEach(function (slot, index) {
+            bonusSlots.push({
+                slotId: `bonus-${feature.id}-${index}`,
+                source: feature.name,
+                slotLevel: feature.levelgranted,
+                allowedAbilityIds: slot.allowedAbilityIds
+            });
+        });
+    });
+
+    return bonusSlots;
+}
+
+function previewBonusAbility(slot) {
+    const select = slot.querySelector("select");
+    const description = slot.querySelector("textarea");
+
+    const ability = window.abilities.find(function (ability) {
+        return ability.id === select.value;
+    });
+
+    if (ability) {
+        description.value = ability.description;
+    } else {
+        description.value =
+            "Select one of the abilities permitted by this class feature.";
+    }
+}
+
+function renderBonusSlots(bonusSlots) {
+    const abilityList = document.querySelector(
+        "#abilities .ability-list"
+    );
+
+    const template = document.getElementById(
+        "bonusSlotTemplate"
+    );
+
+    if (!abilityList || !template) {
+        console.error("Bonus slot elements not found.");
+        return;
+    }
+
+    // Remove previously generated bonus slots.
+    abilityList.querySelectorAll("[data-bonus-slot='true']")
+        .forEach(function (entry) {
+            entry.remove();
+        });
+
+    bonusSlots.forEach(function (bonusSlot) {
+        const slot = template.content
+            .firstElementChild.cloneNode(true);
+
+        slot.dataset.bonusSlot = "true";
+        slot.dataset.slotId = bonusSlot.slotId;
+
+        const heading = slot.querySelector("h4");
+        const levelBadge = slot.querySelector(".ability-level");
+        const select = slot.querySelector("select");
+        const addButton = slot.querySelector(".add-ability");
+        const viewButton = slot.querySelector(".view-ability");
+
+        heading.textContent = bonusSlot.source;
+        levelBadge.textContent = `Level ${bonusSlot.slotLevel}`;
+
+        // Populate only the permitted abilities.
+        populateAbilitySelect(select, function (ability) {
+            return bonusSlot.allowedAbilityIds.includes(ability.id);
+        });
+
+        // Restore any previously committed selection.
+        select.value =
+            characterState.abilitySlots[bonusSlot.slotId] ?? "";
+
+        previewBonusAbility(slot);
+
+        // Preview the currently selected ability.
+        select.addEventListener("change", function () {
+            previewBonusAbility(slot);
+        });
+
+        viewButton.addEventListener("click", function () {
+            previewBonusAbility(slot);
+        });
+
+        // Commit or remove the selection.
+        addButton.addEventListener("click", function () {
+            const abilityId = select.value;
+
+            if (abilityId) {
+                selectAbility(bonusSlot.slotId, abilityId);
+            } else {
+                deselectAbility(bonusSlot.slotId);
+            }
+        });
+
+        abilityList.appendChild(slot);
+    });
+}
+
+function calculateGrantedClassFeatures() {
+    characterState.grantedClassFeatures =
+        calculateClassFeatures(
+            characterState.characterClass,
+            characterState.calculatedStats.level
+        );
+
+    characterState.availableBonusSlots =
+        calculateBonusSlots(
+            characterState.grantedClassFeatures
+        );
+}
+
+function validateAbilitySlots() {
+    const level = characterState.calculatedStats.level;
+    const validSlots = new Map();
+
+    // Register available general ability slots.
+    for (let slotLevel = 3; slotLevel <= level; slotLevel += 2) {
+        validSlots.set(`general-${slotLevel}`, null);
+    }
+
+    // Register available restricted bonus slots.
+    characterState.availableBonusSlots.forEach(function (slot) {
+        validSlots.set(slot.slotId, slot.allowedAbilityIds);
+    });
+
+    // Validate existing selections.
+    for (const [slotId, abilityId] of Object.entries(
+        characterState.abilitySlots
+    )) {
+        const ability = window.abilities.find(function (ability) {
+            return ability.id === abilityId;
+        });
+
+        // Remove unavailable slots or nonexistent abilities.
+        if (!validSlots.has(slotId) || !ability) {
+            delete characterState.abilitySlots[slotId];
+            continue;
+        }
+
+        const allowedIds = validSlots.get(slotId);
+
+        // Validate restricted bonus slot selections.
+        if (allowedIds !== null) {
+            if (!allowedIds.includes(abilityId)) {
+                delete characterState.abilitySlots[slotId];
+            }
+        } else {
+            // Backgrounds cannot occupy general ability slots.
+            if (ability.category === "Backgrounds") {
+                delete characterState.abilitySlots[slotId];
+            }
+        }
+    }
+}
+
+let lastRenderedLevel = null;
+let lastRenderedClass = null;
+
+function renderAbilityPanels() {
+
+    console.log("renderAbilityPanels called");
+
+    const level = characterState.calculatedStats.level;
+    const characterClass = characterState.characterClass;
+
+    // Only regenerate panels when necessary.
+    if (
+        level === lastRenderedLevel &&
+        characterClass === lastRenderedClass
+    ) {
+        return;
+    }
+
+    createAbilitySlots();
+
+    renderClassFeatures(
+        characterState.grantedClassFeatures
+    );
+
+    renderBonusSlots(
+        characterState.availableBonusSlots
+    );
+
+    lastRenderedLevel = level;
+    lastRenderedClass = characterClass;
+}
 
 //#endregion
 
@@ -1730,6 +2159,14 @@ function createSkillEntry(skill) {
             Expertise
         </label>
 
+        <label>
+            <input
+                type="checkbox"
+                class="skill-double-expertise"
+            >
+            Double Expertise
+        </label>
+
         <p class="skill-description"></p>
     `;
 
@@ -1748,22 +2185,25 @@ function createSkillEntry(skill) {
     const expertiseCheckbox =
         entry.querySelector(".skill-expertise");
 
-    proficientCheckbox.addEventListener("change", function () {
-        if (!proficientCheckbox.checked) {
-            expertiseCheckbox.checked = false;
-        }
+    const doubleExpertiseCheckbox =
+        entry.querySelector(".skill-double-expertise");    
 
-        updateSkillEntry(entry, skill);
-        updateSkillCounts();
+    proficientCheckbox.addEventListener("change", function () {
+        const rank = proficientCheckbox.checked ? 1 : 0;
+
+        setSkillSelection(skill.id, rank);
     });
 
     expertiseCheckbox.addEventListener("change", function () {
-        if (expertiseCheckbox.checked) {
-            proficientCheckbox.checked = true;
-        }
+        const rank = expertiseCheckbox.checked ? 2 : 1;
 
-        updateSkillEntry(entry, skill);
-        updateSkillCounts();
+        setSkillSelection(skill.id, rank);
+    });
+
+    doubleExpertiseCheckbox.addEventListener("change", function () {
+        const rank = doubleExpertiseCheckbox.checked ? 3 : 2;
+
+        setSkillSelection(skill.id, rank);
     });
 
     updateSkillEntry(entry, skill);
@@ -1776,19 +2216,23 @@ function capitalize(text) {
 }
 
 function updateSkillEntry(entry, skill) {
-    const proficient =
-        entry.querySelector(".skill-proficient").checked;
+    const rank =
+        characterState.skillProficiencies[skill.id] ?? 0;
 
-    const expertise =
-        entry.querySelector(".skill-expertise").checked;
+    const proficientCheckbox =
+        entry.querySelector(".skill-proficient");
 
-    const skillState = {
-        proficient,
-        expertise
-    };
+    const expertiseCheckbox =
+        entry.querySelector(".skill-expertise");
 
-    const bonus =
-        calculateSkillBonus(skill, skillState);
+    const doubleExpertiseCheckbox =
+        entry.querySelector(".skill-double-expertise");
+
+    proficientCheckbox.checked = rank >= 1;
+    expertiseCheckbox.checked = rank >= 2;
+    doubleExpertiseCheckbox.checked = rank >= 3;
+
+    const bonus = calculateSkillModifier(skill);
 
     const bonusDisplay =
         entry.querySelector(".skill-bonus");
@@ -1814,6 +2258,8 @@ function updateAllSkillBonuses() {
                 updateSkillEntry(entry, skill);
             }
         });
+
+    updateSkillCounts();    
 }
 
 document
@@ -1860,32 +2306,114 @@ function updateSkillCounts() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    renderSkills();
-});
-
 // skills
 
-function calculateSkillBonus(skill, skillState) {
-    const attributeModifier = getAttributeModifier(skill.attribute);
-    const proficiencyBonus = getProficiencyBonus(characterState.level);
+function resetSkillState() {
+    characterState.skillProficiencies = {
+        ...characterState.skillSelections
+    };
 
-    let bonus = attributeModifier;
-
-    if (skillState.expertise) {
-        bonus += proficiencyBonus * 2;
-    } else if (skillState.proficient) {
-        bonus += proficiencyBonus;
-    }
-
-    return bonus;
+    characterState.skillBonuses = {};
 }
 
-function getAttributeModifier(attribute) {
-    const modifierField =
-        document.getElementById(`${attribute}Modifier`);
+function grantSkillProficiency(skillId, rank = 1) {
+    const currentRank =
+        characterState.skillProficiencies[skillId] ?? 0;
 
-    return Number.parseInt(modifierField?.value, 10) || 0;
+    characterState.skillProficiencies[skillId] =
+        Math.max(currentRank, rank);
+}
+
+function calculateSkillModifier(skill) {
+    const stats = characterState.calculatedStats;
+
+    const attributeModifier =
+        getAbilityModifier(skill.attribute);
+
+    const rank =
+        characterState.skillProficiencies[skill.id] ?? 0;
+
+    const multiplier =
+        skillProficiencyMultipliers[rank] ?? 0;
+
+    const additionalBonus =
+        characterState.skillBonuses[skill.id] ?? 0;
+
+    return attributeModifier +
+        Math.floor(stats.proficiencyBonus * multiplier) +
+        additionalBonus;
+}
+
+/*
+function renderSkills() {
+    const skillList = document.getElementById("skillList");
+    const template = document.getElementById("skillTemplate");
+
+    if (!skillList || !template) {
+        console.error("Skill elements not found.");
+        return;
+    }
+
+    // Remove previously generated skill entries.
+    skillList.querySelectorAll(".skill-entry")
+        .forEach(function (entry) {
+            entry.remove();
+        });
+
+    window.skills.forEach(function (skill) {
+        const entry = template.content
+            .firstElementChild.cloneNode(true);
+
+        entry.dataset.skillId = skill.id;
+
+        const name = entry.querySelector(".skill-name");
+        const attribute = entry.querySelector(".skill-attribute");
+        const bonus = entry.querySelector(".skill-bonus");
+        const description = entry.querySelector(".skill-description");
+
+        const proficient = entry.querySelector(".skill-proficient");
+        const expertise = entry.querySelector(".skill-expertise");
+        const doubleExpertise = entry.querySelector(
+            ".skill-double-expertise"
+        );
+
+        const rank =
+            characterState.skillProficiencies[skill.id] ?? 0;
+
+        const modifier = calculateSkillModifier(skill);
+
+        name.textContent = skill.name;
+
+        attribute.textContent =
+            skill.attribute.charAt(0).toUpperCase() +
+            skill.attribute.slice(1);
+
+        description.textContent = skill.description;
+
+        bonus.textContent =
+            modifier >= 0 ? `+${modifier}` : `${modifier}`;
+
+        proficient.checked = rank >= 1;
+        expertise.checked = rank >= 2;
+
+        if (doubleExpertise) {
+            doubleExpertise.checked = rank >= 3;
+        }
+
+        skillList.appendChild(entry);
+    });
+}
+*/
+
+function setSkillSelection(skillId, rank) {
+    if (rank === 0) {
+        delete characterState.skillSelections[skillId];
+    } else {
+        characterState.skillSelections[skillId] = rank;
+    }
+
+    calculateAllStats();
+    renderAllStats();
 }
 
 //#endregion
@@ -2678,6 +3206,8 @@ function fillLogTemplate(
     );
 }
 
+// TO DO: Resume here, leftover code I might need to use somewhere
+/**
 const message =
     fillLogTemplate(
         attack.logOutputTemplate,
@@ -2692,7 +3222,7 @@ printCombatLog(message);
 
 reactionThreshold =
     characterState.calculatedStats.touchAC - 5;
-
+*/
 
 function handlePhysicalAttack() {
     const select =
@@ -3523,20 +4053,20 @@ function resolveKiWave(attack)  {
     }
 
     // Transformed attributes contribute to damage.
-    const actualWisMod = getAttributeModifier(
+    const actualWisMod = getAbilityModifier(
         characterState.calculatedStats.actualWisdom
     );
 
-    const actualChaMod = getAttributeModifier(
+    const actualChaMod = getAbilityModifier(
         characterState.calculatedStats.actualCharisma
     );
 
     // Only base attributes contribute to saving throw DCs.
-    const baseWisMod = getAttributeModifier(
+    const baseWisMod = getAbilityModifier(
         characterState.baseStats.wisdom
     );
 
-    const baseChaMod = getAttributeModifier(
+    const baseChaMod = getAbilityModifier(
         characterState.baseStats.charisma
     );
 
@@ -3613,7 +4143,7 @@ function resolveSmallOrbKiBlast(attack)  {
     const result =
         rollKiBlast(attack);
 
-    String criticalHit = "";
+    let criticalHit = "";
 
     if (result.isCritical == 1)  {
         criticalHit = "The attack is a critical hit if the confirmation roll of " + result.criticalThreat + " hits. The bonus damage due to a critical hit is: " + result.criticalDamage + "!"
@@ -3649,21 +4179,21 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
 
         // *COME BACK LATER* have to check to make sure calculated combat PB actually has all the bonuses added to it
 
-        const attackModifier = characterState.calculatedStats.combatProficiencyBonus + getAttributeModifier(characterState.calculatedStats.actualDexterity);
+        let attackModifier = characterState.calculatedStats.combatProficiencyBonus + getAbilityModifier(characterState.calculatedStats.actualDexterity);
 
-        if (hasAbility(martialArtsI)  attackModifier +=1;
-        if (hasAbility(martialArtsII)  attackModifier +=1;
-        if (hasAbility(martialArtsIII)  attackModifier +=1;
+        if (hasAbility(martialArtsI))  attackModifier +=1;
+        if (hasAbility(martialArtsII))  attackModifier +=1;
+        if (hasAbility(martialArtsIII))  attackModifier +=1;
 
         if (hasAbility("homingKiBlast") && characterState.specialConditions.homingKiBlast) 
         {
           // Apply Homing Ki Blast mechanics (add base form wis and cha to attack)
-          attackModifier += (getAttributeModifier(characterState.baseStats.wisdom) + getAttributeModifier(characterState.baseStats.charisma));
+          attackModifier += (getAbilityModifier(characterState.baseStats.wisdom) + getAbilityModifier(characterState.baseStats.charisma));
           characterState.calculatedStats.currentQP -= (5 + 2 * numKiDice);
           
         }
         else if (hasAbility("improvedHomingAttack") && characterState.specialConditions.improvedHomingAttack)  {
-            attackModifier += (getAttributeModifier(characterState.calculatedStats.actualIntelligence));
+            attackModifier += (getAbilityModifier(characterState.calculatedStats.actualIntelligence));
 
         }
 
@@ -3689,11 +4219,11 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
 
 
         // Transformed attributes contribute to damage.
-        const actualWisMod = getAttributeModifier(
+        const actualWisMod = getAbilityModifier(
             characterState.calculatedStats.actualWisdom
         );
 
-        const actualChaMod = getAttributeModifier(
+        const actualChaMod = getAbilityModifier(
             characterState.calculatedStats.actualCharisma
         );    
 
@@ -3737,7 +4267,7 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
 
 function resolveSmallOrbHalfDetonate(attack)  {
 
-    // {name} fires a small ki blast: {attack} to attack for {damage} energy damage; then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}
+    // {name} fires a small ki blast: {attack} to attack for {damage} energy damage. Then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}
         // * technically the knockback depends on whether it's a z fighter or a sage or an arcane mystic ... don't forget to factor class into damage also. ***still should consider including that bit about terrain maps at 50 ft or 100 ft grid scale***
 
     const numKiDice = getSelectedRangedKiDice();
@@ -4598,8 +5128,8 @@ function resolveTriBeamCannon(attack)  {
 
     if (numKiDice > characterState.maximumKiDice)  printCombatLog("That's more ki dice than you are able to use on one attack!");
     
-    if (characterState.baseStats.currentQP < numKiDice * ???)  printCombatLog("Not enough ki points for tri beam cannon!");
-    else  decrementKiPoints(numKiDice * ???);
+    if (characterState.baseStats.currentQP < numKiDice * 5)  printCombatLog("Not enough ki points for tri beam cannon!");
+    else  decrementKiPoints(numKiDice * 5); // TO DO: Resume here. These numbers and probably the logic is wrong, come back and fix it later.
 
     // Fill the placeholders in the attack's log template.
     const logMessage =
@@ -5435,6 +5965,51 @@ function handleDefend() {
     renderAllStats();
 }
 
+function setupSpecialConditionListeners() {
+    const conditions = [
+        "rootedToEarth",
+        "homingKiBlast",
+        "improvedHomingAttack"
+    ];
+
+    conditions.forEach(function (condition) {
+        const checkbox = document.getElementById(condition);
+
+        checkbox.addEventListener("change", function () {
+            const specialConditions =
+                characterState.specialConditions;
+
+            specialConditions[condition] = checkbox.checked;
+
+            // Enforce mutually exclusive homing conditions.
+            if (checkbox.checked) {
+                if (condition === "homingKiBlast") {
+                    specialConditions.improvedHomingAttack = false;
+                }
+
+                if (condition === "improvedHomingAttack") {
+                    specialConditions.homingKiBlast = false;
+                }
+            }
+
+            calculateAllStats();
+            renderAllStats();
+        });
+    });
+}
+
+function renderSpecialConditions() {
+    const conditions = characterState.specialConditions;
+
+    for (const condition of Object.keys(conditions)) {
+        const checkbox = document.getElementById(condition);
+
+        if (checkbox) {
+            checkbox.checked = conditions[condition];
+        }
+    }
+}
+
 //#endregion
 
 // ======================================================
@@ -5473,6 +6048,7 @@ function renderAttributes() {
     }
 }
 
+// TO DO: Resume here, duplicate function?
 function renderSkills() {
     const skillList = document.getElementById("skillList");
 
@@ -5481,7 +6057,10 @@ function renderSkills() {
         return;
     }
 
-    skillList.innerHTML = "";
+    skillList.querySelectorAll(".skill-entry")
+    .forEach(function (entry) {
+        entry.remove();
+    });
 
     window.skills.forEach(function (skill) {
         const entry = createSkillEntry(skill);
