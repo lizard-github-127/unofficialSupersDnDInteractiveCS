@@ -67,7 +67,7 @@
       </label>
       <!-- auto-calculates based on level -->
       <label>Combat PB (actual):
-        <input id="proficiencyBonusCombatTrans" class="small-number" type="number" readonly>
+        <input id="combatProficiencyBonus" class="small-number" type="number" readonly>
       </label>
       <!-- auto-calculates based on level and transformations active -->
       </div>
@@ -85,12 +85,12 @@
 
       <div class="characterstats-section">
       <label>Lifting Strength Multiplier:
-        <input id="liftstrengthMult" class="small-number" type="number" readonly>
+        <input id="liftingStrengthMultiplier" class="small-number" type="number" readonly>
       </label>
       <!-- auto-calculates based on level and transformations active -->
 
       <label>Initiative:
-        <input id="calculatedInitiative" class="small-number" type="number" readonly>
+        <input id="initiative" class="small-number" type="number" readonly>
       </label>
       <!-- auto-calculates based on level and transformations active -->
 
@@ -475,32 +475,32 @@
 
     <div class="combat-stat2">
       <label for="strST">Strength Saving Throw:</label>
-      <input type="number" id="strST" value="1" readonly>
+      <input type="number" id="StrengthST" value="1" readonly>
     </div>
    
     <div class="combat-stat2">
       <label for="dexST">Dexterity Saving Throw:</label>
-      <input type="number" id="dexST" value="1" readonly>
+      <input type="number" id="DexterityST" value="1" readonly>
     </div>
 
     <div class="combat-stat2">
       <label for="conST">Constitution Saving Throw:</label>
-      <input type="number" id="conST" value="1" readonly>
+      <input type="number" id="ConstitutionST" value="1" readonly>
     </div>
 
     <div class="combat-stat2">
       <label for="intST">Intelligence Saving Throw:</label>
-      <input type="number" id="intST" value="1" readonly>
+      <input type="number" id="IntelligenceST" value="1" readonly>
     </div>
    
     <div class="combat-stat2">
       <label for="wisST">Wisdom Saving Throw:</label>
-      <input type="number" id="wisST" value="1" readonly>
+      <input type="number" id="WisdomST" value="1" readonly>
     </div>
 
     <div class="combat-stat2">
       <label for="chaST">Charisma Saving Throw:</label>
-      <input type="number" id="chaST" value="1" readonly>
+      <input type="number" id="CharismaST" value="1" readonly>
     </div>
 
     </div>
@@ -509,12 +509,12 @@
     <div class="characterparameters-combat">
     <div class="combat-stat">
       <label for="actionsperround">Actions per Round:</label>
-      <input type="number" id="actionsperround" value="1" readonly>
+      <input type="number" id="actionsPerRound" value="1" readonly>
     </div>
    
     <div class="combat-stat">
       <label for="reactionsperturn">Reactions per Turn:</label>
-      <input type="number" id="reactionsperturn" value="1" readonly>
+      <input type="number" id="reactionsPerRound" value="1" readonly>
     </div>
 
     <div class="combat-stat">
@@ -577,27 +577,27 @@
    </div>
 
      <label>Armor Class:
-        <input id="armorClass" class="med-number" type="number" value="10">
+        <input id="totalAC" class="med-number" type="number" value="10">
       </label>
       <!-- auto-calculates based on equipment, level, class, dexterity and wisdom, and transformations active -->
 
       <label>Touch AC:
-        <input id="acTouch" class="med-number" type="number" value="10">
+        <input id="touchAC" class="med-number" type="number" value="10">
       </label>
       <!-- auto-calculates based on level, class, dexterity and wisdom, and transformations active -->
 
       <label>Bonus Melee Damage:
-        <input id="bonusmeleedamage" class="med-number" type="number" readonly>
+        <input id="bonusMeleeDamage" class="med-number" type="number" readonly>
       </label>
       <!-- auto-calculates based on level and transformations active -->
 
       <label>Dodge AC Bonus:
-        <input id="dodgeacbonus" class="med-number" type="number" readonly>
+        <input id="dodgeACBonus" class="med-number" type="number" readonly>
       </label>
       <!-- auto-calculates based on level and transformations active -->
 
       <label>Damage Resistance:
-        <input id="supersDRbonus" class="med-number" type="number" readonly>
+        <input id="damageResistance" class="med-number" type="number" readonly>
       </label>
       <!-- auto-calculates based on level and transformations active -->
    
@@ -763,6 +763,21 @@
         <label>
             <input type="checkbox" id="improvedHomingAttack">
             Improved Homing Attack
+        </label>
+
+        <label>
+            <input type="checkbox" id="advantage">
+            Advantage
+        </label>
+
+        <label>
+            <input type="checkbox" id="disadvantage">
+            Disadvantage
+        </label>
+
+        <label>
+            <input type="checkbox" id="extraEffort" disabled>
+            Extra Effort
         </label>
     </div>
     </section>

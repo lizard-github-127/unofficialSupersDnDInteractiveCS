@@ -65,7 +65,9 @@ window.abilities = [
         description: "Requires at least wisdom 13 and constitution 13. You can get a bonus to any roll involving intense physical or psychic effort, such a strength check or a beam contest. Make a constitution or wisdom saving throw prior to rolling: DC 10 to gain +1 to the roll but lose 2 hp, DC 12 to gain +2 to the roll but lose 4 hp; DC 15 to gain +3 to the roll but lose 6 hp. For supers, the hp damage is doubled since powers don't protect against damage of this type and supers get extra hp per level. If you fail the saving throw, you lose the hit points and don't get any bonus to your roll. You can use this ability once per day plus an additional number of uses equal to the higher of your wisdom and constitution modifiers (before adjusting for active transformations). You can't use this with super beam attack to get more than a +3 to a beam contest roll.",
         levelRequirement: 3,
         prerequisites: [],
-        effects: []
+        effects: [],
+        stateKey: "featExtraEffort",
+        stateValue: true,
     },
     {
         id: "strengthupgrade",
@@ -1007,7 +1009,7 @@ window.abilities = [
     },
     {
         id: "godkisupersaiyan",
-        name: "God Ki Super Saiyan (canon Super Saiyan SSG)",
+        name: "Super Saiyan God (canon Super Saiyan SSG)",
         category: "Transformations",
         description: "Requires god ki, level 21, and Super Saiyan II. Gives 16 additional ki blast and ki wave dice; increase base flight speed by +800 ft (+55 ft ground speed) or +75% if that would be higher; gives +17 to combat proficiency bonus and +54 to melee damage; gives +12 to dodge ac; gives +10 wisdom and +20 charisma for determining ki blast and ki wave damage, qp capacity, and for magnitudes for other psychic powers; boosts hp per level by 55; costs 90 qp to initiate but lasts for the rest of the encounter (requires passing DC 20 cha + con checks every minute to maintain after that); gives two extra actions and three extra reactions per turn. Boosts lifting strength by about 4x. Adjusted level is +18 (+1800 power level). Metallic silver aura with lots of sparks and dramatic psychokinesis when transforming; usually violet irises. Achieving this form gives +2 weekly uses of god ki."
         +
@@ -1047,7 +1049,7 @@ window.abilities = [
         id: "godformultrainstinct",
         name: "God Form: Ultra Instinct",
         category: "Transformations",
-        description: "Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Magic Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
+        description: "Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
         +
         "\n  – Good version (looks like Ultra Instinct) requires a pure heart, or being a born again Christian. All classes get an additional +4 wisdom and -2 charisma. Sages and Healers get a lay on hands power that can automatically remove any afflictions from anyone they use their healing dice on; this transformation also removes any afflictions or curses from its user. A warm bright white aura grants a +2 morale bonus to they and their allies' proficiency bonus. As long as this transformation is active, they passively regenerate 4 hp and 6 qp per round. Sages and Healers don't get true UI with this form, so they get -2 ac. For Z Fighters, this god form is the same as canon Ultra Instinct, and they technically don't have to be pure of heart as long as they can learn to dissolve ego. They get +2 combat proficiency bonus, +2 dodge ac, and they passively regenerate 8 qp per round."
         +
@@ -1392,7 +1394,9 @@ window.abilities = [
         +
         "\n  – You can spend +1 qp per dice to add your intelligence modifier (int) to attack rolls with ki blasts, elemental attacks, and magical or telekinetic projectiles. This is similar to Homing Ki Blast from page 50 of the main manual; you can learn that technique separately, but you can't add both your int and wis+cha to an attack with a ki blast. You can use improved homing attack to feint with a ki blast and get a bonus to attack using your deception skill (see 'cunning warrior' on page 2 of DBZ Arcana).",
         levelRequirement: 3,
-        prerequisites: []
+        prerequisites: [],
+        stateKey: "improvedHomingAttack",
+        stateValue: true
     },
     {
         id: "splitKiBlast",
@@ -2326,7 +2330,7 @@ window.kiattacks = [
         id: "smallOrbKiBlast_halfDetonate",
         name: "Small Orb Ki Blast (Half Detonate)",
         detonationMode: "half",
-        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage. Then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage. Then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radiusHalf} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "smallorbhalfdetonate",
@@ -2338,7 +2342,7 @@ window.kiattacks = [
         id: "smallOrbKiBlast_Detonate",
         name: "Small Orb Ki Blast (Detonate)",
         detonationMode: "full",
-        logoutput: "{name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "smallorbdetonate",
@@ -2361,7 +2365,7 @@ window.kiattacks = [
         id: "orbKiBlast_halfDetonate",
         name: "Orb Ki Blast (Half Detonate)",
         detonationMode: "half",
-        logoutput: "{name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals{explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals{explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "orbhalfdetonate",
@@ -2372,7 +2376,7 @@ window.kiattacks = [
         id: "orbKiBlast_Detonate",
         name: "Orb Ki Blast (Detonate)",
         detonationMode: "full",
-        logoutput: "{name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center. {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two consecutive actions or a full round action.", // TO DO: Resume here
+        logoutput: "{name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center. {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is two consecutive actions or a full round action.", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "orbdetonate",
@@ -2384,7 +2388,7 @@ window.kiattacks = [
         id: "overchargedOrbKiBlast",
         name: "Swollen Ki Orb (up to double ki dice)",
         detonationMode: "full",
-        logoutput: "{name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. _____________expect half of the dice are used for damage and the other half for the expanded radius (expanded radius increases the aoe). {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. _____________expect half of the dice are used for damage and the other half for the expanded radius (expanded radius increases the aoe). {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "overchargedorb",
@@ -2589,7 +2593,7 @@ window.kiattacks = [
         id: "superKiBlastVolley",
         name: "Super Ki Blast Volley",
         detonationMode: "none",
-        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have. {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because its number of ki blasts and the number of individual dice they have. {criticalhittext}", // TO DO: Resume here
         attackType: "ki",
         category: "Other",
         requiredTechnique: "superKiBlastVolley",
@@ -2724,123 +2728,299 @@ elemental attacks drop down (must filter based on what the player knows)
 		Dust cloud (radius) - temporarily causes partial or full blindness, filter: needs Earth and Air
 		Freezing wind (cone) - causes slow, filter: needs Water and Air
 
-elemental magic also affects the "defend" button because it can give more resistance
+TO DO: Resume here, elemental magic also affects the "defend" button because it can give more resistance
 	plus there are many uses besides these ones, both in and out of combat - should make that clear somewhere (rulesref.html?).
 
 */
-/**
+
+// TO DO: Return here, remember that I need to add how many actions (or single full round action) it costs, as with ki attacks
 window.elementalattacks = [
     // Note: Chat helped with the wording of sinkhole (sand) and freezing wind because my dad was not available to help proof-read.
     {
+        // flames (line attack): {name} channels their power into magical fire to attack their foe with: {attack} to attack for {damage} fire damage. The cost is a single action or a reaction used for an opportunity attack. {criticalhittext}"
+
         id: "flames",
         name: "Flames",
-        category: "Fire Magic",
         dice: "d6",
-        logoutput: "{name} channels their power into magical fire to attack their foe with: {attack} to attack for {damage} fire damage. The cost is a single action or a reaction used for an opportunity attack."  
+        logoutput: "{name} channels their power into magical fire to attack their foe with: {attack} to attack for {damage} fire damage. The cost is a single action or a reaction used for an opportunity attack. {criticalhittext}",
+        attackType: "elemental",
+        category: "Fire Magic",
+        requiredElements: ["fire"],
+        resolver: "flames",
+        criticalThreat: 20,
+        criticalMultiplier: 2
     },
-
     {
+        // flames cone: {name} channels their power into magical fire to burn all targets within a {coneaoe} cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damage} points of fire damage. The cost is a single action. {criticalhittext}
+
+        id: "flames_cone",
+        name: "Flames (Cone)",
+        dice: "",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Fire Magic",
+        requiredElements: ["fire"],
+        resolver: "flames",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // fireball (line, Fire and Evocation): TO DO, Resume here and write the log output
+
         id: "fireball",
         name: "Fireball",
-        category: "Fire Magic + Evocation Magic",
-        dice: "d8",
-        logoutput: ""  
+        dice: "",
+        logoutput: "",  // TO DO: Resume here, fill out logoutput ... and what about detonation? Probably full detonation mode.
+        attackType: "elemental",
+        category: "Fire Magic",
+        requiredElements: ["fire"],
+        requiredTechniques: ["evocation1"],
+        resolver: "fireball",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // plasma orb (line, Fire and Air): {name} compresses and heats air into a ball of plasma, then launches it at at their target: {attack} to attack for {damage} damage. The damage type can count as either fire or energy. The cost of this attack is either a full round action or one action to charge the plasma ball plus a second action to launch it. {criticalhittext}
+
+        id: "plasma_ball",
+        name: "Ball of Plasma",
+        dice: "",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Multi-Element",
+        requiredElements: [
+            "fire",
+            "air"
+        ],
+        resolver: "plasmaBall",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // lightning bolt: {name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Air Magic",
+        requiredElements: ["air"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Air Magic",
+        requiredElements: ["air"],
+        requiredTechniques: ["storm_avatar"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // shock (cone): {name} lashes out at foes in a cone AoE with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Air Magic",
+        requiredElements: ["air"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // stun (melee touch attack): {name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. Supers must make a DC {shockstundcsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsuper} rounds, while non-supers must make a DC {shockstundcnonsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsupernonsupers} rounds. The cost of this attack is a single action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Air Magic",
+        requiredElements: ["air"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // quake (radius): {name} channels power into the Earth and causes it to quake violently in a {radius} ft radius around them. Buildings and structures take {structuraldamage} points of damage - the Game Master must decide what this means. Generally a structure can keep doing what it was built to do as long as it still has HP (for instance, a bridge doesn't collapse until it has 0 hp), while a building that has taken damage might lose some utilities but still stay upright and remain inhabitable as long as it still has hp. Mechs caught in the AoE are at risk of falling over if their pilot doesn't make a DC {mechpilotdc} piloting check. The cost of this power is two consecutive actions or a full round action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Earth Magic",
+        requiredElements: ["earth"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // pothole (line): {name} channels their power into the ground. They shape Earth with their will to form a {potholedepth} foot deep hole in the Earth (range limit is within {rangelimit} ft of their hand). The pilot of a targeted mech must make a DC {mechpilotdc} piloting check to avoid falling over; the pilot of a four-wheeled vehicle (but not a tank) must make a DC {vehiclepilotdc} piloting check to avoid getting stuck. The cost of this power is two consecutive actions or a full round action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Earth Magic",
+        requiredElements: ["earth"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // sinkhole (dirt, cone): {name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climb dc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Earth Magic",
+        requiredElements: ["earth"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets cane escape by making the piloting check. The cost of this power is two consecutive actions or a full round action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Earth Magic",
+        requiredElements: ["earth"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // ice spear (line): {name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. This attack has a secondary effect based on where it hits: {secondaryicespear}. The cost of this attack is a single action.___secondary effects include -x combat pb, -x dodge ac, and -y% ground speed. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Water Magic",
+        requiredElements: ["water"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    }, 
+    {
+        // ice shards (cone): {name} fires hardened shards of ice in a cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Water Magic",
+        requiredElements: ["water"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    }, 
+    {
+        // acid splash (line, Earth and Water): {name} transmutes Earth and Water into bubbling Elemental acid and attacks their foe with it: {attack} to attack for {damage} acid damage. Mundane clothing or armor may take half damage (they use the character's Dexterity ST). The target must make a DC {acidDC} Dexterity saving throw or use their power to neutralize the acid to avoid the blinding effect, which can only be removed with healing or a cure poison effect. Blinded supers have psychic perception so they only take a -2 penalty to their proficiency bonus and dodge ac bonus instead of the normal penalties - they can sense energy but can't actually see to read or make out details like color or texture. The cost of this attack is either a full round action or one action to create the Elemental acid plus a second action to attack with it. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Multi-Element",
+        requiredElements: ["earth", "water"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    }, 
+    {
+        // burning sand (line, Fire and Earth): {name} channels heat into the flowing sands and attacks their opponent's face with it: {attack} to attack for {damage} fire damage. The target must make a DC {burningsandDC} Dexterity saving throw or else be blinded - supers are blinded for {blindingduration} rounds while non-supers are blinded permanently until they receive high tech or magical healing. Proper head gear or eyewear can grant immunity to the blinding effect or else grant a bonus to the Dexterity saving throw. The cost of this attack is a single action. {criticalhittext}
+
+        id: "burningSand",
+        name: "Burning Sand",
+        dice: "d",
+        attackType: "elemental",
+        category: "Multi-Element",
+        requiredElements: [
+            "earth",
+            "air",
+            "fire"
+        ],
+        resolver: "burningSand",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    }, 
+    {
+        // dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Multi-Element",
+        requiredElements: ["earth", "air"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental cold and unleashing a freezing wind at their foe(s): targets in the AoE must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions. {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Multi-Element",
+        requiredElements: ["water", "air"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        // poison kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}
+
+        id: "",
+        name: "",
+        dice: "d",
+        logoutput: "",
+        attackType: "elemental",
+        category: "Multi-Element",
+        requiredElements: ["earth", "water"],
+        requiredTechniques: ["poison_kinesis"],
+        resolver: "",
+        criticalThreat: 20,
+        criticalMultiplier: 2
     }
 
-    requiredElements: ["fire"]
+    ];  
 
-    requiredTechniques: ["evocation1"]
-
-    {
-    id: "fireball",
-    name: "Fireball",
-
-    attackType: "elemental",
-    category: "Fire Magic",
-
-    requiredElements: ["fire"],
-    requiredTechniques: ["evocation1"],
-
-    resolver: "fireball"
-}
-
-{
-    id: "plasmaBall",
-    name: "Ball of Plasma",
-
-    attackType: "elemental",
-    category: "Multi-Element",
-
-    requiredElements: [
-        "fire",
-        "air"
-    ],
-
-    resolver: "plasmaBall"
-}
-
-{
-    id: "burningSand",
-    name: "Burning Sand",
-
-    attackType: "elemental",
-    category: "Multi-Element",
-
-    requiredElements: [
-        "earth",
-        "air",
-        "fire"
-    ],
-
-    resolver: "burningSand"
-
-
-    ____________need to add how many actions (or single full round action) it costs
-
-    flames cone: {name} channels their power into magical fire to burn all targets within a {coneaoe} cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damage} points of fire damage. The cost is a single action.
-
-    lightning bolt: {name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action.
-    
-    lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action.
-
-    shock (cone): {name} lashes out at foes in a cone AoE with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action.
-
-    stun (melee touch attack): {name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. Supers must make a DC {shockstundcsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsuper} rounds, while non-supers must make a DC {shockstundcnonsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsupernonsupers} rounds. The cost of this attack is a single action. 
-
-    quake (radius): {name} channels power into the Earth and causes it to quake violently in a {radius} ft radius around them. Buildings and structures take {structuraldamage} points of damage - the Game Master must decide what this means. Generally a structure can keep doing what it was built to do as long as it still has HP (for instance, a bridge doesn't collapse until it has 0 hp), while a building that has taken damage might lose some utilities but still stay upright and remain inhabitable as long as it still has hp. Mechs caught in the AoE are at risk of falling over if their pilot doesn't make a DC {mechpilotdc} piloting check. The cost of this power is two consecutive actions or a full round action.
-
-    pothole (line): {name} channels their power into the ground. They shape Earth with their will to form a {potholedepth} foot deep hole in the Earth (range limit is within {rangelimit} ft of their hand). The pilot of a targeted mech must make a DC {mechpilotdc} piloting check to avoid falling over; the pilot of a four-wheeled vehicle (but not a tank) must make a DC {vehiclepilotdc} piloting check to avoid getting stuck. The cost of this power is two consecutive actions or a full round action.
-
-    sinkhole (dirt, cone): {name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climb dc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
-    
-    sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets cane escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
-
-    ice spear (line): {name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. This attack has a secondary effect based on where it hits: {secondaryicespear}. The cost of this attack is a single action.___secondary effects include -x combat pb, -x dodge ac, and -y% ground speed.
-
-    ice shards (cone): {name} fires hardened shards of ice in a cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions.
-
-    plasma orb (line, Fire and Air): {name} compresses and heats air into a ball of plasma, then launches it at at their target: {attack} to attack for {damage} damage. The damage type can count as either fire or energy. The cost of this attack is either a full round action or one action to charge the plasma ball plus a second action to launch it.
-
-    acid splash (line, Earth and Water): {name} transmutes Earth and Water into bubbling Elemental acid and attacks their foe with it: {attack} to attack for {damage} acid damage. Mundane clothing or armor may take half damage (they use the character's Dexterity ST). The target must make a DC {acidDC} Dexterity saving throw or use their power to neutralize the acid to avoid the blinding effect, which can only be removed with healing or a cure poison effect. Blinded supers have psychic perception so they only take a -2 penalty to their proficiency bonus and dodge ac bonus instead of the normal penalties - they can sense energy but can't actually see to read or make out details like color or texture. The cost of this attack is either a full round action or one action to create the Elemental acid plus a second action to attack with it.
-
-    burning sand (line, Fire and Earth): {name} channels heat into the flowing sands and attacks their opponent's face with it: {attack} to attack for {damage} fire damage. The target must make a DC {burningsandDC} Dexterity saving throw or else be blinded - supers are blinded for {blindingduration} rounds while non-supers are blinded permanently until they receive high tech or magical healing. Proper head gear or eyewear can grant immunity to the blinding effect or else grant a bonus to the Dexterity saving throw. The cost of this attack is a single action. 
-
-    dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action.
-    
-    freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental cold and unleashing a freezing wind at their foe(s): targets in the AoE must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.
-
-    poinson kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it).
-    
-    ];
-
- */
 
     // #endregion
 
 // #region Other Combat Buttons
 
 /**
-    boost: {name}'s aura intensifies: they spend {qp} ki points to increase their total flight speed by {boost} ft this round. The cost is a bonus action.
+    boost: {name}'s aura flames and intensifies: they spend {qp} ki points to increase their total flight speed by {boost} ft this round. The cost is a bonus action. Their total air movement for this round is {totalMovement}.
 
     boost evade (reaction): {name} speeds up and imposes disadvantage on their opponent's attack; they must move at least 10 ft as part of the reaction but no more than {5ftper15ftofmovementbutlessthan50} ft.
 
@@ -2848,9 +3028,9 @@ window.elementalattacks = [
 
     step (reaction): {name} uses step to avoid an attack. Note: when using step to avoid an attack, your opponent can make an opposed psychic perception roll against you. If you win you can spend another reaction for a counterattack with advantage. If they win, they get advantage on their next attack against you.
 
-    instant transmission: {name} concentrates intently and then teleports {teleportdistance} feet away. They can teleport through objects, but areas can be shielded from teleportation using super science or magic. The cost is a full round action or two consecutive actions. 
+    instant transmission: {name} concentrates intently and then teleports {teleportdistance} feet away. They can teleport through objects, but areas can be shielded from teleportation using super science or magic. They can't teleport through living things or shielded robots or machines, but they can go around them. The cost is a full round action or two consecutive actions. 
 
-    beam contest: {name} spends {kidice} ki points and rolls a {opposedroll} for a beam contest; once they win a third consecutive opposed roll, the beam contest ends and they do {damage} points of energy damage to their opponent. If they have ki points remaining, they can sustain the beam attack using additional actions or starting on their next turn. Only one beam contest roll is required per turn to maintain a beam contest; optionally, the other actions can be used to regenerate ki points. A target who is being hit by a sustained beam attack can try to knock away the beam using a reaction on {name}'s turn (see page 19 of the manual).
+    beam contest: {name} spends {kidice} ki points and rolls a {opposedroll} for a beam contest. This is an opposed roll that their foe must make as well. If this is {name}'s third successful roll in a row, they do {damage} points of energy damage to their opponent. If they have ki points remaining, they can sustain the beam attack using additional actions or starting on their next turn. Only one beam contest roll is required per turn to maintain a beam contest; optionally, the other actions can be used to regenerate ki points. A super who is being damaged by a sustained beam attack can try to knock away the beam using a reaction on their foe's turn (see page 19 of the manual).
 
     beam contest (super beam attack): 
     beam contest (extra effort): 
@@ -2858,7 +3038,10 @@ window.elementalattacks = [
 
     ___ remember to roll twice and take the better roll when an attack has advantage (i.e. step with counterattack, melee weapons when your foe is unarmed)_____________
         
-    
+    *** I think I should also include an opposed psychic perception roll section beneath the beam contest section in the html. OR, should i just include this with enhanced movement (your psychic perception roll)? but then what does your opponent do ... maybe it should be separate, though I could do both.... *both or only the separate section is probably best*
+
+    *** implement Extra Effort special condition in the rollD20 function?
+        since this is for supers, assume they want to use the biggest bonus/most damaging version
 
 ];
 */
@@ -2997,41 +3180,176 @@ window.dodgeACBonusScaling = [
 
 // #region Transformations
 
-
 window.transformations = [    
-    /**{id: "berserki"}
-    {id: "kaiokeni"}
-    {id: "berserkii"}
-    {id: "kaiokenii"}
     {
+        // "Requires level 3. Berserk I gives 2 additional ki blast and ki wave dice; it increases flight speed by +50 ft (+5 ft on the ground) or by 15% of your base flight speed if that would be higher; it increases melee proficiency bonus by 3 and melee damage by 7; it increases hp per level by 5 and qp capacity per level by 2; however, it gives -2 to ac due to recklessness, or double that without proficiency. It also boosts lifting strength by about 1.5x. It lasts for 5 + con rounds, or for 3 + con rounds without proficiency; it costs 15 qp to use, and if you are using this ability without proficiency you must pass a DC 15 con + cha check (+3 bonus if you are a Saiyan) or else you lose the 15 qp without transforming. You are fatigued for 2d4 rounds afterward (-2 to physical attributes) and can't use this ability again until the fatigue wears off. +2 adjusted level (+200 power level). Dark green aura."
+
+        id: "berserki",
+        name: "Berserk I",
+
+        bonusHpPerLevel: 5,
+        bonusQpPerLevel: 2,
+        bonusCombatPb: 3,
+        dodgeAcBonus: -2,   // TO DO: Resume here, it's -4 without proficiency (probably implement this part in resolver). Have two versions, proficient and not proficient? Also, what about implementing fatigue? Just leave it in the combat log description or something?
+        bonusMeleeDamage: 7,
+        bonusLiftingStr: 1.5,
+        bonusSpeed: 50,
+        bonusSpeedPercentage: 15,
+        bonusGroundSpeed: 5,
+        bonusKiDice: 2,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 0,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 0,
+        bonusReactionsPerRound: 0,
+        adjustedLevelIncrease: 2,
+
+        duration: 5,    // TO DO: Resume here, somehow I have to make it so it's 5 + con (with proficiency - otherwise 3 + con)
+        qpCost: 15,  // // TO DO: Resume here, without proficiency you also have to make a DC 15 con + cha check
+
+        special: "The user gains the standard benefits of Berserk I.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "{name} goes Berserk (they used Berserk I); their eyes begin to glow and their aura becomes visible - an angry, flaming dark green."
+    },
+    {
+        // "Requires level 5. Kaioken I gives 3 additional ki blast and ki wave dice; it increases flight speed by +60 ft (+10 ft on the ground) or by 18% of your base flight speed if that would be higher; it increases combat proficiency bonus and dodge ac by 3; increases melee damage by 7; increases hp per level by 6 and qp capacity per level by 2; costs 12 qp to initiate then burns through -5 hp per turn. Boosts lifting strength by about 1.5x. +3 adjusted level (+300 power level). Dark red aura.",
+
+        id: "kaiokeni",
+        name: "Kaioken I",
+
+        bonusHpPerLevel: 6,
+        bonusQpPerLevel: 2,
+        bonusCombatPb: 3,
+        dodgeAcBonus: 3,
+        bonusMeleeDamage: 7,
+        bonusLiftingStr: 1.5,
+        bonusSpeed: 60,
+        bonusSpeedPercentage: 18,
+        bonusGroundSpeed: 10,
+        bonusKiDice: 3,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 0,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 0,
+        bonusReactionsPerRound: 0,
+        adjustedLevelIncrease: 3,
+
+        duration: 100, // TO DO: Resume here - lasts for the encounter, how to represent this?
+        qpCost: 12,
+
+        special: "The user gains the standard benefits of Kaioken I.",   // TO DO: Resume here - what was "special" used for?
+        // TO DO: Resume here - what about the -5 hp per turn?
+        logOutput: "{name} uses the Kaioken technique to pull in energy faster, increase its circulation rate, and to simultaneously increase their power level (they used Kaioken I); their eyes begin to glow and their aura becomes visible - an unstable, flaming dark red."
+    },
+    {
+        // Requires level 5. Berserk II gives 4 additional ki blast and ki wave dice; it increases flight speed by +80 ft (+10 ft on the ground) or by 20% of your base flight speed if that would be higher; it increases melee proficiency bonus by 4 and melee damage by 10; it increases hp per level by 10 and qp capacity per level by 4; however, it gives -3 to ac, or double that without proficiency. It costs 20 qp to initiate, and you must pass a DC 18 con + cha check (+3 bonus for Saiyans) if using it without proficiency; otherwise it is the same as Berserk I but the fatigue penalty goes up to -3, and it gives one extra reaction per turn. Boosts lifting strength by about 1.75x. Going up to Berserk II while Berserk I is active requires an action and 10 qp but doesn't require another check. It applies +cha rounds to the transformation duration and will increase the fatigue penalty. +4 adjusted level (+400 power level). Dark green aura.
+        
+        id: "berserkii",
+        name: "Berserk II",
+
+        bonusHpPerLevel: 10,
+        bonusQpPerLevel: 4,
+        bonusCombatPb: 4,
+        dodgeAcBonus: -3,   // TO DO: Resume here, make it -6 without proficiency, think I might just need special resolver code 
+        bonusMeleeDamage: 10,
+        bonusLiftingStr: 1.75,
+        bonusSpeed: 80,
+        bonusSpeedPercentage: 20,
+        bonusGroundSpeed: 10,
+        bonusKiDice: 4,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 0,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 0,
+        bonusReactionsPerRound: 1,
+        adjustedLevelIncrease: 4,
+
+        duration: 5,     // TO DO: Resume here, somehow I have to make it so it's 5 + con (with proficiency - otherwise 3 + con)
+        qpCost: 20,
+
+        special: "The user gains the standard benefits of Berserk II.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "{name} goes Berserk (they used an evolved form of Berserk); their eyes begin to glow and their aura becomes a fiery, luminous green."
+    },
+    {
+        // Requires level 7. Kaioken II gives 5 additional ki blast and ki wave dice; it increases flight speed by +100 ft (+15 ft on the ground) or by 25% of your base flight speed if that would be higher; it increases combat proficiency bonus and dodge ac by 5; increases melee damage by 10; it increases hp per level by 12 and qp capacity per level by 4; it costs 18 qp to initiate then burns through -10 hp per turn. Boosts lifting strength by about 1.75x. You can go up from Kaioken I to Kaioken II by spending a bonus action and 6 qp, but you have to pay the extra 5 hp that round. Gives one extra reaction per turn. +5 adjusted level. (+500 power level). Dark red aura.
+
+        id: "kaiokenii",
+        name: "Kaioken II",
+
+        bonusHpPerLevel: 12,
+        bonusQpPerLevel: 4,
+        bonusCombatPb: 5,
+        dodgeAcBonus: 5,
+        bonusMeleeDamage: 10,
+        bonusLiftingStr: 1.75,
+        bonusSpeed: 100,
+        bonusSpeedPercentage: 25,
+        bonusGroundSpeed: 15,
+        bonusKiDice: 5,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 0,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 0,
+        bonusActionsPerRound: 0,
+        bonusReactionsPerRound: 1,
+        adjustedLevelIncrease: 5,
+
+        duration: 100,  // // TO DO: Resume here - -10 hp per turn?
+        qpCost: 18,
+
+        special: "The user gains the standard benefits of Kaioken II.",
+        logOutput: "{name} uses an advanced version of the Kaioken technique to pull in energy faster, increase its circulation rate to an unsafe level, and to simultaneously increase their power level (they used Kaioken II); their eyes begin to glow and their aura becomes visible - a highly unstable, fiery bright red."
+    },
+    {
+        // This is a stable Tier II transformation that requires level 9, and is most notably used by Master Roshi. It is identical to Berserk II in terms of the bonuses gained, but it is not anger based and instead the user grows in size and muscularity. Also, there is no defense penalty due to recklessness. In addition to the bonuses from increasing power level, it affects your base stats. The physical part of the transformation increases base strength and constitution by 4, but reduces dexterity by 4. Costs 30 qp to initiate, then lasts for up to 12 + con rounds. You can spend an additional 5 qp to further increase base strength and constitution by another 2 points, but at the cost of further reducing dexterity by 2 points. It boosts lifting strength by changing the base strength in addition to the 1.75x from the power level increase. After activating this transformation, the user gets 1d12 * con temporary qp. After it ends, you have to wait 1d4 hours before using it again since the shapechange stresses the body. Aura may intensify but no special color associated with this transformation. Useable 1 + con times per day. +6 adjusted level (+600 power level).
+
         id: "bufftransformation",
         name: "Buff Transformation",
 
-        bonusHpPerLevel: ,
-        bonusQpPerLevel: ,
-        bonusCombatPb: ,
-        dodgeAcBonus: ,
-        bonusMeleeDamage: ,
-        bonusLiftingStr: ,
-        bonusSpeed: ,
-        bonusSpeedPercentage: ,
-        bonusGroundSpeed: ,
-        bonusKiDice: ,
-        bonusElementalDice: ,
-        bonusWisdom: ,
-        bonusCharisma: ,
-        unarmedDiceProgressionBonus: ,
-        bonusActionsPerRound: ,
-        bonusReactionsPerRound: ,
-        adjustedLevelIncrease: ,
+        bonusHpPerLevel: 10,
+        bonusQpPerLevel: 4,
+        bonusCombatPb: 4,
+        dodgeAcBonus: -3,   // TO DO: Resume here, make it -6 without proficiency, think I might just need special resolver code 
+        bonusMeleeDamage: 10,
+        bonusLiftingStr: 1.75,
+        bonusSpeed: 80,
+        bonusSpeedPercentage: 20,
+        bonusGroundSpeed: 10,
+        bonusKiDice: 4,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 0,
+        bonusStrength: 4,
+        bonusDexterity: -4,
+        bonusConstitution: 4,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 0,
+        bonusReactionsPerRound: 1,
+        adjustedLevelIncrease: 6,
 
-        duration: ,
-        qpCost: ,
+        duration: 12,   // TO DO: Resume here, 12 + con; also, 1d12 * con temporary qp
+        qpCost: 30,
 
         special: "The user gains the standard benefits of Buff Transformation.",   // TO DO: Resume here - what was "special" used for?
-        logOutput: " transformed into larger, hulking version of themselves."
-    },*/
+        logOutput: "{name} transforms into larger, hulking version of themselves. Their aura intensifies."
+    },
     {
+        // "Requires level 11, charisma 13, and Saiyan race (or related lineage). Super Saiyan I gives 7 additional ki blast and ki wave dice; it increases flight speed by 160 ft (+25 ft ground speed) or by by 35% if that would be higher; it increases combat proficiency bonus and dodge ac by 8; increases melee damage by 16; it increases hp per level by 16; and it gives +12 charisma for determining ki blast and ki wave damage, qp capacity, and for calculating values associated with other psychic powers. Boosts lifting strength by about 2.25x. Costs 40 qp to initiate and then lasts until the end of the encounter; gives one extra action (which could be an attack) plus an extra reaction per turn. Adjusted level is +9 (+900 power level). Golden aura with sparks and dramatic psychokinesis when transforming (you have to watch the anime to understand) and blue-green irises. 1 + con uses per day."
+
         id: "ssji",
         name: "Super Saiyan",
 
@@ -3048,6 +3366,9 @@ window.transformations = [
         bonusElementalDice: 0,
         bonusWisdom: 0,
         bonusCharisma: 12,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
         unarmedDiceProgressionBonus: 1,
         bonusActionsPerRound: 1,
         bonusReactionsPerRound: 1,
@@ -3057,9 +3378,9 @@ window.transformations = [
         qpCost: 40,
 
         special: "The user gains the standard benefits of Super Saiyan.",
-        logOutput: " transformed into a Super Saiyan."
-    }/**
-    
+        logOutput: "The earth around them quakes as {name} transforms into a Super Saiyan. The air around them crackles with sparks, their eyes begin to glow blue-green, and their aura becomes an intense, luminous gold."
+
+    },/**   TO DO: Resume here, finish buff ssj and beyond ssj
     {
         id: "buffssj",  // available if you have unlocked ssj i
         name: ,
@@ -3091,31 +3412,589 @@ window.transformations = [
         description: ,
         //levelRequirement: 13,
         prerequisites: []
+    }, */
+    {
+        // "Requires level 15 and Super Saiyan I. Super Saiyan II gives 11 additional ki blast and ki wave dice; gives +280 ft flight speed (+35 ft ground speed) or +50% flight speed if higher; gives +10 to combat proficiency bonus and dodge ac; gives +24 to melee damage; increases hp per level by 24; and it gives +16 to charisma for determining ki blast and ki wave damage, qp capacity, and for calculating values associated with other psychic powers; costs 60 qp to initiate unless you already have Super Saiyan I active – then you can spend only 20 qp and an action; gives one extra action plus two extra reactions. Boosts lifting strength by about 3x. Adjusted level is +12 (+1200 power level). Golden aura, glowing irises, and even more sparks and psychic turbulence when transforming than SSJ I. Useable 1 + con times per day. Once you attain SSJ II, you get +3 uses per day of SSJ I."
+
+        id: "ssjii",
+        name: "Super Saiyan II",
+
+        bonusHpPerLevel: 24,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 10,
+        dodgeAcBonus: 10,
+        bonusMeleeDamage: 24,
+        bonusLiftingStr: 3,
+        bonusSpeed: 270,
+        bonusSpeedPercentage: 50,
+        bonusGroundSpeed: 36,
+        bonusKiDice: 11,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 16,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 2,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 2,
+        adjustedLevelIncrease: 12,
+
+        duration: 100,
+        qpCost: 60,
+
+        special: "The user gains the standard benefits of Super Saiyan II.",
+        logOutput: "The earth around {name} shakes as they transform into a Super Saiyan II. A crater forms where {name} stands, nearby debris levitate, and the air around them crackles with lightning and sparks. {name}'s eyes begin to glow bright blue-green, and their aura becomes a brilliant, flaming gold."
+    },/**   TO DO: Resume here, finish buff ssjii
+    {
+        id: buffssjii,
+
+    }, */
+    {
+        // Requires level 17 and Super Saiyan II. Super Saiyan III is Super Saiyan taken to an extreme. It is a reckless transformation that can massively boost power at the cost of life force and risk to the user. It gives 13 additional ki blast and ki wave dice; gives +400 ft flight speed (+45 ft ground speed) or +60% flight speed if higher; gives +13 to combat proficiency bonus and dodge ac; gives +34 to melee damage; increases hp per level by 34; and it gives +4 qp per level in addition to +16 to charisma for determining ki blast and ki wave damage, qp capacity, and for calculating values associated with other psychic powers; costs 80 qp to initiate unless you already have Super Saiyan II active – then you can spend only 20 qp and an action; gives one extra action plus two extra reactions. Boosts lifting strength by about 3.5x. Lasts for 7 + con rounds and useable only once per encounter. Adjusted level is +14 (+1400 power level). Brilliant golden aura and the user becomes the center of an electric storm of power when transforming. Each use costs two uses of SSJ II.
+
+        id: "ssjiii",
+        name: "Super Saiyan III",
+
+        bonusHpPerLevel: 34,
+        bonusQpPerLevel: 4,
+        bonusCombatPb: 13,
+        dodgeAcBonus: 13,
+        bonusMeleeDamage: 34,
+        bonusLiftingStr: 3.5,
+        bonusSpeed: 400,
+        bonusSpeedPercentage: 60,
+        bonusGroundSpeed: 45,
+        bonusKiDice: 13,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 16,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 2,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 2,
+        adjustedLevelIncrease: 14,
+
+        duration: 7,    // TO DO: Resume here, 7 + con rounds and once per encounter
+        qpCost: 80,
+
+        special: "The user gains the standard benefits of Super Saiyan III.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "The world quakes and lightning flashes as {name} transforms into a Super Saiyan III. Their eyes begin to glow bright blue-green their aura a blindingly bright gold - they become the center of an electrical storm of power."
+    },/**   TO DO: Resume here, finish buff ssjiii
+    {
+        id: buffssjiii
+    }, */
+    {
+        // Requires level 11 and charisma or wisdom 13. Magic Kaioken I gives 6 additional ki blast and ki wave dice; it gives 5 additional elemental dice, and boosts cone and radius aoe for elemental effects by 25%; it increases flight speed by +160 ft (+20 ft ground speed) or +35% if higher; increases wisdom and charisma by +10 for determining ki blast and ki wave damage, elemental effect magnitudes, qp capacity, wis to ac, and for other psychic powers; it increases combat proficiency bonus by 10 and melee damage by 12; it increases dodge ac by 6; and it increases hp per level by 12. Gives an extra action (which could be an extra attack) plus an extra reaction per turn. Increases lifting strength by about 1.75x and moreso increases lifting stamina due to increased rate of super qi metabolism (as opposed to just increasing power level). Also, this transformation increases qp recharge rate by 10% if using a full round action or by 5% if using individual actions (using up to 3 actions this way). Costs 35 qp to initiate then lasts until the end of the encounter. Adjusted level is +9 (+900 power level). The aura and iris color depend on the individual (a blue aura is common), and the aura need not be monochrome. Useable 1 + con times per day.
+
+        id: "mki",
+        name: "Magic Kaioken",
+
+        bonusHpPerLevel: 12,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 10,
+        dodgeAcBonus: 6,
+        bonusMeleeDamage: 12,
+        bonusLiftingStr: 1.75,
+        bonusSpeed: 170,
+        bonusSpeedPercentage: 35,
+        bonusGroundSpeed: 20,
+        bonusKiDice: 6,
+        bonusElementalDice: 5,  // TO DO: Resume here, boosts cone and radius aoe for elemental effects by 25%? +10% qp recharge rate? (***implement in the qp recharge button***)
+        bonusWisdom: 10,
+        bonusCharisma: 10,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 1,
+        adjustedLevelIncrease: 9,
+
+        duration: 100,
+        qpCost: 35,
+
+        special: "The user gains the standard benefits of Magic Kaioken.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "{name} uses the Magic Kaioken transformation technique to jump up an energy level and improve energy circulation at the cost of life force. Their eyes begin to glow and their aura intensifies and becomes visible."
     },
-    ssjii
-    buffssjii
-    ssjiii
-    buffssjiii
+    {
+        // Requires level 15 and Magic Kaioken I. Magic Kaioken II gives 9 additional ki blast and ki wave dice; it gives 7 additional elemental dice, and boosts cone and radius aoe for elemental effects by 50% (including the increments for extended range, i.e. damage is reduced by 25% every 15 ft for Sages and Healers); increases flight speed by 280 ft (+30 ft ground speed) or 50% if higher; it gives +14 to wisdom and charisma for determining ki blast and ki wave damage, elemental effect magnitudes, qp capacity, wis to ac, and for other psychic powers; it increases combat proficiency bonus by 12 and melee damage by 18; it increases dodge ac by 8; it increases hp per level by 18; and it gives an extra action plus two extra reactions per turn; costs 50 qp to initiate unless already using Magic Kaioken I, then it only costs 15 qp and an action. Increases lifting strength by about 2.25x and greatly increases lifting stamina. Increases qp recharge rate by 10% if using a full round action or by 5% if using individual actions (using up to 3 actions this way). Adjusted level is +12 (+1200 power level). Aura depends on individual, and it might be brighter or more complex than MK I's aura. Useable 1 + con times per day. +3 daily uses of MK I
 
-    mki
-    mkii
+        id: "mkii",
+        name: "Magic Kaioken II",
 
-    supernamekian
-    oss (canon ssj4)
+        bonusHpPerLevel: 18,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 12,
+        dodgeAcBonus: 8,
+        bonusMeleeDamage: 18,
+        bonusLiftingStr: 2.25,
+        bonusSpeed: 280,
+        bonusSpeedPercentage: 50,
+        bonusGroundSpeed: 30,
+        bonusKiDice: 9,
+        bonusElementalDice: 7,  // TO DO: Resume here, boosts cone and radius aoe for elemental effects by 50%? +10% qp recharge rate? (***implement in the qp recharge button***)
+        bonusWisdom: 14,
+        bonusCharisma: 14,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 2,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 2,
+        adjustedLevelIncrease: 12,
 
-    gkk (canon ssg)
-    ssg (similar to canon ssgss)
-    gkmk
-    ssjrose
-    beastform
+        duration: 100,
+        qpCost: 50,
 
-    godformultrainstinct
-    godformgoodsage
-    godformultraego
-    godformneutralsage
-    godformevilwarrior
-    godformevilsage
- */
+        special: "The user gains the standard benefits of Magic Kaioken II.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "{name} uses an advanced version of the Magic Kaioken transformation technique (Magic Kaioken II) to jump up their energy level and improve energy circulation at the cost of life force. Their eyes begin to glow and their aura intensifies and becomes visible and bright."
+    },
+    {
+        // This is a version of a Tier II transformation available to Namekians that requires level 17 as well as wisdom 15 and charisma 13. Super Namekian gives 12 additional ki blast and ki wave dice; it gives 9 additional elemental dice; it gives +320 ft flight speed (+40 ft ground speed) or +55% if higher; it gives +12 to combat proficiency bonus, +28 to melee damage, and +9 to dodge ac; it increases hp per level by 28; and it gives +12 to wisdom and +8 to charisma for determining ki blast and ki wave damage, qp capacity, wis to ac, and for calculating values associated with other psychic powers. Gives one extra action plus two extra reactions. It costs 70 qp and an action to initiate. In addition, this transformation increases the Namekian's size by a small amount, giving +4 to base strength and constitution and -2 to dexterity, while also granting an extra 2 qp per level (for a total +12 qp per level including the bonuses to wisdom and charisma). It boosts lifting strength by increasing base strength as well as power level. The increase to power level boosts lifting strength by 3.25x. Adjusted power level is +13 (+1300 power level). Usually a sparkly orange aura and glowing irises. Useable 1 + con times per day. Gohan went “Mystic” after receiving a similar power up (except a more permanent one) from Elder Kai.
+
+        id: "supernamekian",
+        name: "Super Namekian", // basically canon Orange Piccolo, not the Super Namekian that results from Piccolo and Kami fusing in DBZ
+
+        bonusHpPerLevel: 28,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 12,
+        dodgeAcBonus: 9,
+        bonusMeleeDamage: 28,
+        bonusLiftingStr: 3.25,
+        bonusSpeed: 320,
+        bonusSpeedPercentage: 55,
+        bonusGroundSpeed: 40,
+        bonusKiDice: 12,
+        bonusElementalDice: 9,
+        bonusWisdom: 12,
+        bonusCharisma: 8,
+        bonusStrength: 4,
+        bonusDexterity: -2,
+        bonusConstitution: 4,
+        unarmedDiceProgressionBonus: 2,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 2,
+        adjustedLevelIncrease: 13,
+
+        duration: 100,
+        qpCost: 70,
+
+        special: "The user gains the standard benefits of Super Namekian.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "{name} unleashes power hidden deep in their soul and transforms into a Super Namekian. They grow in size and muscularity, their eyes begin to glow brightly, and their aura becomes a brilliant, sparkly orange."
+    },
+    {
+        // This is basically Super Saiyan 4 from Dragon Ball GT. It requires level 19 and the character to be a Saiyan with a tail who has mastered Super Saiyan I and II. It is a Tier II transformation fueled by the energy that accumulates in the tail that would normally be used for the Great Ape (Oozaru) transformation. It gives 14 additional ki blast and ki wave dice; +600 ft to flight speed (+50 ft ground speed) or +65% if that would be higher; +13 to combat proficiency bonus and and +35 to melee damage; +13 dodge ac; no charisma bonus. Boosts hp per level by 35 and qp per level by 10. This transformation has a physical component that boosts strength and constitution by 6 while reducing dexterity by 4 (to a minimum of 10 dexterity). Boosts lifting strength by increasing base strength and then by about 3.5x due to the increase in power level. It costs 75 qp and an action to initiate, and it gives one extra action plus two extra reactions. Lasts for the duration of the encounter. Adjusted level is +15 (+1500 power level). Usually a reddish purple aura and glowing irises. Useable 1 + con times per month. To use this with fusion, both characters must be Saiyans.
+
+        id: "oss",     // Oozaru Super Saiyan; canon SSJ4
+        name: "Oozaru Super Saiyan",
+
+        bonusHpPerLevel: 35,
+        bonusQpPerLevel: 10,
+        bonusCombatPb: 13,
+        dodgeAcBonus: 13,
+        bonusMeleeDamage: 35,
+        bonusLiftingStr: 3.5,
+        bonusSpeed: 600,
+        bonusSpeedPercentage: 65,
+        bonusGroundSpeed: 50,
+        bonusKiDice: 14,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 0,
+        bonusStrength: 6,
+        bonusDexterity: -4, // TO DO: Resume here, -4 but to a minimum of 10
+        bonusConstitution: 6,
+        unarmedDiceProgressionBonus: 2,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 2,
+        adjustedLevelIncrease: 15,
+
+        duration: 100,
+        qpCost: 75,
+
+        special: "The user gains the standard benefits of Oozaru Super Saiyan.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "{name} transforms into an Oozaru Super Saiyan using the energy stored in their tail. They grow in size and muscularity and parts of their body grow fur; their aura becomes a radiant magenta."
+    },
+    {
+        // This power doesn't require an upgrade slot if you are level 21 and already know Kaioken. Also, it doesn't damage your body unlike regular Kaioken. Gives 14 additional ki blast and ki wave dice; gives 10 additional elemental dice, and boosts cone and radius elemental aoe by 50% (also increases extended range increments, as with MK II); +700 ft flight speed (+55 ft ground speed) or +70% if that would be higher; +12 wisdom and charisma; +15 combat proficiency bonus; increases melee damage and hp per level by 40; +10 to dodge ac; costs 80 qp to initiate but lasts for the rest of the encounter (requires passing DC 35 proficiency + cha + wis checks every minute to maintain after that). Increases lifting strength by about 3.5x. It gives two extra actions and two extra reactions per turn. +16 adjusted level (+1600 power level). This form has a red-magenta aura and red iris color. God ki can be used to transform 1 + con times per week.
+        
+        id: "gkk",         // God Ki Kaioken; canon SSG
+        name: "God Ki Kaioken",
+
+        bonusHpPerLevel: 40,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 15,
+        dodgeAcBonus: 10,
+        bonusMeleeDamage: 40,
+        bonusLiftingStr: 3.5,
+        bonusSpeed: 700,
+        bonusSpeedPercentage: 70,
+        bonusGroundSpeed: 55,
+        bonusKiDice: 14,
+        bonusElementalDice: 10, // TO DO: Resume here, boosts cone and radius aoe by 50% (and extended range increments, like MK II)
+        bonusWisdom: 12,
+        bonusCharisma: 12,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 2,
+        bonusReactionsPerRound: 2,
+        adjustedLevelIncrease: 16,
+
+        duration: 100,
+        qpCost: 80,
+
+        special: "The user gains the standard benefits of God Ki Kaioken.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "The heavens tremble and then go quiet as {name} transforms using God Ki Kaioken. Their eyes begin to glow and their aura becomes a brilliant red that seems to almost hum with a calm yet profound power."
+    },
+    {
+        // Requires god ki, level 21, and Super Saiyan II. Gives 16 additional ki blast and ki wave dice; increase base flight speed by +800 ft (+55 ft ground speed) or +75% if that would be higher; gives +17 to combat proficiency bonus and +54 to melee damage; gives +12 to dodge ac; gives +10 wisdom and +20 charisma for determining ki blast and ki wave damage, qp capacity, and for magnitudes for other psychic powers; boosts hp per level by 55; costs 90 qp to initiate but lasts for the rest of the encounter (requires passing DC 20 cha + con checks every minute to maintain after that); gives two extra actions and three extra reactions per turn. Boosts lifting strength by about 4x. Adjusted level is +18 (+1800 power level). Metallic silver aura with lots of sparks and dramatic psychokinesis when transforming; usually violet irises. Achieving this form gives +2 weekly uses of god ki."
+            // You get access to 'blur magic', a state of enhanced reality warping ability ('blurring the lines between real and unreal') that relies on god ki and and boosted psychic ability. Blur magic lets you heal 4d20 + cha hp or 3d20 + cha qp up to three times per encounter by passing a DC 30 charisma saving throw as a bonus action on your turn or as a reaction on an opponent's turn. It is up to the players and game master what other feats of reality warping might be possible, and they generally require more difficult charisma saving throws and higher qp costs based on the scale of reality warping.
+
+        id: "ssg",         // Super Saiyan God; sort of similar to canon SSGSS, but silver aura
+        name: "Super Saiyan God",
+
+        bonusHpPerLevel: 55,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 17,
+        dodgeAcBonus: 12,
+        bonusMeleeDamage: 54,
+        bonusLiftingStr: 4,
+        bonusSpeed: 800,
+        bonusSpeedPercentage: 75,
+        bonusGroundSpeed: 55,
+        bonusKiDice: 16,
+        bonusElementalDice: 0,
+        bonusWisdom: 10,
+        bonusCharisma: 20,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 2,
+        bonusReactionsPerRound: 3,
+        adjustedLevelIncrease: 18,
+
+        duration: 100,
+        qpCost: 90,
+
+        special: "The user gains the standard benefits of Super Saiyan God.",   // TO DO: Resume here - what was "special" used for? "blur magic"?
+        logOutput: "The earth shakes for miles and lightning flashes as {name} transforms into a Super Saiyan God. Sparks fly around them, their eyes begin to glow, and their aura becomes an unfathomably intense metallic silver."
+    },
+    {
+        // Requires god ki, level 21, and MK II. Gives 15 additional ki blast and ki wave dice; gives 12 additional elemental dice, and boosts cone elemental aoe by 75% and radius elemental aoe by 100% (also increases extended range increments, as with MK II); +800 ft flight speed (+55 ft ground speed) or +75% if that would be higher; +18 wisdom and charisma; +16 combat proficiency bonus; increases melee damage by 44; +10 to dodge ac; increases hp per level by 45; costs 85 qp to initiate but lasts for the rest of the encounter (requires passing DC 40 proficiency + cha + wis checks every minute to maintain after that). It gives two extra actions and three extra reactions. Gain such mastery over super qi that you can manifest physical constructs, for instance a sword made of super qi that has the same damage as your unarmed strike but has double the critical threat range and grants advantage on attacks against an unarmed super or other foe. Requires a DC 45 proficiency + cha + wis check (using boosted attributes) and spending 50 qp; the sword lasts for 1d4 + cha rounds. As with Magic Kaioken, greatly increases lifting stamina and increases lifting strength by about 3.5x. Increases qp recharge rate by 10% if using a full round action or by 5% if using individual actions (using up to 3 actions). +18 adjusted level (+1800 power level). +2 uses of god ki per week. Brilliant blue aura and iris color.
+
+        id: "gkmk",        // God Ki Magic Kaioken; looks like Suepr Saiyan Blue/SSGSS
+        name: "God Ki Magic Kaioken",
+
+        bonusHpPerLevel: 45,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 16,
+        dodgeAcBonus: 10,
+        bonusMeleeDamage: 44,
+        bonusLiftingStr: 3.5,
+        bonusSpeed: 800,
+        bonusSpeedPercentage: 75,
+        bonusGroundSpeed: 55,
+        bonusKiDice: 15,
+        bonusElementalDice: 12, // TO DO: Resume here, boosts cone elemental aoe by 75% and radius elemental aoe by 100% (also increases extended range increments, as with MK II)
+        bonusWisdom: 18,
+        bonusCharisma: 18,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 2,
+        bonusReactionsPerRound: 3,
+        adjustedLevelIncrease: 18,
+
+        duration: 100,
+        qpCost: 85,
+
+        special: "The user gains the standard benefits of God Ki Magic Kaioken.",   // TO DO: Resume here - what was "special" used for? Also, ki constructs and qp recharge rate.
+        logOutput: "Even the denizens of Otherworld can feel the power spike as {name} uses God Ki Magic Kaioken. {name}'s eyes begin to glow brightly and their aura becomes a brilliant, luminous blue. Their complex aura radiates incredibly potent power and magic."
+    },
+    {
+        // Requires god ki as well as SSJ or MK and level 21 – the character does not actually have to be a Saiyan. Take Beast Form as the base, but you can't use Blur Magic. Instead, you get +2 charisma and a +5 bonus to any rolls involving magic or manifestation powers (doesn't increase PB but does increase damage with manifested weapons and the DC for offensive spells). Also, the damage bonus is +46, the bonus hp per level is 45, and the lifting strength multiplier is 3.5x. +18 AL (+1800 power level). +2 uses of god ki per week.
+
+        id: "ssjrose",
+        name: "Super Saiyan Rose",
+
+        bonusHpPerLevel: 45,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 16,
+        dodgeAcBonus: 11,
+        bonusMeleeDamage: 46,
+        bonusLiftingStr: 3.5,
+        bonusSpeed: 700,
+        bonusSpeedPercentage: 70,
+        bonusGroundSpeed: 55,
+        bonusKiDice: 16,
+        bonusElementalDice: 10, // TO DO: Resume here, boosts cone and radius elemental aoe by 50% (also increases extended range increments, as with MK II)
+        bonusWisdom: 12,
+        bonusCharisma: 18,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 2,
+        bonusReactionsPerRound: 2,
+        adjustedLevelIncrease: 18,
+
+        duration: 100,
+        qpCost: 85,
+
+        special: "The user gains the standard benefits of Super Saiyan Rose.",   // TO DO: Resume here - what was "special" used for? Also, +5 to any rolls involving magic or manifestation powers (doesn't increase PB but increases damage with manifested weapons and the DC for offensive spells)
+        logOutput: "{name} tears energy from the fabric of the cosmos to use Super Saiyan Rose. Their eyes begin to glow and their aura shines a brilliant hue of rose that radiates frightening occult power."
+    },
+    {
+        // Requires god ki, level 21, and SSJ. A combination of aspects of Super Saiyan God and of other Tier III forms only available to Saiyan hybrids. Take God Ki Kaioken as the base, but: it gives 16 extra ki blast and ki wave dice and 10 extra elemental dice, +50 bonus melee damage and hp per level, +16 to combat proficiency bonus, +11 to dodge ac, +16 charisma and +12 wisdom, boosts lifting strength by about 3.75x, and costs 85 qp to transform. Gives two extra actions and three extra reactions. You can use Saiyan Blur Magic as with Super Saiyan God or manifest physical constructs as with God Ki Magic Kaioken. Your character gets the ability to passively regenerate 8 qp per round. +18 AL (+1800 power level). +2 uses of god ki per week. Usually a silvery white aura and red irises.
+
+        id: "beastform",
+        name: "Beast Form",
+
+        bonusHpPerLevel: 50,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 16,
+        dodgeAcBonus: 11,
+        bonusMeleeDamage: 50,
+        bonusLiftingStr: 3.75,
+        bonusSpeed: 700,
+        bonusSpeedPercentage: 70,
+        bonusGroundSpeed: 55,
+        bonusKiDice: 16,
+        bonusElementalDice: 10, // TO DO: Resume here, boosts cone and radius elemental aoe by 50% (also increases extended range increments, as with MK II)
+        bonusWisdom: 12,
+        bonusCharisma: 16,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 2,
+        bonusReactionsPerRound: 2,
+        adjustedLevelIncrease: 18,
+
+        duration: 100,
+        qpCost: 85,
+
+        special: "The user gains the standard benefits of Beast Form.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "{name} simultaneously unleashes power hidden deep inside their soul and pulls in energy from the cosmos to transform into Beast Form. Their eyes begin to glow and their aura becomes a bright silvery-white that radiates a preternatural, mysterious power."
+    },
+    {
+        // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
+        
+        // Good version (looks like Ultra Instinct) requires a pure heart, or being a born again Christian. All classes get an additional +4 wisdom and -2 charisma. Sages and Healers get a lay on hands power that can automatically remove any afflictions from anyone they use their healing dice on; this transformation also removes any afflictions or curses from its user. A warm bright white aura grants a +2 morale bonus to they and their allies' proficiency bonus. As long as this transformation is active, they passively regenerate 4 hp and 6 qp per round. Sages and Healers don't get true UI with this form, so they get -2 ac. For Z Fighters, this god form is the same as canon Ultra Instinct, and they technically don't have to be pure of heart as long as they can learn to dissolve ego. They get +2 combat proficiency bonus, +2 dodge ac, and they passively regenerate 8 qp per round."
+
+        id: "godformultrainstinct",
+        name: "Ultra Instinct",
+
+        bonusHpPerLevel: 60,
+        bonusQpPerLevel: 0, // TO DO: Resume here, passively regenerates 8 qp per round
+        bonusCombatPb: 20,
+        dodgeAcBonus: 14,
+        bonusMeleeDamage: 60,
+        bonusLiftingStr: 4.5,
+        bonusSpeed: 1200,
+        bonusSpeedPercentage: 80,
+        bonusGroundSpeed: 70,
+        bonusKiDice: 18,
+        bonusElementalDice: 15, // TO DO: Resume here, boosts elemental cone aoe by 150% and radius aoe by 200%
+        bonusWisdom: 24,
+        bonusCharisma: 18,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 3,
+        bonusReactionsPerRound: 3,
+        adjustedLevelIncrease: 20,
+
+        duration: 100,
+        qpCost: 100,
+
+        special: "The user gains the standard benefits of Ultra Instinct.",   // TO DO: Resume here - what was "special" used for? 
+        logOutput: "The heavens light up and divine power descends as {name} uses Ultra Instinct. Their eyes begin to glow and their aura becomes a bright luminous white that radiates calm, controlled divine energy."
+    },
+    {
+        // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
+        
+        // Good version (looks like Ultra Instinct) requires a pure heart, or being a born again Christian. All classes get an additional +4 wisdom and -2 charisma. Sages and Healers get a lay on hands power that can automatically remove any afflictions from anyone they use their healing dice on; this transformation also removes any afflictions or curses from its user. A warm bright white aura grants a +2 morale bonus to they and their allies' proficiency bonus. As long as this transformation is active, they passively regenerate 4 hp and 6 qp per round. Sages and Healers don't get true UI with this form, so they get -2 ac. For Z Fighters, this god form is the same as canon Ultra Instinct, and they technically don't have to be pure of heart as long as they can learn to dissolve ego. They get +2 combat proficiency bonus, +2 dodge ac, and they passively regenerate 8 qp per round."
+
+        id: "godformgoodsage",
+        name: "Angelic God Form",  // TO DO: Resume here, should I rename the sage god forms?
+
+        bonusHpPerLevel: 60,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 18,
+        dodgeAcBonus: 10,
+        bonusMeleeDamage: 60,
+        bonusLiftingStr: 4.5,
+        bonusSpeed: 1200,
+        bonusSpeedPercentage: 80,
+        bonusGroundSpeed: 70,
+        bonusKiDice: 18,
+        bonusElementalDice: 15, // TO DO: Resume here, boost elemental cone aoe by 150% and radius aoe by 200%
+        bonusWisdom: 24,
+        bonusCharisma: 18,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 3,
+        bonusReactionsPerRound: 3,
+        adjustedLevelIncrease: 20,
+
+        duration: 100,
+        qpCost: 100,
+
+        special: "The user gains the standard benefits of Angelic God Form.",   // TO DO: Resume here - what was "special" used for? Sages/Healers using this transformation passively regenerate 4 hp and 6 qp per round. Also lay on hands power and abiilty to remove afflictions from yourself when you transform. Also aura that gives +2 morale bonus to ally's PB.
+        logOutput: "The heavens sing as {name} uses Angelic God Form. Their aura becomes a soft glowing white, their eyes begin to glow, and they become the embodiment of inspiring, uplifting divine power."
+    },
+    {
+        // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
+
+        // Neutral version (looks like Ultra Ego) requires mastery of destruction ki for Z Fighters (canon Ultra Ego); for Sages, it represents apotheosis through sheer willpower. Both classes get +4 to charisma and -2 ac. As a Sage, you gain god tier manifesting powers in this form and get +10 to any roll involving magic or manifestation powers (same as with Rosé). It also lets you passively regenerate 12 qp per round. Z Fighters ignore 75% of DR with melee attacks, they get 1 free ki dice, and they get the following power: For every 45 points worth of hp damage you take you can get +4 to melee damage, +1 bonus ki dice that has no qp cost, +2 charisma, and +1 adjusted level if you can make a DC 25 + (current charisma bonus from this ability) charisma saving throw. You can use your boosted charisma stat for this saving throw, and you can use your full PB (not your boosted combat PB). So if you have +8 to charisma from taking 180 damage and take another 45 points of damage, you would have to pass a DC 33 charisma check to get the bonus to +10. Wears off when the transformation ends."
+        
+        id: "godformultraego",
+        name: "Ultra Ego",
+
+        bonusHpPerLevel: 60,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 18,
+        dodgeAcBonus: 10,
+        bonusMeleeDamage: 60,
+        bonusLiftingStr: 4.5,
+        bonusSpeed: 1200,
+        bonusSpeedPercentage: 80,
+        bonusGroundSpeed: 70,
+        bonusKiDice: 18,
+        bonusElementalDice: 15, // TO DO: Resume here, boost elemental cone aoe by 150% and radius aoe by 200%
+        bonusWisdom: 20,
+        bonusCharisma: 24,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 3,
+        bonusReactionsPerRound: 3,
+        adjustedLevelIncrease: 20,
+
+        duration: 100,
+        qpCost: 100,
+
+        special: "The user gains the standard benefits of Ultra Ego.",   // TO DO: Resume here - what was "special" used for? Z Fighters ignore 75% of DR with melee attacks, they get 1 free ki dice, and they get the following power: For every 45 points worth of hp damage you take you can get +4 to melee damage, +1 bonus ki dice that has no qp cost, +2 charisma, and +1 adjusted level if you can make a DC 25 + (current charisma bonus from this ability) charisma saving throw. You can use your boosted charisma stat for this saving throw, and you can use your full PB (not your boosted combat PB). So if you have +8 to charisma from taking 180 damage and take another 45 points of damage, you would have to pass a DC 33 charisma check to get the bonus to +10. Wears off when the transformation ends."
+        logOutput: "The earth and heavens grow still with foreboding as {name} uses Ultra Ego. Their eyes begin to glow and their aura becomes a deep purple; their power is overwhelming and terrifying."
+    },
+    {
+        // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
+
+        // Neutral version (looks like Ultra Ego) requires mastery of destruction ki for Z Fighters (canon Ultra Ego); for Sages, it represents apotheosis through sheer willpower. Both classes get +4 to charisma and -2 ac. As a Sage, you gain god tier manifesting powers in this form and get +10 to any roll involving magic or manifestation powers (same as with Rosé). It also lets you passively regenerate 12 qp per round. Z Fighters ignore 75% of DR with melee attacks, they get 1 free ki dice, and they get the following power: For every 45 points worth of hp damage you take you can get +4 to melee damage, +1 bonus ki dice that has no qp cost, +2 charisma, and +1 adjusted level if you can make a DC 25 + (current charisma bonus from this ability) charisma saving throw. You can use your boosted charisma stat for this saving throw, and you can use your full PB (not your boosted combat PB). So if you have +8 to charisma from taking 180 damage and take another 45 points of damage, you would have to pass a DC 33 charisma check to get the bonus to +10. Wears off when the transformation ends."
+
+        id: "godformneutralsage",
+        name: "God Form Apotheosis",
+
+        bonusHpPerLevel: 60,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 18,
+        dodgeAcBonus: 10,
+        bonusMeleeDamage: 60,
+        bonusLiftingStr: 4.5,
+        bonusSpeed: 1200,
+        bonusSpeedPercentage: 80,
+        bonusGroundSpeed: 70,
+        bonusKiDice: 18,
+        bonusElementalDice: 15, // TO DO: Resume here, boost elemental cone aoe by 150% and radius aoe by 200%
+        bonusWisdom: 20,
+        bonusCharisma: 24,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 3,
+        bonusReactionsPerRound: 3,
+        adjustedLevelIncrease: 20,
+
+        duration: 100,
+        qpCost: 100,
+
+        special: "The user gains the standard benefits of God Form Apotheosis.",   // TO DO: Resume here - what was "special" used for? As a Sage, you gain god tier manifesting powers in this form and get +10 to any roll involving magic or manifestation powers (same as with Rosé). It also lets you passively regenerate 12 qp per round.
+        logOutput: "The heavens and earth quake as {name} uses their power and Will to ascend to God Form Apotheosis. Their eyes begin to glow and their aura becomes a bright complex purple that radiates divine authority accompanied by overwhelming power."
+    },
+    {
+        // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
+
+        // Evil version just requires you to have a black soul, and once you achieve it you are considered a 'demon' rather than a mortal. Permanently get +4 charisma and -2 wisdom, which replace the bonuses from Divine Transformation. Lets you absorb life force from fallen foes to heal yourself (+8 hp per level of slain foe) or gain temporary hp (your total hp can be up to twice your hp capacity). Your attacks (unarmed, weapons made of ki, ki blasts, or spells) do bonus 2d8 un-blockable necrotic damage. Gives you a shadowy aura that demoralizes opponents. They must make a DC 15 + cha wisdom saving throw or take -4 to proficiency bonus and ac for 1d4 + cha rounds (only once per encounter).
+
+        id: "godformevilwarrior",
+        name: "Demon Form",
+
+        bonusHpPerLevel: 60,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 18,
+        dodgeAcBonus: 12,
+        bonusMeleeDamage: 60,
+        bonusLiftingStr: 4.5,
+        bonusSpeed: 1200,
+        bonusSpeedPercentage: 80,
+        bonusGroundSpeed: 70,
+        bonusKiDice: 18,
+        bonusElementalDice: 15, // TO DO: Resume here, boost elemental cone aoe by 150% and radius aoe by 200%
+        bonusWisdom: 20,
+        bonusCharisma: 20,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 3,
+        bonusReactionsPerRound: 3,
+        adjustedLevelIncrease: 20,
+
+        duration: 100,
+        qpCost: 100,
+
+        special: "The user gains the standard benefits of Demon Form.",   // TO DO: Resume here - what was "special" used for? Evil version just requires you to have a black soul, and once you achieve it you are considered a 'demon' rather than a mortal. Permanently get +4 charisma and -2 wisdom, which replace the bonuses from Divine Transformation. Lets you absorb life force from fallen foes to heal yourself (+8 hp per level of slain foe) or gain temporary hp (your total hp can be up to twice your hp capacity). Your attacks (unarmed, weapons made of ki, ki blasts, or spells) do bonus 2d8 un-blockable necrotic damage. Gives you a shadowy aura that demoralizes opponents. They must make a DC 15 + cha wisdom saving throw or take -4 to proficiency bonus and ac for 1d4 + cha rounds (only once per encounter).
+        logOutput: "Echoes of anger and hate fill the air for miles as {name} uses Demon Form. They exude an inky black aura that radiates corruption and evil."
+    },
+    {
+        // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
+
+        // Evil version just requires you to have a black soul, and once you achieve it you are considered a 'demon' rather than a mortal. Permanently get +4 charisma and -2 wisdom, which replace the bonuses from Divine Transformation. Lets you absorb life force from fallen foes to heal yourself (+8 hp per level of slain foe) or gain temporary hp (your total hp can be up to twice your hp capacity). Your attacks (unarmed, weapons made of ki, ki blasts, or spells) do bonus 2d8 un-blockable necrotic damage. Gives you a shadowy aura that demoralizes opponents. They must make a DC 15 + cha wisdom saving throw or take -4 to proficiency bonus and ac for 1d4 + cha rounds (only once per encounter).
+            // Sages can get the Shadow Vampire upgrade separately
+
+        id: "godformevilsage",
+        name: "Shadow Form",
+
+        bonusHpPerLevel: 60,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 18,
+        dodgeAcBonus: 12,
+        bonusMeleeDamage: 60,
+        bonusLiftingStr: 4.5,
+        bonusSpeed: 1200,
+        bonusSpeedPercentage: 80,
+        bonusGroundSpeed: 70,
+        bonusKiDice: 18,
+        bonusElementalDice: 15, // TO DO: Resume here, boost elemental cone aoe by 150% and radius aoe by 200%
+        bonusWisdom: 20,
+        bonusCharisma: 20,
+        bonusStrength: 0,
+        bonusDexterity: 0,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 3,
+        bonusActionsPerRound: 3,
+        bonusReactionsPerRound: 3,
+        adjustedLevelIncrease: 20,
+
+        duration: 100,
+        qpCost: 100,
+
+        special: "The user gains the standard benefits of Shadow Form.",   // TO DO: Resume here - what was "special" used for? Evil version just requires you to have a black soul, and once you achieve it you are considered a 'demon' rather than a mortal. Permanently get +4 charisma and -2 wisdom, which replace the bonuses from Divine Transformation. Lets you absorb life force from fallen foes to heal yourself (+8 hp per level of slain foe) or gain temporary hp (your total hp can be up to twice your hp capacity). Your attacks (unarmed, weapons made of ki, ki blasts, or spells) do bonus 2d8 un-blockable necrotic damage. Gives you a shadowy aura that demoralizes opponents. They must make a DC 15 + cha wisdom saving throw or take -4 to proficiency bonus and ac for 1d4 + cha rounds (only once per encounter).
+        logOutput: "The entire world grows a little bit colder as {name} uses Shadow Form. Their aura becomes shadowy and radiates a sinister, evil power."
+    }
 ];
 
 
@@ -3415,7 +4294,9 @@ window.magicAndOtherTechniques = [
         category: "Techniques",
         description: "Requires wisdom 13 or higher and the ability to use ki blasts. When using a beam attack, orb, or disk (but not ray attacks), you can add your wis + cha to the attack roll using your base form cha and wis. This costs 5 qp plus an additional +2 qp per dice.",
         levelRequirement: 3,
-        prerequisites: []
+        prerequisites: [],
+        stateKey: "homingKiBlast",
+        stateValue: true,
     },
     {
         id: "timemanipulation",

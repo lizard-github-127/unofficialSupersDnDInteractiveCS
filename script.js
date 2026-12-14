@@ -138,7 +138,7 @@ const characterState = {
         maxKiDice: 10, // level, transformation active
         maxElementalDice: 10, // level, transformation active
         currentHP: 16, // a derived stat but one you can edit yourself (not readonly)
-        currentQP: 8, // a derived stat but one you can edit yourself (not readonly)
+        currentQP: 400, // a derived stat but one you can edit yourself (not readonly)
         actionsPerRound: 1, // mainly level and transformation active, also certain techniques or magic effects
         reactionsPerRound: 1, // mainly level and transformation active, also certain techniques or magic effects
         initiative: 0, // dex + wis
@@ -248,47 +248,25 @@ const characterState = {
         quantity: 3
     }*/
     
-
     equipmentSlots: {
-        armor: null,    // fill it with something like "saiyanArmorGrunt", an item id
-        mainHand: null, // fill it with something like "steelSword", an item id
+        body: null,
+        armor: null,
+        mainHand: null,
         offHand: null,
-        accessory1: null,
-        accessory2: null
+        belt: null,
+        "implant type 1": null
     },
 
     // reminds me - I need to list the other traits races have, maybe in my rulesref.html
     transformationBonuses: getEmptyTransformationBonuses(),
-    /*transformationBonuses: {
-        strength: 0,
-        dexterity: 0,
-        constitution: 0,
-        intelligence: 0,
-        wisdom: 0,
-        charisma: 0,
-
-        bonusHPperlevel: 0,
-        bonusQPperlevel: 0,
-        bonusKiDice: 0,
-        bonusElementalDice: 0,
-        dodgeACBonus: 0,    // can be negative, i.e. for Berserk
-        bonusMeleeDamage: 0,
-        bonusCombatPB: 0,
-        bonusFlightSpeed: 0,
-        bonusFlightPercentage: 0,
-        bonusGroundSpeed: 0,
-        bonusLiftingStrengthMultiplier: 1,
-        extraActions: 0,
-        extraReactions: 0,
-        adjustedLevelIncrease: 0,
-        special: "", // i.e. hp drain from kaioken would be "kaioken i/ii". don't worry about transformation durations for now
-
-    },*/
 
     specialConditions: {
         rootedToEarth: false,
         homingKiBlast: false,
-        improvedHomingAttack: false
+        improvedHomingAttack: false,
+        advantage: false,
+        disadvantage: false,
+        extraEffort: false
     },
 
     grantedClassFeatures: [],
@@ -296,7 +274,6 @@ const characterState = {
     availableBonusSlots: [],
 
     abilitySlots: {
-
 
     },
 
@@ -323,7 +300,10 @@ const characterState = {
         techniqueWaterMagic: false,
         martialArtsI: false,
         martialArtsII: false,
-        martialArtsIII: false
+        martialArtsIII: false,
+        featExtraEffort: false,
+        homingKiBlast: false,
+        improvedHomingAttack: false,
     },
 
     skillSelections: {},
@@ -427,6 +407,7 @@ function calculateAllStats() {
     calculateGrantedClassFeatures();
     validateAbilitySlots();
     calculateSelectedAbilities();
+    validateSpecialConditions();
 
     calculateActualAttributes();
 
@@ -758,9 +739,10 @@ function renderAllStats() {
     renderAttributeModifiers();
     renderResources();
     renderCombatStats();
-    //renderMovementStats();    // TO DO: Resume here, write the function
+    renderMovementStats();
     renderActiveTransformation();
     renderEquipment();
+    renderInventory();
 
     renderAbilityPanels();
 
@@ -788,6 +770,19 @@ function renderBaseStats() {
         characterState.baseStats.strength;
 
     // TODO: Render other player-controlled values.
+}
+
+function renderMovementStats() {
+    const stats = characterState.calculatedStats;
+
+    document.getElementById("groundSpeed").value =
+        stats.groundSpeed;
+
+    document.getElementById("flightSpeed").value =
+        stats.flightSpeed;
+
+    document.getElementById("liftingStrengthMultiplier").value =
+        stats.liftingStrengthMultiplier;
 }
 
 function renderActualAttributes() {
@@ -830,8 +825,70 @@ function renderAttributeModifiers() {
         formatMod(getAbilityModifier("charisma"));
 }
 
+// TO DO: Render calculated combat statistics.
 function renderCombatStats() {
-    // TO DO: Render calculated combat statistics.
+    const stats = characterState.calculatedStats;
+
+    // Actions and reactions
+    document.getElementById("actionsPerRound").value =
+        stats.actionsPerRound;
+
+    document.getElementById("reactionsPerRound").value =
+        stats.reactionsPerRound;
+
+    // Initiative
+    document.getElementById("initiative").value =
+        stats.initiative;
+
+    // Saving throws
+    document.getElementById("StrengthST").value =
+        stats.StrengthST;
+
+    document.getElementById("DexterityST").value =
+        stats.DexterityST;
+
+    document.getElementById("ConstitutionST").value =
+        stats.ConstitutionST;
+
+    document.getElementById("IntelligenceST").value =
+        stats.IntelligenceST;
+
+    document.getElementById("WisdomST").value =
+        stats.WisdomST;
+
+    document.getElementById("CharismaST").value =
+        stats.CharismaST;
+
+    // Armor class
+    document.getElementById("totalAC").value =
+        stats.totalAC;
+
+    document.getElementById("touchAC").value =
+        stats.touchAC;
+
+    document.getElementById("dodgeACBonus").value =
+        stats.dodgeACBonus;
+
+    // Proficiency bonuses
+    document.getElementById("proficiencyBonus").value =
+        stats.proficiencyBonus;
+
+    document.getElementById("combatProficiencyBonus").value =
+        stats.combatProficiencyBonus;
+
+    // Attack and damage bonuses
+    //document.getElementById("attackBonusMelee").value =
+    //    stats.attackBonusMelee;
+
+    //document.getElementById("attackBonusRanged").value =
+    //    stats.attackBonusRanged;
+
+    document.getElementById("bonusMeleeDamage").value =
+        stats.bonusMeleeDamage;
+
+    // Damage resistance
+    document.getElementById("damageResistance").value =
+        stats.damageResistance;
 }
 
 function setInputValue(id, value) {
@@ -925,7 +982,10 @@ document.addEventListener("DOMContentLoaded", function () {
     initializeAbilitySlots();
     setupSpecialConditionListeners();
     setupStatListeners();
+    setupInventoryListeners();
     renderSkills();
+
+    populateItemSelect();
 
     calculateAllStats();
     renderAllStats();
@@ -1053,6 +1113,11 @@ function calculateInitiative() {
     characterState.calculatedStats.initiative =
         getAbilityModifier("dexterity") +
         getAbilityModifier("wisdom");
+}
+
+function setupInventoryListeners() {
+    document.getElementById("addItemButton")
+        .addEventListener("click", handleAddItem);
 }
 
 
@@ -2664,9 +2729,6 @@ function getActiveTransformation() {
 }
 
 function handleTransform() {
-    // Event Listeners should make it so readCharacterInputs() is no longer needed
-    // readCharacterInputs();
-
     const select =
         document.getElementById("transformationSelect");
 
@@ -2683,7 +2745,7 @@ function handleTransform() {
     const qpCost =
         Number(transformation.qpCost) || 0;
 
-    if (characterState.calculatedStats.currentQP >= qpCost) {
+    if (characterState.calculatedStats.currentQP < qpCost) {
         printCombatLog(
             `${transformation.name} requires ${qpCost} QP.`
         );
@@ -2695,6 +2757,8 @@ function handleTransform() {
     characterState.activeTransformationId =
         transformation.id;
 
+    applyTransformationBonuses(transformation);
+
     calculateAllStats();
     renderAllStats();
 
@@ -2703,8 +2767,7 @@ function handleTransform() {
         "The character";
 
     printCombatLog(
-        characterName +
-        transformation.logOutput
+        transformation.logOutput.replaceAll("[name]", characterName)
     );
 }
 
@@ -2764,54 +2827,64 @@ function getTransformationBonus(propertyName) {
 }
 
 
-// This one is actually fine I think. Called by recalculateCharacter.
-// calculateAllStats should also call this?
 function applyTransformationBonuses(transformation) {
     characterState.transformationBonuses =
         getEmptyTransformationBonuses();
-    
-    characterState.transformationBonuses.bonusHPperlevel =
-        transformation.bonusHpPerLevel;
 
-    characterState.transformationBonuses.bonusQPperlevel =
-        transformation.bonusQpPerLevel;
+    const bonuses = characterState.transformationBonuses;
 
-    characterState.transformationBonuses.adjustedLevelIncrease =
-        transformation.adjustedLevelIncrease;
+    // Attribute bonuses
+    bonuses.strength = transformation.bonusStrength ?? 0;
+    bonuses.dexterity = transformation.bonusDexterity ?? 0;
+    bonuses.constitution = transformation.bonusConstitution ?? 0;
+    bonuses.intelligence = transformation.bonusIntelligence ?? 0;
+    bonuses.wisdom = transformation.bonusWisdom ?? 0;
+    bonuses.charisma = transformation.bonusCharisma ?? 0;
 
-    characterState.transformationBonuses.dodgeACBonus =
-        transformation.dodgeAcBonus;
+    // Resource bonuses
+    bonuses.bonusHPperlevel = transformation.bonusHpPerLevel ?? 0;
+    bonuses.bonusQPperlevel = transformation.bonusQpPerLevel ?? 0;
+    bonuses.bonusKiDice = transformation.bonusKiDice ?? 0;
+    bonuses.bonusElementalDice = transformation.bonusElementalDice ?? 0;
 
-    characterState.transformationBonuses.bonusMeleeDamage =
-        transformation.bonusMeleeDamage;
+    // Adjusted level
+    bonuses.adjustedLevelIncrease =
+        transformation.adjustedLevelIncrease ?? 0;
 
-    characterState.transformationBonuses.bonusCombatPB =
-        transformation.bonusCombatPb;
+    // Combat bonuses
+    bonuses.dodgeACBonus = transformation.dodgeAcBonus ?? 0;
+    bonuses.bonusMeleeDamage = transformation.bonusMeleeDamage ?? 0;
+    bonuses.bonusCombatPB = transformation.bonusCombatPb ?? 0;
 
-    characterState.transformationBonuses.bonusLiftingStrengthMultiplier =
-        transformation.bonusLiftingStr;
+    bonuses.unarmedDiceProgressionBonus =
+        transformation.unarmedDiceProgressionBonus ?? 0;
 
-    characterState.transformationBonuses.bonusFlightSpeed =
-        transformation.bonusSpeed;
+    // Lifting strength
+    bonuses.bonusLiftingStrengthMultiplier =
+        transformation.bonusLiftingStr ?? 1;
 
-    characterState.transformationBonuses.bonusFlightPercentage =
-        1 +
-        transformation.bonusSpeedPercentage / 100;
+    // Movement bonuses
+    bonuses.bonusFlightSpeed = transformation.bonusSpeed ?? 0;
 
-    characterState.transformationBonuses.bonusGroundSpeed =
-        transformation.bonusGroundSpeed;
+    bonuses.bonusFlightPercentage =
+        1 + (transformation.bonusSpeedPercentage ?? 0) / 100;
 
-    characterState.transformationBonuses.bonusKiDice =
-        transformation.bonusKiDice;
+    bonuses.bonusGroundSpeed =
+        transformation.bonusGroundSpeed ?? 0;
 
-    characterState.transformationBonuses.bonusElementalDice =
-        transformation.bonusElementalDice;
+    // Actions and reactions
+    bonuses.extraActions =
+        transformation.bonusActionsPerRound ?? 0;
 
-    characterState.transformationBonuses.wisdom =
-        transformation.bonusWisdom;
+    bonuses.extraReactions =
+        transformation.bonusReactionsPerRound ?? 0;
 
-    characterState.transformationBonuses.charisma =
-        transformation.bonusCharisma;
+    // Special abilities and penalties
+    bonuses.special = transformation.special ?? "";
+
+    console.log("Applied transformation bonuses:", {
+    ...characterState.transformationBonuses
+});
 }
 
 function getEmptyTransformationBonuses() {
@@ -2825,16 +2898,28 @@ function getEmptyTransformationBonuses() {
 
         bonusHPperlevel: 0,
         bonusQPperlevel: 0,
+
+        bonusKiDice: 0,
+        bonusElementalDice: 0,
+
         adjustedLevelIncrease: 0,
+
         dodgeACBonus: 0,
         bonusMeleeDamage: 0,
-        combatProficiencyBonus: 0,
-        liftingStrengthMultiplier: 1,
-        bonusSpeed: 0,
-        bonusSpeedPercentage: 0,
+        bonusCombatPB: 0,
+
+        bonusLiftingStrengthMultiplier: 1,
+
+        bonusFlightSpeed: 0,
+        bonusFlightPercentage: 1,
         bonusGroundSpeed: 0,
-        bonusKiDice: 0,
-        bonusElementalDice: 0
+
+        extraActions: 0,
+        extraReactions: 0,
+
+        unarmedDiceProgressionBonus: 0,
+
+        special: ""
     };
 }
 
@@ -4175,9 +4260,7 @@ function resolveSmallOrbKiBlast(attack)  {
     // damage roll: number of dice, sides of dice, calculated cha and wis (after transformations), z fighters do double, arcane mystics do 1.5x
 function rollKiBlast(attack, numKiDice, dieSides)  {
 
-        // roll attack, add modifiers (z fighters have martial arts i/ii/iii; for now, let players add modifiers from homing ki blast or improved homing attack)
-
-        // *COME BACK LATER* have to check to make sure calculated combat PB actually has all the bonuses added to it
+        // TO DO: Resume here, *COME BACK LATER* have to check to make sure calculated combat PB actually has all the bonuses added to it
 
         let attackModifier = characterState.calculatedStats.combatProficiencyBonus + getAbilityModifier(characterState.calculatedStats.actualDexterity);
 
@@ -4194,7 +4277,6 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
         }
         else if (hasAbility("improvedHomingAttack") && characterState.specialConditions.improvedHomingAttack)  {
             attackModifier += (getAbilityModifier(characterState.calculatedStats.actualIntelligence));
-
         }
 
         const attackRoll = rollDice(
@@ -4203,9 +4285,6 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
             attackModifier
         );
 
-        // *COME BACK TO LATER*
-            // if they roll a critical, then must multiply damage!
-                // critical hits probably shouldn't apply to area of effect damage?
         const threatConfirm = rollDice(1, 20, attackModifier);
 
         const criticalThreatened = 0;
@@ -4213,10 +4292,6 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
         if (attackRoll.rolls >= attack.criticalThreat)  {
             criticalThreatened = 1;
         }
-        
-        // roll damage, need number of dice and dice type, add modifiers
-            // z fighters double damage after rolling; arcane mystics multiply by 1.5x; sages do not multiply damage for regular ki blasts
-
 
         // Transformed attributes contribute to damage.
         const actualWisMod = getAbilityModifier(
@@ -4265,10 +4340,28 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
 
 }
 
+
+// TO DO: Resume here, finish writing this - it shouldn't be hard
+function detonateKiBlast(numKiDice)  {
+
+    // 20 ft per dice for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check
+
+    // what about super beam attacks - do they still do d6 for detonating? TO DO: Resume here, check this in the manual
+    /**
+    return {
+        radius: ,
+        damageCenter: ,
+        damageMid: ,
+        knockbackTotal: 
+    }
+    */
+
+}
+
 function resolveSmallOrbHalfDetonate(attack)  {
 
-    // {name} fires a small ki blast: {attack} to attack for {damage} energy damage. Then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}
-        // * technically the knockback depends on whether it's a z fighter or a sage or an arcane mystic ... don't forget to factor class into damage also. ***still should consider including that bit about terrain maps at 50 ft or 100 ft grid scale***
+    // {name} fires a small ki blast: {attack} to attack for {damage} energy damage. Then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radiusHalf} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}
+        // ***still should consider including that bit about terrain maps at 50 ft or 100 ft grid scale***
 
     const numKiDice = getSelectedRangedKiDice();
 
@@ -4277,14 +4370,20 @@ function resolveSmallOrbHalfDetonate(attack)  {
     if (characterState.baseStats.currentQP < numKiDice * 2)  printCombatLog("Not enough ki points for orb ki blast!");
     else  decrementKiPoints(numKiDice * 2);    
 
-    // Fill the placeholders in the attack's log template.
+    // TO DO: Resume here. Fill the placeholders in the attack's log template.
     const logMessage =
         fillLogTemplate(
             attack.logOutputTemplate,
             {
                 name: characterName,
-                attackRoll: result.attackRoll.total,
-                damage: totalDamage
+                attack: result.attackRoll.total,
+                damage: totalDamage/**,
+                radius: ,
+                explosionDamageCenter: ,
+                explosionDamageMid: ,
+                radiusHalf: ,
+                detonationKnockback: ,
+                criticalhittext:  */
             }
         );
 
@@ -4295,7 +4394,7 @@ function resolveSmallOrbHalfDetonate(attack)  {
 
 function resolveSmallOrbDetonate(attack)  {
 
-    // small orb ki blast (detonate): {name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}
+    // small orb ki blast (detonate): {name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}
 
     const numKiDice = getSelectedRangedKiDice();
 
@@ -4328,7 +4427,7 @@ function resolveOrbKiBlast(attack)  {
 
 function resolveOrbHalfDetonate(attack)  {
 
-    // orb ki blast (detonate half): {name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. {criticalhittext}
+    // orb ki blast (detonate half): {name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. {criticalhittext}
 
     const numKiDice = getSelectedRangedKiDice();
 
@@ -4355,7 +4454,7 @@ function resolveOrbHalfDetonate(attack)  {
 
 function resolveOrbDetonate(attack)  {
 
-    // orb ki blast (detonate): {name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. {criticalhittext} 
+    // orb ki blast (detonate): {name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. {criticalhittext} 
     
     const numKiDice = getSelectedRangedKiDice();
 
@@ -4383,7 +4482,7 @@ function resolveOrbDetonate(attack)  {
 // "Swollen Ki Orb (up to double ki dice)" displays in the actual html document
 function resolveOverchargedKiOrb(attack)  {
 
-    // overcharged ki orb (up to double ki dice): {name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {20 for Z Fighters, 15 for Arcane Mystics, 10 ft for Sages?? have to double check} ft per 5 ft the detonation pushed them along its radius. -- expect half of the dice are used for damage and the other half for the expanded radius. {criticalhittext} 
+    // overcharged ki orb (up to double ki dice): {name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. -- expect half of the dice are used for damage and the other half for the expanded radius. {criticalhittext} 
 
     // not sure how to do number of ki dice? should be double normal limit? may need to add code to getSelectedRangedKiDice
 
@@ -5433,6 +5532,24 @@ function handleDiceRoll() {
     );
 }
 
+function rollD20() {
+    const conditions = characterState.specialConditions;
+
+    const firstRoll = rollDice(1, 20);
+
+    if (conditions.advantage === conditions.disadvantage) {
+        return firstRoll;
+    }
+
+    const secondRoll = rollDice(1, 20);
+
+    if (conditions.advantage) {
+        return Math.max(firstRoll, secondRoll);
+    }
+
+    return Math.min(firstRoll, secondRoll);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     const rollButton =
         document.getElementById("rollDiceButton");
@@ -5713,12 +5830,9 @@ function calculateBeamContestRoll(
      */
 
     const opposedRoll =
-        rollDice(
-            1,
-            20,
+        rollD20() +
             characterState.calculatedStats
-                .kiAttackBonus
-        ).total;
+                .kiAttackBonus;
 
     const damageRoll =
         rollDice(
@@ -5966,18 +6080,25 @@ function handleDefend() {
 }
 
 function setupSpecialConditionListeners() {
-    const conditions = [
-        "rootedToEarth",
-        "homingKiBlast",
-        "improvedHomingAttack"
-    ];
+    const conditions = Object.keys(
+        characterState.specialConditions
+    );
 
     conditions.forEach(function (condition) {
         const checkbox = document.getElementById(condition);
 
+        if (!checkbox) return;
+
         checkbox.addEventListener("change", function () {
             const specialConditions =
                 characterState.specialConditions;
+
+            // Prevent activation of unavailable conditions.
+            if (!isSpecialConditionAvailable(condition)) {
+                checkbox.checked = false;
+                specialConditions[condition] = false;
+                return;
+            }
 
             specialConditions[condition] = checkbox.checked;
 
@@ -6004,9 +6125,40 @@ function renderSpecialConditions() {
     for (const condition of Object.keys(conditions)) {
         const checkbox = document.getElementById(condition);
 
-        if (checkbox) {
-            checkbox.checked = conditions[condition];
+        if (!checkbox) continue;
+
+        checkbox.checked = conditions[condition];
+        checkbox.disabled =
+            !isSpecialConditionAvailable(condition);
+    }
+}
+
+function validateSpecialConditions() {
+    const conditions = characterState.specialConditions;
+
+    for (const condition of Object.keys(conditions)) {
+        if (!isSpecialConditionAvailable(condition)) {
+            conditions[condition] = false;
         }
+    }
+}
+
+function isSpecialConditionAvailable(condition) {
+    const abilities = characterState.selectedAbilities;
+
+    switch (condition) {
+        case "extraEffort":
+            return abilities.featExtraEffort;
+
+        case "homingKiBlast":
+            return abilities.homingKiBlast;
+
+        case "improvedHomingAttack":
+            return abilities.improvedHomingAttack ||
+                characterState.characterClass === "ArcaneMystic";
+
+        default:
+            return true;
     }
 }
 
@@ -6295,26 +6447,32 @@ function addItemToInventory(itemId) {
 }
 
 function removeItemFromInventory(itemId) {
-    const inventoryEntry =
-        characterState.inventory.find(
-            entry => entry.itemId === itemId
-        );
+    const index = characterState.inventory.findIndex(
+        entry => entry.itemId === itemId
+    );
 
-    if (!inventoryEntry) {
-        return;
+    if (index === -1) return;
+
+    const entry = characterState.inventory[index];
+
+    entry.quantity -= 1;
+
+    if (entry.quantity <= 0) {
+
+        // Remove the inventory entry
+        characterState.inventory.splice(index, 1);
+
+        // Clear any equipment slots containing this item
+        for (const slot of Object.keys(characterState.equipmentSlots)) {
+            if (characterState.equipmentSlots[slot] === itemId) {
+                characterState.equipmentSlots[slot] = null;
+            }
+        }
     }
 
-    inventoryEntry.quantity -= 1;
-
-    if (inventoryEntry.quantity <= 0) {
-        characterState.inventory =
-            characterState.inventory.filter(
-                entry =>
-                    entry.itemId !== itemId
-            );
-    }
-
-    renderInventory();
+    calculateEquipmentBonuses();
+    calculateAllStats();
+    renderAllStats();
 }
 
 // example code: equipmentSlots.mainHand = "steelSword"
@@ -6325,9 +6483,29 @@ function getItemById(itemId) {
     );
 }
 
-function equipItem(itemId, slot) {
-    characterState.equipmentSlots[slot] =
-        itemId;
+function equipItem(itemId) {
+    const item = getItemById(itemId);
+
+    if (!item) return;
+
+    const slot = item.equipmentSlot;
+
+    // Verify that the equipment slot exists
+    if (!Object.hasOwn(characterState.equipmentSlots, slot)) {
+        console.warn("Invalid equipment slot:", slot);
+        return;
+    }
+
+    // Verify that the character possesses the item
+    const inventoryEntry = characterState.inventory.find(
+        entry => entry.itemId === itemId
+    );
+
+    if (!inventoryEntry || inventoryEntry.quantity < 1) {
+        return;
+    }
+
+    characterState.equipmentSlots[slot] = itemId;
 
     calculateEquipmentBonuses();
     calculateAllStats();
@@ -6335,8 +6513,11 @@ function equipItem(itemId, slot) {
 }
 
 function unequipItem(slot) {
-    characterState.equipmentSlots[slot] =
-        null;
+    if (!Object.hasOwn(characterState.equipmentSlots, slot)) {
+        return;
+    }
+
+    characterState.equipmentSlots[slot] = null;
 
     calculateEquipmentBonuses();
     calculateAllStats();
@@ -6383,6 +6564,69 @@ function calculateEquipmentBonuses() {
                 ? maxDex
                 : Math.min(bonuses.maxDex, maxDex);
         }
+    }
+}
+
+function renderInventory() {
+    const tableBody =
+        document.getElementById("inventoryTableBody");
+
+    tableBody.innerHTML = "";
+
+    for (const entry of characterState.inventory) {
+
+        const item = getItemById(entry.itemId);
+
+        if (!item) continue;
+
+        const row = document.createElement("tr");
+
+        // Item name
+        const nameCell = document.createElement("td");
+        nameCell.textContent = item.name;
+        row.appendChild(nameCell);
+
+        // Item category
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = item.category;
+        row.appendChild(categoryCell);
+
+        // Quantity
+        const quantityCell = document.createElement("td");
+        quantityCell.textContent = entry.quantity;
+        row.appendChild(quantityCell);
+
+        // Action buttons
+        const actionsCell = document.createElement("td");
+
+        if (item.equipmentSlot) {
+            const equipButton =
+                document.createElement("button");
+
+            equipButton.type = "button";
+            equipButton.textContent = "Equip";
+
+            equipButton.addEventListener("click", () => {
+                equipItem(entry.itemId);
+            });
+
+            actionsCell.appendChild(equipButton);
+        }
+
+        const removeButton =
+            document.createElement("button");
+
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", () => {
+            removeItemFromInventory(entry.itemId);
+        });
+
+        actionsCell.appendChild(removeButton);
+
+        row.appendChild(actionsCell);
+        tableBody.appendChild(row);
     }
 }
 
