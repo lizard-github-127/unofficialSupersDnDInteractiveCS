@@ -2330,7 +2330,7 @@ window.kiattacks = [
         id: "smallOrbKiBlast_halfDetonate",
         name: "Small Orb Ki Blast (Half Detonate)",
         detonationMode: "half",
-        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage. Then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} damage at the center, {explosionDamageMid} at {radiusHalf} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} fires a small ki blast: {attack} to attack for {damage} energy damage. Then while the ki blast is still burning their foe, {name} detonates it: the explosion has a {radius} square radius and deals {explosionDamageCenter} damage at the center ({fireDamageCenter} fire damage and {sonicDamageCenter} sonic damage). It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "smallorbhalfdetonate",
@@ -2342,7 +2342,7 @@ window.kiattacks = [
         id: "smallOrbKiBlast_Detonate",
         name: "Small Orb Ki Blast (Detonate)",
         detonationMode: "full",
-        logoutput: "{name} fires a small ki blast then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is a single action or reaction used for an opportunity attack. {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} fires a small ki blast then detonates it: the explosion has a {radius} square radius and deals {explosionDamageCenter} damage at the center ({fireDamageCenter} fire damage and {sonicDamageCenter} sonic damage). It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. The cost is a single action or reaction used for an opportunity attack.",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "smallorbdetonate",
@@ -2365,7 +2365,7 @@ window.kiattacks = [
         id: "orbKiBlast_halfDetonate",
         name: "Orb Ki Blast (Half Detonate)",
         detonationMode: "half",
-        logoutput: "{name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} ft radius and deals{explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is two actions or a full round action. {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} launches an orb of burning ki: {attack} to attack, {damage} energy damage; then while the ki blast is still burning their foe or close to them, {name} detonates it: the explosion has a {radius} square radius and deals {explosionDamageCenter} damage at the center ({fireDamageCenter} fire damage and {sonicDamageCenter} sonic damage). It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. The cost is two consecutive actions or a full round action. {criticalhittext}",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "orbhalfdetonate",
@@ -2376,7 +2376,7 @@ window.kiattacks = [
         id: "orbKiBlast_Detonate",
         name: "Orb Ki Blast (Detonate)",
         detonationMode: "full",
-        logoutput: "{name} launches an orb of burning ki, then detonates it: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center. {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. The cost is two consecutive actions or a full round action.", // TO DO: Resume here
+        logoutput: "{name} launches an orb of burning ki, then detonates it: the explosion has a {radius} square radius and deals {explosionDamageCenter} damage at the center ({fireDamageCenter} fire damage and {sonicDamageCenter} sonic damage). It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. The cost is two consecutive actions or a full round action.",
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "orbdetonate",
@@ -2386,9 +2386,9 @@ window.kiattacks = [
     },
     {
         id: "overchargedOrbKiBlast",
-        name: "Swollen Ki Orb (up to double ki dice)",
+        name: "Swollen Orb (enter diameter for ki dice)",
         detonationMode: "full",
-        logoutput: "{name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} ft radius and deals {explosionDamageCenter} fire and sonic damage at the center, {explosionDamageMid} damage at {radius/2} ft from the center, and 0 damage at {radius} ft. Targets caught in the AoE are knocked to the edge of the blast plus {detonationKnockback} ft per 5 ft the detonation pushed them along its radius. _____________expect half of the dice are used for damage and the other half for the expanded radius (expanded radius increases the aoe). {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} spends {rounds} charging a very large orb of burning ki. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged blast (causing it to dissipate harmlessly). Once the blast is charged, they use an action to launch and then detonate the {diameter} ft orb of burning ki: the explosion has a {radius} square radius and deals {explosionDamageCenter} damage at the center ({fireDamageCenter} fire damage and {sonicDamageCenter} sonic damage). It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack.", 
         attackType: "ki",
         category: "Orb Ki Blasts",
         resolver: "overchargedorb",
@@ -2441,9 +2441,9 @@ window.kiattacks = [
     },
     {
         id: "slashingRayKiBlast_twoSquares",
-        name: "Slashing Ray Ki Blast (2 squares)",
+        name: "Slashing Ray Ki Blast (2 squares)",  // does half damage dice for each attack
         detonationMode: "none",
-        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in two adjacent squares. The cost is a full round action or one action to charge and a second action to attack. {criticalhittext}",
+        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in two adjacent squares. It does {attack} to attack for {damage} points of energy damage to units in the first square and does {attack2} to attack for {damage2} points of energy damage to units in the second square. The cost is a full round action or one action to charge and a second action to attack.",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "slashingray_two",
@@ -2452,9 +2452,9 @@ window.kiattacks = [
     },
     {
         id: "slashingRayKiBlast_threeSquares",
-        name: "Slashing Ray Ki Blast (3 squares)",
+        name: "Slashing Ray Ki Blast (3 squares)", // does one third damage dice for each attack
         detonationMode: "none",
-        logoutput: "slashing ray ki blast (three squares): {name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in three adjacent squares. The cost is a full round action or one action to charge and a second action to attack. {criticalhittext}",
+        logoutput: "slashing ray ki blast (three squares): {name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in three adjacent squares. It does {attack} to attack for {damage} points of energy damage to units in the first square; it does {attack2} to attack for {damage2} points of energy damage to units in the second square; and it does {attack3} to attack for {damage3} points of energy damage to units in the third square. The cost is a full round action or one action to charge and a second action to attack.",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "slashingray_three",
@@ -2463,9 +2463,9 @@ window.kiattacks = [
     },
     {
         id: "slashingRayKiBlast_fourSquares",
-        name: "Slashing Ray Ki Blast (4 squares)",
+        name: "Slashing Ray Ki Blast (4 squares)", // does one fourth damage dice for each attack
         detonationMode: "none",
-        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in four adjacent squares. The cost is a full round action or one action to charge and a second action to attack. {criticalhittext}",
+        logoutput: "{name} charges a ray ki blast and releases it in a slashing motion, targeting opponents in four adjacent squares. It does {attack} to attack for {damage} points of energy damage to units in the first square; it does {attack2} to attack for {damage2} points of energy damage to units in the second square; it does {attack3} to attack for {damage3} points of energy damage to units in the third square; and it does {attack4} to attack for {damage4} points of energy damage to units in the fourth square. The cost is a full round action or one action to charge and a second action to attack.",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "slashingray_four",
@@ -2475,9 +2475,9 @@ window.kiattacks = [
     {
     //note: ray attacks can be overcharged up to 1.5x maximum ki dice; with special beam cannon, it's up to 2x and also special beam cannon is better at penetrating force fields and DR. Both regular ray attacks and the SBC have better criticals than most other ki blasts.
         id: "overchargedRayAttack",
-        name: "Overcharged Ray Attack",
+        name: "Charged Ray Attack",
         detonationMode: "none",
-        logoutput: "{name} spends {rounds} concentrating their ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the beam of energy: {attack} to attack for {damage} energy damage. {criticalhittext}",
+        logoutput: "{name} spends {rounds} concentrating their ki into their fingertips. Your character takes -6 to ac while charging the ray attack; they can only use evade and step as reactions, and if they take damage they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the beam of energy: {attack} to attack for {damage} energy damage. {criticalhittext}",
         attackType: "ki",
         category: "Ray Ki Blasts",
         resolver: "overchargedRay",
@@ -2489,7 +2489,7 @@ window.kiattacks = [
         id: "specialbeamcannon",
         name: "Special Beam Cannon",
         detonationMode: "none",
-        logoutput: "{name} brings their middle and index fingers to a point in between their eyes and focuses intently for {rounds} while they concentrate ki into their fingertips. If charging takes multiple rounds, your character takes -6 to ac while charging the orb; they can only use evade and step as reactions, and if struck they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the hyper-concentrated beam of energy: {attack} to attack for {damage} energy damage. The special beam cannon is doubly effective at penetrating force fields and DR compared to a normal ray attack. {criticalhittext}",
+        logoutput: "{name} brings their middle and index fingers to a point in between their eyes and focuses intently for {rounds} while they concentrate ki into their fingertips. Your character takes -6 to ac while charging the special beam cannon; they can only use evade and step as reactions, and if struck they must make a DC 15 Constitution Saving Throw or Concentration check or else lose the charged ki blast (causing it to dissipate harmlessly). If charging is successful, {name} fires the hyper-concentrated beam of energy: {attack} to attack for {damage} energy damage. The special beam cannon is doubly effective at penetrating force fields and DR compared to a normal ray attack. {criticalhittext}",
         attackType: "ki",
         category: "Ray Ki Blasts",
         requiredTechnique: "specialBeamCannon",
@@ -2512,7 +2512,7 @@ window.kiattacks = [
         id: "beamAttack_sustain",
         name: "Beam Attack (Sustain)",
         detonationMode: "none",
-        logoutput: "{name} continues to channel energy into their beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action. {criticalhittext}",
+        logoutput: "{name} continues to channel energy into their beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action.",
         attackType: "ki",
         category: "Beam Ki Blasts",
         resolver: "beamsustain",
@@ -2557,7 +2557,7 @@ window.kiattacks = [
         id: "superBeamAttack_Sustain",
         name: "Super Beam Attack (Sustain)",
         detonationMode: "none",
-        logoutput: "{name} continues to channel energy into their super beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action. {criticalhittext}",
+        logoutput: "{name} continues to channel energy into their super beam attack, dealing an additional {damage} points of energy damage. The cost is 1 action.",
         attackType: "ki",
         category: "Beam Ki Blasts",
         requiredTechnique: "superBeamAttack",
@@ -2590,40 +2590,52 @@ window.kiattacks = [
         criticalMultiplier: 3
     },
     {
-        id: "superKiBlastVolley",
-        name: "Super Ki Blast Volley",
+        id: "superKiBlastVolley3",
+        name: "Super Ki Blast Volley (3 Blasts)",
         detonationMode: "none",
-        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because its number of ki blasts and the number of individual dice they have. {criticalhittext}", // TO DO: Resume here
-        attackType: "ki",
-        category: "Other",
-        requiredTechnique: "superKiBlastVolley",
-        resolver: "supervolley",
-        criticalThreat: 20,
-        criticalMultiplier: 2
-    
-    },
-    {
-        id: "superKiBlastVolley",
-        name: "Super Ki Volley (2 dice per blast)",
-        detonationMode: "none",
-        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have. {criticalhittext}", // TO DO: Resume here
-        attackType: "ki",
-        category: "Other",
-        requiredTechnique: "superKiBlastVolley",
-        resolver: "supervolley2",
-        criticalThreat: 20,
-        criticalMultiplier: 2
-    
-    },
-    {
-        id: "superKiBlastVolley",
-        name: "Super Ki Volley (3 dice per blast)",
-        detonationMode: "none",
-        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with {numkiblasts} ki blasts: {attacknumberlist} to attack and {damagenumberlist} to damage. The cost is a full round action or two consecutive actions.___________this one is slightly tricky because it's number of ki blats and the number of individual dice they have. {criticalhittext}", // TO DO: Resume here
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with three ki blasts: {attack}, {attack2}, and {attack3} to attack and {damage}, {damage2}, and {damage3} to damage. The cost is a full round action or two consecutive actions. {criticalhittext}", // TO DO: Resume here, finish rewriting the logoutput unless i check it out and it's good as is
         attackType: "ki",
         category: "Other",
         requiredTechnique: "superKiBlastVolley",
         resolver: "supervolley3",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    
+    },
+    {
+        id: "superKiBlastVolley6",
+        name: "Super Ki Volley (6 blasts)",
+        detonationMode: "none",
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with six ki blasts: {attack}, {attack2}, {attack3}, {attack4}, {attack5}, and {attack6} to attack and {damage}, {damage2}, {damage3}, {damage4}, {damage5}, and {damage6} to damage. The cost is a full round action or two consecutive actions. {criticalhittext}", // TO DO: Resume here
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "superKiBlastVolley",
+        resolver: "supervolley6",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    
+    },
+    {
+        id: "superKiBlastVolley9",
+        name: "Super Ki Volley (9 blasts)",
+        detonationMode: "none",
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with nine ki blasts: {attack}, {attack2}, {attack3}, {attack4}, {attack5}, {attack6}, {attack7}, {attack8}, and {attack9} to attack and {damage}, {damage2}, {damage3}, {damage4}, {damage5}, {damage6}, {damage7}, {damage8}, and {damage9} to damage. The cost is a full round action or two consecutive actions. {criticalhittext}", // TO DO: Resume here
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "superKiBlastVolley",
+        resolver: "supervolley9",
+        criticalThreat: 20,
+        criticalMultiplier: 2
+    },
+    {
+        id: "superKiBlastVolley12",
+        name: "Super Ki Volley (12 blasts)",
+        detonationMode: "none",
+        logoutput: "{name} launches a rapid fire volley of ki blasts, targeting one or multiple foes with twelve ki blasts: {attack}, {attack2}, {attack3}, {attack4}, {attack5}, {attack6}, {attack7}, {attack8}, {attack9}, {attack10}, {attack11}, and {attack12} to attack and {damage}, {damage2}, {damage3}, {damage4}, {damage5}, {damage6}, {damage7}, {damage8}, {damage9}, {damage10}, {damage11}, and {damage12} to damage. The cost is a full round action or two consecutive actions. {criticalhittext}", // TO DO: Resume here
+        attackType: "ki",
+        category: "Other",
+        requiredTechnique: "superKiBlastVolley",
+        resolver: "supervolley12",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
@@ -2631,7 +2643,7 @@ window.kiattacks = [
         id: "radiantKiBlast_Orb",
         name: "Radiant Ki Blast (Orb)",
         detonationMode: "none",
-        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}",
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damageDemonsorUndead} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}",
         attackType: "ki",
         category: "Other",
         requiredTechnique: "radiantKiBlast",
@@ -2643,7 +2655,7 @@ window.kiattacks = [
         id: "radiantKiBlast_Ray",
         name: "Radiant Ki Blast (Ray)",
         detonationMode: "none",
-        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}", // TO DO: Resume here, rewrite
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damageDemonsorUndead} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}", // TO DO: Resume here, rewrite
         attackType: "ki",
         category: "Other",
         requiredTechnique: "radiantKiBlast",
@@ -2655,7 +2667,7 @@ window.kiattacks = [
         id: "radiantKiBlast_Beam",
         name: "Radiant Ki Blast (Beam)",
         detonationMode: "none",
-        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damage} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}", // TO DO: Resume here, rewrite
+        logoutput: "{name} charges an orb of radiant holy energy and hurls it at their target: {attack} to attack for {damageDemonsorUndead} points of radiant damage if their target is a demon, an undead, or is possessed by a demon or spirit. It does only {damage} points of radiant damage otherwise. The cost is a full round action or one action to charge the orb and another to attack with it. {criticalhittext}", // TO DO: Resume here, rewrite
         attackType: "ki",
         category: "Other",
         requiredTechnique: "radiantKiBlast",
@@ -2663,6 +2675,18 @@ window.kiattacks = [
         criticalThreat: 19,
         criticalMultiplier: 2
     },
+    {
+        id: "radiantKiBlast_BeamSustain",
+        name: "Super Beam Attack (Sustain)",
+        detonationMode: "none",
+        logoutput: "{name} continues to channel holy energy into their radiant beam blast, dealing an additional {damageDemonsorUndead} points of energy damage to Demons, Undead, or possessed beings. They do {damage} points of energy damage otherwise. The cost is 1 action.",
+        attackType: "ki",
+        category: "Beam Ki Blasts",
+        requiredTechnique: "radiantKiBlast",
+        resolver: "radiantBeamSustain",
+        criticalThreat: 19,
+        criticalMultiplier: 2
+    }
     {
         id: "deathBall",
         name: "Death Ball",
@@ -2679,7 +2703,7 @@ window.kiattacks = [
         id: "solarFlare",
         name: "Solar Flare",
         detonationMode: "none",
-        logoutput: "{name} generates a flash of bright light that can temporarily blind all opponents within a {coneaoe} ft cone AoE unless they hide their eyes or have special optical protection. Roll insight against deception when using this (+6 to deception if the opponent has never seen this technique before). If the foe loses the opposed roll, they are blinded for 1d4 + {wis} rounds (-6 ac and proficiency bonus, can't see). If a target has psychic perception, this only applies a penalty of -3 to proficiency bonus and ac for 1d4 + {wis} rounds. If you have used this against your foe before, they gain a +6 bonus to their insight check. Only useable {1 + wis} times per day.",
+        logoutput: "{name} generates a flash of bright light that can temporarily blind all opponents within a {coneaoe} ft cone AoE unless they hide their eyes or have special optical protection. Roll insight against deception when using this (+6 to deception if the opponent has never seen this technique before). If the foe loses the opposed roll, they are blinded for 1d4 + {wis} rounds (-6 ac and proficiency bonus, can't see). If a target has psychic perception, this only applies a penalty of -3 to proficiency bonus and ac for 1d4 + {wis} rounds. If you have used this against your foe before, they gain a +6 bonus to their insight check. Only useable {onePlusWis} times per day.",
         attackType: "ki",
         category: "Other",
         requiredTechnique: "solarFlareKiAttack",
@@ -2689,7 +2713,7 @@ window.kiattacks = [
         id: "triBeamCannon",
         name: "Tri Beam Cannon",
         detonationMode: "none",
-        logoutput: "{name} ________________", // TO DO: Resume here, finish writing this
+        logoutput: "{name} screams as they channel a portion of their life force into an incredible energy blast: {attack} to attack for {damage} energy damage! The strain costs {name} {lifeforcecost} hit points. This attack can target a foe or a roughly square area containing terrain, structures, or other objects (not more than 5 ft per dice used on a side and within 125 feet). The Tri Beam Cannon uses two consecutive actions or a single full round action. {ifdiesorknockedunconscious}",
         attackType: "ki",
         category: "Other",
         requiredTechnique: "triBeamCannon",
@@ -2741,7 +2765,7 @@ window.elementalattacks = [
 
         id: "flames",
         name: "Flames",
-        dice: "d6",
+        dice: "d8",
         logoutput: "{name} channels their power into magical fire to attack their foe with: {attack} to attack for {damage} fire damage. The cost is a single action or a reaction used for an opportunity attack. {criticalhittext}",
         attackType: "elemental",
         category: "Fire Magic",
@@ -2751,26 +2775,26 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // flames cone: {name} channels their power into magical fire to burn all targets within a {coneaoe} cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damage} points of fire damage. The cost is a single action. {criticalhittext}
+        // flames cone: {name} channels their power into magical fire to burn all targets within a {coneaoe} cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damage} points of fire damage. The cost is a single action. {criticalhittext}
 
         id: "flames_cone",
         name: "Flames (Cone)",
-        dice: "",
-        logoutput: "",
+        dice: "d8",
+        logoutput: "{name} channels their power into magical fire to burn all targets within a {coneaoe} cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damage} points of fire damage. The cost is a single action.",
         attackType: "elemental",
         category: "Fire Magic",
         requiredElements: ["fire"],
-        resolver: "flames",
+        resolver: "flamesCone",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // fireball (line, Fire and Evocation): TO DO, Resume here and write the log output
+        // fireball (line, Fire and Evocation): {name} forms an energized ball of Elemental Fire and launches it at their foe; the resulting fiery explosion does {damgeFireCenter} points of fire damage plus {damageSonicCenter} points of sonic damage at its center and has an area of effect radius of {aoeRadius} squares from the center square. It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. This spell benefits from the Sage's 2x elemental damage bonus, and they get 20 ft per square they are knocked back within the area of effect; Arcane Mystics get 1.5x damage and 15 ft per square, and Z Fighters get 10 ft per square.
 
         id: "fireball",
         name: "Fireball",
-        dice: "",
-        logoutput: "",  // TO DO: Resume here, fill out logoutput ... and what about detonation? Probably full detonation mode.
+        dice: "d6",
+        logoutput: "{name} forms an energized ball of Elemental Fire and launches it at their foe; the resulting fiery explosion does {damgeFireCenter} points of fire damage plus {damageSonicCenter} points of sonic damage at its center and has an area of effect radius of {aoeRadius} squares from the center square. It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. This spell benefits from the Sage's 2x elemental damage bonus, and they get 20 ft of knockback per square they are knocked back within the area of effect; Arcane Mystics get 1.5x damage and 15 ft per square, and Z Fighters get 10 ft per square.",  
         attackType: "elemental",
         category: "Fire Magic",
         requiredElements: ["fire"],
@@ -2784,8 +2808,8 @@ window.elementalattacks = [
 
         id: "plasma_ball",
         name: "Ball of Plasma",
-        dice: "",
-        logoutput: "",
+        dice: "d12",
+        logoutput: "{name} compresses and heats air into a ball of plasma, then launches it at at their target: {attack} to attack for {damage} damage. The damage type can count as either fire or energy. The cost of this attack is either a full round action or one action to charge the plasma ball plus a second action to launch it. {criticalhittext}",
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: [
@@ -2799,164 +2823,165 @@ window.elementalattacks = [
     {
         // lightning bolt: {name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action. {criticalhittext}
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "lightning_bolt",
+        name: "Lightning Bolt",
+        dice: "d8",
+        logoutput: "{name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}",
         attackType: "elemental",
         category: "Air Magic",
         requiredElements: ["air"],
-        resolver: "",
+        resolver: "lightningBolt",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action. {criticalhittext}
+        // lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "lightning_storm_avatar",
+        name: "Lightning (Storm Avatar)",
+        dice: "d8",
+        logoutput: "{name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}",
         attackType: "elemental",
         category: "Air Magic",
         requiredElements: ["air"],
         requiredTechniques: ["storm_avatar"],
-        resolver: "",
+        resolver: "lightningStormAvatar",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // shock (cone): {name} lashes out at foes in a cone AoE with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action. {criticalhittext}
+        // shock (cone): {name} lashes out at foes in a cone area of effect with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action. {criticalhittext}
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "shock_cone",
+        name: "Shock (cone)",
+        dice: "d8",
+        logoutput: "{name} lashes out at foes in a cone area of effect with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action. {criticalhittext}",
         attackType: "elemental",
         category: "Air Magic",
         requiredElements: ["air"],
-        resolver: "",
+        resolver: "shockCone",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
         // stun (melee touch attack): {name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. Supers must make a DC {shockstundcsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsuper} rounds, while non-supers must make a DC {shockstundcnonsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsupernonsupers} rounds. The cost of this attack is a single action. {criticalhittext}
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "stun_touch_attack",
+        name: "Stun (Melee Touch Attack)",
+        dice: "d6",
+        logoutput: "{name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. Supers must make a DC {shockstundcsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsuper} rounds, while non-supers must make a DC {shockstundcnonsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsupernonsupers} rounds. The cost of this attack is a single action. {criticalhittext}",
         attackType: "elemental",
         category: "Air Magic",
         requiredElements: ["air"],
-        resolver: "",
+        resolver: "stunTouchAttack",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // quake (radius): {name} channels power into the Earth and causes it to quake violently in a {radius} ft radius around them. Buildings and structures take {structuraldamage} points of damage - the Game Master must decide what this means. Generally a structure can keep doing what it was built to do as long as it still has HP (for instance, a bridge doesn't collapse until it has 0 hp), while a building that has taken damage might lose some utilities but still stay upright and remain inhabitable as long as it still has hp. Mechs caught in the AoE are at risk of falling over if their pilot doesn't make a DC {mechpilotdc} piloting check. The cost of this power is two consecutive actions or a full round action. {criticalhittext}
+        // quake (radius): {name} channels power into the Earth and causes it to quake violently in a {radius} ft radius around them. Buildings and structures take {structuraldamage} points of damage - the Game Master must decide what this means. Generally a structure can keep doing what it was built to do as long as it still has HP (for instance, a bridge doesn't collapse until it has 0 hp), while a building that has taken damage might lose some utilities but still stay upright and remain inhabitable as long as it still has hp. Mechs caught in the area of effect are at risk of falling over if their pilot doesn't make a DC {mechpilotdc} piloting check. The cost of this power is two consecutive actions or a full round action.
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "quake_radius",
+        name: "Quake (radius)",
+        dice: "d20",
+        logoutput: "{name} channels power into the Earth and causes it to quake violently in a {radius} ft radius around them. Buildings and structures take {structuraldamage} points of damage - the Game Master must decide what this means. Generally a structure can keep doing what it was built to do as long as it still has HP (for instance, a bridge doesn't collapse until it has 0 hp), while a building that has taken damage might lose some utilities but still stay upright and remain inhabitable as long as it still has hp. Mechs caught in the area of effect are at risk of falling over if their pilot doesn't make a DC {mechpilotdc} piloting check. The cost of this power is two consecutive actions or a full round action.",
         attackType: "elemental",
         category: "Earth Magic",
         requiredElements: ["earth"],
-        resolver: "",
+        resolver: "quake",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // pothole (line): {name} channels their power into the ground. They shape Earth with their will to form a {potholedepth} foot deep hole in the Earth (range limit is within {rangelimit} ft of their hand). The pilot of a targeted mech must make a DC {mechpilotdc} piloting check to avoid falling over; the pilot of a four-wheeled vehicle (but not a tank) must make a DC {vehiclepilotdc} piloting check to avoid getting stuck. The cost of this power is two consecutive actions or a full round action. {criticalhittext}
+        // pothole (line): {name} channels their power into the ground. They shape Earth with their will to form a {potholedepth} foot deep hole in the Earth (range limit is within {rangelimit} ft of their hand). The pilot of a targeted mech must make a DC {mechpilotdc} piloting check to avoid falling over; the pilot of a four-wheeled vehicle (but not a tank) must make a DC {vehiclepilotdc} piloting check to avoid getting stuck. The cost of this power is two consecutive actions or a full round action.
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "pothole_line",
+        name: "Pothole (line)",
+        dice: "d12",
+        logoutput: "{name} channels their power into the ground. They shape Earth with their will to form a {potholedepth} foot deep hole in the Earth (range limit is within {rangelimit} ft of their hand). The pilot of a targeted mech must make a DC {mechpilotdc} piloting check to avoid falling over; the pilot of a four-wheeled vehicle (but not a tank) must make a DC {vehiclepilotdc} piloting check to avoid getting stuck. The cost of this power is two consecutive actions or a full round action.",
         attackType: "elemental",
         category: "Earth Magic",
         requiredElements: ["earth"],
-        resolver: "",
+        resolver: "pothole",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // sinkhole (dirt, cone): {name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climb dc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action. {criticalhittext}
+        // sinkhole (dirt, cone): {name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climb dc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "sinkhole_dirt_cone",
+        name: "Sinkhole (dirt, cone)",
+        dice: "d12",
+        logoutput: "{name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climb dc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.",
         attackType: "elemental",
         category: "Earth Magic",
         requiredElements: ["earth"],
-        resolver: "",
+        resolver: "sinkholeDirtCone",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets cane escape by making the piloting check. The cost of this power is two consecutive actions or a full round action. {criticalhittext}
+        // sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "sinkhole_sand_cone",
+        name: "Sinkhole (sand, cone)",
+        dice: "d12",
+        logoutput: "{name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.",
         attackType: "elemental",
         category: "Earth Magic",
         requiredElements: ["earth"],
-        resolver: "",
+        resolver: "sinkholeSandCone",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
         // ice spear (line): {name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. This attack has a secondary effect based on where it hits: {secondaryicespear}. The cost of this attack is a single action.___secondary effects include -x combat pb, -x dodge ac, and -y% ground speed. {criticalhittext}
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "ice_spear_line",
+        name: "Ice Spear (line)",
+        dice: "d10",
+        logoutput: "{name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. This attack has a secondary effect based on where it hits: {secondaryicespear}. The cost of this attack is a single action. {criticalhittext}",  // Secondary effects include -x combat pb, -x dodge ac, and -y% ground speed
         attackType: "elemental",
         category: "Water Magic",
         requiredElements: ["water"],
-        resolver: "",
+        resolver: "iceSpear",
         criticalThreat: 20,
         criticalMultiplier: 2
     }, 
     {
-        // ice shards (cone): {name} fires hardened shards of ice in a cone AoE: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions. {criticalhittext}
+        // ice shards (cone): {name} fires hardened shards of ice in a cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions. {criticalhittext}
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "ice_shards_cone",
+        name: "Ice Shards (cone)",
+        dice: "d6",
+        logoutput: "{name} fires hardened shards of ice in a cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions. {criticalhittext}", // Should still have the option to critical or else it's kind of inferior to ice spear?
         attackType: "elemental",
         category: "Water Magic",
         requiredElements: ["water"],
-        resolver: "",
+        resolver: "iceShardsCone",
         criticalThreat: 20,
         criticalMultiplier: 2
     }, 
     {
-        // acid splash (line, Earth and Water): {name} transmutes Earth and Water into bubbling Elemental acid and attacks their foe with it: {attack} to attack for {damage} acid damage. Mundane clothing or armor may take half damage (they use the character's Dexterity ST). The target must make a DC {acidDC} Dexterity saving throw or use their power to neutralize the acid to avoid the blinding effect, which can only be removed with healing or a cure poison effect. Blinded supers have psychic perception so they only take a -2 penalty to their proficiency bonus and dodge ac bonus instead of the normal penalties - they can sense energy but can't actually see to read or make out details like color or texture. The cost of this attack is either a full round action or one action to create the Elemental acid plus a second action to attack with it. {criticalhittext}
+        // acid splash (line, Earth and Water): {name} transmutes Earth and Water into bubbling Elemental Acid and attacks their foe with it: {attack} to attack for {damage} acid damage. Mundane clothing or armor may take half damage (they use the character's Dexterity ST). The target must make a DC {acidDC} Dexterity saving throw or use their power to neutralize the acid to avoid the blinding effect, which can only be removed with healing or a cure poison effect. Blinded supers have psychic perception so they only take a -2 penalty to their proficiency bonus and dodge ac bonus instead of the normal penalties - they can sense energy but can't actually see to read or make out details like color or texture. The cost of this attack is either a full round action or one action to create the Elemental Acid plus a second action to attack with it. {criticalhittext}
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "acid_splash_line",
+        name: "Acid Splash (line)",
+        dice: "d6",
+        logoutput: "{name} transmutes Earth and Water into bubbling Elemental Acid and attacks their foe with it: {attack} to attack for {damage} acid damage. Mundane clothing or armor may take half damage (they use the character's Dexterity ST). The target must make a DC {acidDC} Dexterity saving throw or use their power to neutralize the acid to avoid the blinding effect, which can only be removed with healing or a cure poison effect. Blinded supers have psychic perception so they only take a -2 penalty to their proficiency bonus and dodge ac bonus instead of the normal penalties - they can sense energy but can't actually see to read or make out details like color or texture. The cost of this attack is either a full round action or one action to create the Elemental Acid plus a second action to attack with it. {criticalhittext}", // critical hit is probably automatically blind them if they don't have eye coverage
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: ["earth", "water"],
-        resolver: "",
+        resolver: "acidSplash",
         criticalThreat: 20,
         criticalMultiplier: 2
     }, 
     {
         // burning sand (line, Fire and Earth): {name} channels heat into the flowing sands and attacks their opponent's face with it: {attack} to attack for {damage} fire damage. The target must make a DC {burningsandDC} Dexterity saving throw or else be blinded - supers are blinded for {blindingduration} rounds while non-supers are blinded permanently until they receive high tech or magical healing. Proper head gear or eyewear can grant immunity to the blinding effect or else grant a bonus to the Dexterity saving throw. The cost of this attack is a single action. {criticalhittext}
 
-        id: "burningSand",
+        id: "burning_sand",
         name: "Burning Sand",
-        dice: "d",
+        dice: "d4",
+        logoutput: "{name} channels heat into the flowing sands and attacks their opponent's face with it: {attack} to attack for {damage} fire damage. The target must make a DC {burningsandDC} Dexterity saving throw or else be blinded - supers are blinded for {blindingduration} rounds while non-supers are blinded permanently until they receive high tech or magical healing. Proper head gear or eyewear can grant immunity to the blinding effect or else grant a bonus to the Dexterity saving throw. The cost of this attack is a single action. {criticalhittext}", // automatically blinds on a critical without eye protection
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: [
@@ -2969,49 +2994,49 @@ window.elementalattacks = [
         criticalMultiplier: 2
     }, 
     {
-        // dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action. {criticalhittext}
+        // dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action.
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "dust_cloud_radius",
+        name: "Dust Cloud (radius)",
+        dice: "d4",
+        logoutput: "{name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action.",
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: ["earth", "air"],
-        resolver: "",
+        resolver: "dustCloud",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental cold and unleashing a freezing wind at their foe(s): targets in the AoE must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions. {criticalhittext}
+        // freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental Cold and unleashing a freezing wind at their foe(s): targets in the area of effect must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "freezing_wind_cone",
+        name: "Freezing Wind (cone)",
+        dice: "d4",
+        logoutput: "{name} channels their power into the surrounding air, infusing it with Elemental Cold and unleashing a freezing wind at their foe(s): targets in the area of effect must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.",
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: ["water", "air"],
-        resolver: "",
+        resolver: "freezingWindCone",
         criticalThreat: 20,
         criticalMultiplier: 2
     },
     {
-        // poison kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}
+        // poison kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental Poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}
 
-        id: "",
-        name: "",
-        dice: "d",
-        logoutput: "",
+        id: "poison_kinesis",
+        name: "Poison Kinesis (special technique)",
+        dice: "d6",
+        logoutput: "{name} spends an action to turn a bit of water into Elemental Poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}",  // critical hit probably is to permanently blind them if it confirms?
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: ["earth", "water"],
         requiredTechniques: ["poison_kinesis"],
-        resolver: "",
+        resolver: "poisonKinesis",
         criticalThreat: 20,
         criticalMultiplier: 2
     }
-
+    // TO DO: Resume here, should eventually add elemental ki blasts ... though then there are all those spell effects from DBZ Arcana, including the evocation ones which may belong either here or in the magic section which i may or may not actually add
     ];  
 
 
@@ -3036,9 +3061,12 @@ window.elementalattacks = [
     beam contest (extra effort): 
     beam contest (extra effort + super beam attack): 
 
-    ___ remember to roll twice and take the better roll when an attack has advantage (i.e. step with counterattack, melee weapons when your foe is unarmed)_____________
-        
+    *** remember to roll twice and take the better roll when an attack has advantage (i.e. step with counterattack, melee weapons when your foe is unarmed). advantage and disadvantage are implemented as special condittions.
+       
     *** I think I should also include an opposed psychic perception roll section beneath the beam contest section in the html. OR, should i just include this with enhanced movement (your psychic perception roll)? but then what does your opponent do ... maybe it should be separate, though I could do both.... *both or only the separate section is probably best*
+        strongly leaning toward should include it. and psychic perceptin does not benefit from boosted wis, but it does benefit from boosted combat proficiency bonus
+
+    *** Also, rolls section (psychic perception, saving throws, etc.) i have yet to add, detonation calculator, and knockback damage calculator 
 
     *** implement Extra Effort special condition in the rollD20 function?
         since this is for supers, assume they want to use the biggest bonus/most damaging version
@@ -3120,6 +3148,26 @@ window.unarmedDamageProgression = [
         { numberOfDice: 5, dieSides: 8 }
 ];
 
+window.stepProgression = [
+        { minimumLevel: 5, maxDistance: 5, qpCostper5ft: 12 },
+        { minimumLevel: 6, maxDistance: 10, qpCostper5ft: 11 },
+        { minimumLevel: 9, maxDistance: 15, qpCostper5ft: 10 },
+        { minimumLevel: 11, maxDistance: 20, qpCostper5ft: 9 },
+        { minimumLevel: 13, maxDistance: 25, qpCostper5ft: 8 },
+        { minimumLevel: 15, maxDistance: 30, qpCostper5ft: 8 },
+        { minimumLevel: 17, maxDistance: 35, qpCostper5ft: 7 },
+        { minimumLevel: 19, maxDistance: 40, qpCostper5ft: 6 },
+        { minimumLevel: 21, maxDistance: 45, qpCostper5ft: 5 },
+        { minimumLevel: 23, maxDistance: 50, qpCostper5ft: 5 },
+        { minimumLevel: 25, maxDistance: 55, qpCostper5ft: 4 },
+        { minimumLevel: 26, maxDistance: 60, qpCostper5ft: 4 },
+        { minimumLevel: 27, maxDistance: 65, qpCostper5ft: 4 },
+        { minimumLevel: 28, maxDistance: 70, qpCostper5ft: 4 },
+        { minimumLevel: 29, maxDistance: 75, qpCostper5ft: 4 },
+        { minimumLevel: 30, maxDistance: 80, qpCostper5ft: 4 }
+];
+
+
 window.bonusMeleeDamageScaling = [
         { level: 1, meleeBonusDamage: 4 },
         { level: 2, meleeBonusDamage: 6 },
@@ -3180,6 +3228,8 @@ window.dodgeACBonusScaling = [
 
 // #region Transformations
 
+// TO DO: Resume here, transforming between forms at reduced cost is not implemented, except for the three levels of Beyond Super Saiyan ... important to implement this 
+
 window.transformations = [    
     {
         // "Requires level 3. Berserk I gives 2 additional ki blast and ki wave dice; it increases flight speed by +50 ft (+5 ft on the ground) or by 15% of your base flight speed if that would be higher; it increases melee proficiency bonus by 3 and melee damage by 7; it increases hp per level by 5 and qp capacity per level by 2; however, it gives -2 to ac due to recklessness, or double that without proficiency. It also boosts lifting strength by about 1.5x. It lasts for 5 + con rounds, or for 3 + con rounds without proficiency; it costs 15 qp to use, and if you are using this ability without proficiency you must pass a DC 15 con + cha check (+3 bonus if you are a Saiyan) or else you lose the 15 qp without transforming. You are fatigued for 2d4 rounds afterward (-2 to physical attributes) and can't use this ability again until the fatigue wears off. +2 adjusted level (+200 power level). Dark green aura."
@@ -3206,10 +3256,14 @@ window.transformations = [
         unarmedDiceProgressionBonus: 1,
         bonusActionsPerRound: 0,
         bonusReactionsPerRound: 0,
+        bonusStepDistance: 0,
         adjustedLevelIncrease: 2,
 
         duration: 5,    // TO DO: Resume here, somehow I have to make it so it's 5 + con (with proficiency - otherwise 3 + con)
         qpCost: 15,  // // TO DO: Resume here, without proficiency you also have to make a DC 15 con + cha check
+
+        levelRequirement: 3,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Berserk I.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "{name} goes Berserk (they used Berserk I); their eyes begin to glow and their aura becomes visible - an angry, flaming dark green."
@@ -3239,10 +3293,14 @@ window.transformations = [
         unarmedDiceProgressionBonus: 1,
         bonusActionsPerRound: 0,
         bonusReactionsPerRound: 0,
+        bonusStepDistance: 0,
         adjustedLevelIncrease: 3,
 
-        duration: 100, // TO DO: Resume here - lasts for the encounter, how to represent this?
+        duration: 100, // TO DO: Resume here - lasts for the encounter, how to represent this? 100 or null?
         qpCost: 12,
+
+        levelRequirement: 5,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Kaioken I.",   // TO DO: Resume here - what was "special" used for?
         // TO DO: Resume here - what about the -5 hp per turn?
@@ -3273,10 +3331,14 @@ window.transformations = [
         unarmedDiceProgressionBonus: 1,
         bonusActionsPerRound: 0,
         bonusReactionsPerRound: 1,
+        bonusStepDistance: 0,
         adjustedLevelIncrease: 4,
 
         duration: 5,     // TO DO: Resume here, somehow I have to make it so it's 5 + con (with proficiency - otherwise 3 + con)
         qpCost: 20,
+
+        levelRequirement: 5,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Berserk II.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "{name} goes Berserk (they used an evolved form of Berserk); their eyes begin to glow and their aura becomes a fiery, luminous green."
@@ -3306,10 +3368,14 @@ window.transformations = [
         unarmedDiceProgressionBonus: 0,
         bonusActionsPerRound: 0,
         bonusReactionsPerRound: 1,
+        bonusStepDistance: 0,
         adjustedLevelIncrease: 5,
 
         duration: 100,  // // TO DO: Resume here - -10 hp per turn?
         qpCost: 18,
+
+        levelRequirement: 7,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Kaioken II.",
         logOutput: "{name} uses an advanced version of the Kaioken technique to pull in energy faster, increase its circulation rate to an unsafe level, and to simultaneously increase their power level (they used Kaioken II); their eyes begin to glow and their aura becomes visible - a highly unstable, fiery bright red."
@@ -3339,10 +3405,14 @@ window.transformations = [
         unarmedDiceProgressionBonus: 1,
         bonusActionsPerRound: 0,
         bonusReactionsPerRound: 1,
+        bonusStepDistance: 10,
         adjustedLevelIncrease: 6,
 
         duration: 12,   // TO DO: Resume here, 12 + con; also, 1d12 * con temporary qp
         qpCost: 30,
+
+        levelRequirement: 9,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Buff Transformation.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "{name} transforms into larger, hulking version of themselves. Their aura intensifies."
@@ -3372,47 +3442,176 @@ window.transformations = [
         unarmedDiceProgressionBonus: 1,
         bonusActionsPerRound: 1,
         bonusReactionsPerRound: 1,
+        bonusStepDistance: 10,
         adjustedLevelIncrease: 9,
 
         duration: null,
         qpCost: 40,
 
+        levelRequirement: 11,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Super Saiyan.",
         logOutput: "The earth around them quakes as {name} transforms into a Super Saiyan. The air around them crackles with sparks, their eyes begin to glow blue-green, and their aura becomes an intense, luminous gold."
 
-    },/**   TO DO: Resume here, finish buff ssj and beyond ssj
-    {
-        id: "buffssj",  // available if you have unlocked ssj i
-        name: ,
-        category: "Transformations",
-        description: ,
-        //levelRequirement: 11,
-        prerequisites: []
     },
     {
+
+        // When transforming into a Super Saiyan, you can choose a more muscular form at the cost of some speed and agility. Get +2 strength, bonus melee damage, and hp per level, but -2 dexterity and -1 dodge ac bonus. For SSJ II/III, the stat changes are the same, but instead get +4 bonus melee damage and +3 hp per level but -2 to dodge ac bonus. The transformation cost increases by 10 qp for SSJ I or by 15 qp for SSJ II/III.
+
+        id: "buffssj",
+        name: "Super Saiyan (Buff)",
+
+        bonusHpPerLevel: 18,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 8,
+        dodgeAcBonus: 7,
+        bonusMeleeDamage: 18,
+        bonusLiftingStr: 2.25,
+        bonusSpeed: 160,
+        bonusSpeedPercentage: 35,
+        bonusGroundSpeed: 25,
+        bonusKiDice: 7,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 12,
+        bonusStrength: 2,
+        bonusDexterity: -2,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 1,
+        bonusStepDistance: 10,
+        adjustedLevelIncrease: 9,
+
+        duration: null,
+        qpCost: 50,
+
+        levelRequirement: 11,
+        prerequisites: [],
+
+        special: "The user gains the standard benefits of Super Saiyan (Buff).",
+        logOutput: "The earth around them quakes as {name} transforms into a Super Saiyan. The air around them crackles with sparks, their eyes begin to glow blue-green, their muscles bulge, and their aura becomes an intense, luminous gold."
+
+    },
+    // Beyond Super Saiyan: This is a way of increasing power level when using the Super Saiyan form, but unlike with SSJ II, it has the side effect of increasing bulk in proportion to the power level increase. If n is the power increase factor, then 2 <= n <= 6, and the bonuses and penalties for this transformation are:
+    {
+        // n = 2:
+        // + n strength, + n * 2 bonus melee damage, + n * 2 hp per level, + n qp per level, + (n - 1) additional ki blast and ki wave dice, - n dexterity, - (1 + 0.5 * n) dodge ac bonus, - 20 * n ft flight speed, and + (n / 2) adjusted level.
+                // The transformation costs n * 10 qp plus a full round action, and you must already be transformed into a Super Saiyan. Beyond Super Saiyan requires level 13 and it is only useable with SSJ I (and it doesn't require an additional odd level ability slot).
+
         id: "beyondssji_i", //only available when transformed into ssj i and at least level 13
-        name: ,
-        category: "Transformations",
-        description: ,
-        //levelRequirement: 13,
-        prerequisites: []
+        name: "Beyond Super Saiyan (Bulky)",
+
+        bonusHpPerLevel: 20,
+        bonusQpPerLevel: 2,
+        bonusCombatPb: 8,
+        dodgeAcBonus: 6,
+        bonusMeleeDamage: 20,
+        bonusLiftingStr: 2.25,
+        bonusSpeed: 120,
+        bonusSpeedPercentage: 35,
+        bonusGroundSpeed: 25,
+        bonusKiDice: 8,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 12,
+        bonusStrength: 2,
+        bonusDexterity: -2,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 1,
+        bonusStepDistance: 10,
+        adjustedLevelIncrease: 10,
+
+        duration: null,
+        qpCost: 20,
+
+        levelRequirement: 13,
+        prerequisites: [],
+
+        special: "The user gains the standard benefits of Super Saiyan (Bulky).",   // TO DO: Resume here, this transformation should only show while SSJ or Buff SSJ is active
+        logOutput: "The fabric of reality shudders as {name} transforms into a form beyond Super Saiyan. The air around them is so tense it crackles with electric discharges, their eyes glow brighter, and then their body and muscles abruptly grow larger as their power skyrockets!"
     },
     {
-        id: "beyondssji_ii", //only available when transformed into ssj i and at least level 13
-        name: ,
-        category: "Transformations",
-        description: ,
-        //levelRequirement: 13,
-        prerequisites: []
+        // n = 4:
+        // + n strength, + n * 2 bonus melee damage, + n * 2 hp per level, + n qp per level, + (n - 1) additional ki blast and ki wave dice, - n dexterity, - (1 + 0.5 * n) dodge ac bonus, - 20 * n ft flight speed, and + (n / 2) adjusted level.
+                // The transformation costs n * 10 qp plus a full round action, and you must already be transformed into a Super Saiyan. Beyond Super Saiyan requires level 13 and it is only useable with SSJ I (and it doesn't require an additional odd level ability slot).
+
+        id: "beyondssji_ii",
+        name: "Beyond Super Saiyan (Bulkier)",
+
+        bonusHpPerLevel: 24,
+        bonusQpPerLevel: 4,
+        bonusCombatPb: 8,
+        dodgeAcBonus: 5,
+        bonusMeleeDamage: 24,
+        bonusLiftingStr: 2.25,
+        bonusSpeed: 80,
+        bonusSpeedPercentage: 35,
+        bonusGroundSpeed: 25,
+        bonusKiDice: 10,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 12,
+        bonusStrength: 4,
+        bonusDexterity: -4,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 1,
+        bonusStepDistance: 10,
+        adjustedLevelIncrease: 11,
+
+        duration: null,
+        qpCost: 20,
+
+        levelRequirement: 13,
+        prerequisites: [],
+
+        special: "The user gains the standard benefits of Beyond Super Saiyan (Bulkier).",   // TO DO: Resume here, this transformation should only show while Beyond Super Saiyan (Bulky) is active
+        logOutput: "{name} strains to pull in more energy, and then abruptly their power spikes and their muscles grow even bulkier - they have ascended beyond Beyond Super Saiyan."
     },
     {
-        id: "beyondssji_iii", //only available when transformed into ssj i and at least level 13
-        name: ,
-        category: "Transformations",
-        description: ,
-        //levelRequirement: 13,
-        prerequisites: []
-    }, */
+        // n = 6:
+        // + n strength, + n * 2 bonus melee damage, + n * 2 hp per level, + n qp per level, + (n - 1) additional ki blast and ki wave dice, - n dexterity, - (1 + 0.5 * n) dodge ac bonus, - 20 * n ft flight speed, and + (n / 2) adjusted level.
+                // The transformation costs n * 10 qp plus a full round action, and you must already be transformed into a Super Saiyan. Beyond Super Saiyan requires level 13 and it is only useable with SSJ I (and it doesn't require an additional odd level ability slot).
+
+        id: "beyondssji_iii",
+        name: "Beyond Super Saiyan (Bulkiest)",
+
+        bonusHpPerLevel: 28,
+        bonusQpPerLevel: 6,
+        bonusCombatPb: 8,
+        dodgeAcBonus: 4,
+        bonusMeleeDamage: 28,
+        bonusLiftingStr: 2.25,
+        bonusSpeed: 40,
+        bonusSpeedPercentage: 35,
+        bonusGroundSpeed: 25,
+        bonusKiDice: 12,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 12,
+        bonusStrength: 6,
+        bonusDexterity: -6,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 1,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 1,
+        bonusStepDistance: 10,
+        adjustedLevelIncrease: 12,
+
+        duration: null,
+        qpCost: 20,
+
+        levelRequirement: 13,
+        prerequisites: [],
+
+        special: "The user gains the standard benefits of Beyond Super Saiyan (Bulkiest).",   // TO DO: Resume here, this transformation should only show while Beyond Super Saiyan (Bulkier) is active
+        logOutput: "{name} screams as they push Beyond Super Saiyan to its limit - their muscles bulk up to the maximum size their skeletal structure can handle and their power spikes one more time."
+    },
     {
         // "Requires level 15 and Super Saiyan I. Super Saiyan II gives 11 additional ki blast and ki wave dice; gives +280 ft flight speed (+35 ft ground speed) or +50% flight speed if higher; gives +10 to combat proficiency bonus and dodge ac; gives +24 to melee damage; increases hp per level by 24; and it gives +16 to charisma for determining ki blast and ki wave damage, qp capacity, and for calculating values associated with other psychic powers; costs 60 qp to initiate unless you already have Super Saiyan I active – then you can spend only 20 qp and an action; gives one extra action plus two extra reactions. Boosts lifting strength by about 3x. Adjusted level is +12 (+1200 power level). Golden aura, glowing irises, and even more sparks and psychic turbulence when transforming than SSJ I. Useable 1 + con times per day. Once you attain SSJ II, you get +3 uses per day of SSJ I."
 
@@ -3438,18 +3637,56 @@ window.transformations = [
         unarmedDiceProgressionBonus: 2,
         bonusActionsPerRound: 1,
         bonusReactionsPerRound: 2,
+        bonusStepDistance: 15,
         adjustedLevelIncrease: 12,
 
         duration: 100,
         qpCost: 60,
 
+        levelRequirement: 15,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Super Saiyan II.",
         logOutput: "The earth around {name} shakes as they transform into a Super Saiyan II. A crater forms where {name} stands, nearby debris levitate, and the air around them crackles with lightning and sparks. {name}'s eyes begin to glow bright blue-green, and their aura becomes a brilliant, flaming gold."
-    },/**   TO DO: Resume here, finish buff ssjii
+    },
     {
-        id: buffssjii,
+        // When transforming into a Super Saiyan, you can choose a more muscular form at the cost of some speed and agility. Get +2 strength, bonus melee damage, and hp per level, but -2 dexterity and -1 dodge ac bonus. For SSJ II/III, the stat changes are the same, but instead get +4 bonus melee damage and +3 hp per level but -2 to dodge ac bonus. The transformation cost increases by 10 qp for SSJ I or by 15 qp for SSJ II/III.
 
-    }, */
+        id: "buffssjii",
+        name: "Super Saiyan II (Buff)",
+
+        bonusHpPerLevel: 27,
+        bonusQpPerLevel: 0,
+        bonusCombatPb: 10,
+        dodgeAcBonus: 8,
+        bonusMeleeDamage: 28,
+        bonusLiftingStr: 3,
+        bonusSpeed: 270,
+        bonusSpeedPercentage: 50,
+        bonusGroundSpeed: 36,
+        bonusKiDice: 11,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 16,
+        bonusStrength: 2,
+        bonusDexterity: -2,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 2,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 2,
+        bonusStepDistance: 15,
+        adjustedLevelIncrease: 12,
+
+        duration: 100,
+        qpCost: 75,
+
+        levelRequirement: 15,
+        prerequisites: [],
+
+        special: "The user gains the standard benefits of Super Saiyan II (Buff).",
+        logOutput: "The earth around {name} shakes as they transform into a Super Saiyan II. A crater forms where {name} stands, nearby debris levitate, and the air around them crackles with lightning and sparks. {name}'s eyes begin to glow bright blue-green,their muscles bulge, and their aura becomes a brilliant, flaming gold."
+
+    },
     {
         // Requires level 17 and Super Saiyan II. Super Saiyan III is Super Saiyan taken to an extreme. It is a reckless transformation that can massively boost power at the cost of life force and risk to the user. It gives 13 additional ki blast and ki wave dice; gives +400 ft flight speed (+45 ft ground speed) or +60% flight speed if higher; gives +13 to combat proficiency bonus and dodge ac; gives +34 to melee damage; increases hp per level by 34; and it gives +4 qp per level in addition to +16 to charisma for determining ki blast and ki wave damage, qp capacity, and for calculating values associated with other psychic powers; costs 80 qp to initiate unless you already have Super Saiyan II active – then you can spend only 20 qp and an action; gives one extra action plus two extra reactions. Boosts lifting strength by about 3.5x. Lasts for 7 + con rounds and useable only once per encounter. Adjusted level is +14 (+1400 power level). Brilliant golden aura and the user becomes the center of an electric storm of power when transforming. Each use costs two uses of SSJ II.
 
@@ -3475,17 +3712,55 @@ window.transformations = [
         unarmedDiceProgressionBonus: 2,
         bonusActionsPerRound: 1,
         bonusReactionsPerRound: 2,
+        bonusStepDistance: 15,
         adjustedLevelIncrease: 14,
 
         duration: 7,    // TO DO: Resume here, 7 + con rounds and once per encounter
         qpCost: 80,
 
+        levelRequirement: 17,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Super Saiyan III.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "The world quakes and lightning flashes as {name} transforms into a Super Saiyan III. Their eyes begin to glow bright blue-green their aura a blindingly bright gold - they become the center of an electrical storm of power."
-    },/**   TO DO: Resume here, finish buff ssjiii
+    },
     {
-        id: buffssjiii
-    }, */
+        // When transforming into a Super Saiyan, you can choose a more muscular form at the cost of some speed and agility. Get +2 strength, bonus melee damage, and hp per level, but -2 dexterity and -1 dodge ac bonus. For SSJ II/III, the stat changes are the same, but instead get +4 bonus melee damage and +3 hp per level but -2 to dodge ac bonus. The transformation cost increases by 10 qp for SSJ I or by 15 qp for SSJ II/III.
+
+        id: "buffssjiii",
+        name: "Super Saiyan III (buff)",
+
+        bonusHpPerLevel: 37,
+        bonusQpPerLevel: 4,
+        bonusCombatPb: 13,
+        dodgeAcBonus: 11,
+        bonusMeleeDamage: 38,
+        bonusLiftingStr: 3.5,
+        bonusSpeed: 400,
+        bonusSpeedPercentage: 60,
+        bonusGroundSpeed: 45,
+        bonusKiDice: 13,
+        bonusElementalDice: 0,
+        bonusWisdom: 0,
+        bonusCharisma: 16,
+        bonusStrength: 2,
+        bonusDexterity: -2,
+        bonusConstitution: 0,
+        unarmedDiceProgressionBonus: 2,
+        bonusActionsPerRound: 1,
+        bonusReactionsPerRound: 2,
+        bonusStepDistance: 15,
+        adjustedLevelIncrease: 14,
+
+        duration: 7,    // TO DO: Resume here, 7 + con rounds and once per encounter
+        qpCost: 95,
+
+        levelRequirement: 17,
+        prerequisites: [],
+
+        special: "The user gains the standard benefits of Super Saiyan III.",   // TO DO: Resume here - what was "special" used for?
+        logOutput: "The world quakes and lightning flashes as {name} transforms into a Super Saiyan III. Their eyes begin to glow bright blue-green, their muscles bulge, and their aura becomes a blindingly bright gold - they become the center of an electrical storm of power."
+    },
     {
         // Requires level 11 and charisma or wisdom 13. Magic Kaioken I gives 6 additional ki blast and ki wave dice; it gives 5 additional elemental dice, and boosts cone and radius aoe for elemental effects by 25%; it increases flight speed by +160 ft (+20 ft ground speed) or +35% if higher; increases wisdom and charisma by +10 for determining ki blast and ki wave damage, elemental effect magnitudes, qp capacity, wis to ac, and for other psychic powers; it increases combat proficiency bonus by 10 and melee damage by 12; it increases dodge ac by 6; and it increases hp per level by 12. Gives an extra action (which could be an extra attack) plus an extra reaction per turn. Increases lifting strength by about 1.75x and moreso increases lifting stamina due to increased rate of super qi metabolism (as opposed to just increasing power level). Also, this transformation increases qp recharge rate by 10% if using a full round action or by 5% if using individual actions (using up to 3 actions this way). Costs 35 qp to initiate then lasts until the end of the encounter. Adjusted level is +9 (+900 power level). The aura and iris color depend on the individual (a blue aura is common), and the aura need not be monochrome. Useable 1 + con times per day.
 
@@ -3511,10 +3786,17 @@ window.transformations = [
         unarmedDiceProgressionBonus: 1,
         bonusActionsPerRound: 1,
         bonusReactionsPerRound: 1,
+        bonusStepDistance: 10,
         adjustedLevelIncrease: 9,
 
         duration: 100,
         qpCost: 35,
+
+        bonusKiRegenPerAction: 5,
+        bonusKiRegenPerRound: 10,
+
+        levelRequirement: 11,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Magic Kaioken.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "{name} uses the Magic Kaioken transformation technique to jump up an energy level and improve energy circulation at the cost of life force. Their eyes begin to glow and their aura intensifies and becomes visible."
@@ -3544,10 +3826,17 @@ window.transformations = [
         unarmedDiceProgressionBonus: 2,
         bonusActionsPerRound: 1,
         bonusReactionsPerRound: 2,
+        bonusStepDistance: 15,
         adjustedLevelIncrease: 12,
 
         duration: 100,
         qpCost: 50,
+        
+        bonusKiRegenPerAction: 5,
+        bonusKiRegenPerRound: 10,    
+
+        levelRequirement: 15,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Magic Kaioken II.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "{name} uses an advanced version of the Magic Kaioken transformation technique (Magic Kaioken II) to jump up their energy level and improve energy circulation at the cost of life force. Their eyes begin to glow and their aura intensifies and becomes visible and bright."
@@ -3577,10 +3866,14 @@ window.transformations = [
         unarmedDiceProgressionBonus: 2,
         bonusActionsPerRound: 1,
         bonusReactionsPerRound: 2,
+        bonusStepDistance: 15,
         adjustedLevelIncrease: 13,
 
         duration: 100,
         qpCost: 70,
+
+        levelRequirement: 17,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Super Namekian.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "{name} unleashes power hidden deep in their soul and transforms into a Super Namekian. They grow in size and muscularity, their eyes begin to glow brightly, and their aura becomes a brilliant, sparkly orange."
@@ -3610,10 +3903,14 @@ window.transformations = [
         unarmedDiceProgressionBonus: 2,
         bonusActionsPerRound: 1,
         bonusReactionsPerRound: 2,
+        bonusStepDistance: 20,
         adjustedLevelIncrease: 15,
 
         duration: 100,
         qpCost: 75,
+
+        levelRequirement: 19,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Oozaru Super Saiyan.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "{name} transforms into an Oozaru Super Saiyan using the energy stored in their tail. They grow in size and muscularity and parts of their body grow fur; their aura becomes a radiant magenta."
@@ -3647,6 +3944,9 @@ window.transformations = [
 
         duration: 100,
         qpCost: 80,
+
+        levelRequirement: 21,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of God Ki Kaioken.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "The heavens tremble and then go quiet as {name} transforms using God Ki Kaioken. Their eyes begin to glow and their aura becomes a brilliant red that seems to almost hum with a calm yet profound power."
@@ -3682,6 +3982,9 @@ window.transformations = [
         duration: 100,
         qpCost: 90,
 
+        levelRequirement: 21,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Super Saiyan God.",   // TO DO: Resume here - what was "special" used for? "blur magic"?
         logOutput: "The earth shakes for miles and lightning flashes as {name} transforms into a Super Saiyan God. Sparks fly around them, their eyes begin to glow, and their aura becomes an unfathomably intense metallic silver."
     },
@@ -3715,8 +4018,14 @@ window.transformations = [
         duration: 100,
         qpCost: 85,
 
+        bonusKiRegenPerAction: 5,
+        bonusKiRegenPerRound: 10,
+
+        levelRequirement: 21,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of God Ki Magic Kaioken.",   // TO DO: Resume here - what was "special" used for? Also, ki constructs and qp recharge rate.
-        logOutput: "Even the denizens of Otherworld can feel the power spike as {name} uses God Ki Magic Kaioken. {name}'s eyes begin to glow brightly and their aura becomes a brilliant, luminous blue. Their complex aura radiates incredibly potent power and magic."
+        logOutput: "Even the denizens of Otherworld can feel the power spike as {name} transforms using God Ki Magic Kaioken. {name}'s eyes begin to glow brightly and their aura becomes a brilliant, luminous blue. Their complex aura radiates incredibly potent power and magic."
     },
     {
         // Requires god ki as well as SSJ or MK and level 21 – the character does not actually have to be a Saiyan. Take Beast Form as the base, but you can't use Blur Magic. Instead, you get +2 charisma and a +5 bonus to any rolls involving magic or manifestation powers (doesn't increase PB but does increase damage with manifested weapons and the DC for offensive spells). Also, the damage bonus is +46, the bonus hp per level is 45, and the lifting strength multiplier is 3.5x. +18 AL (+1800 power level). +2 uses of god ki per week.
@@ -3748,8 +4057,11 @@ window.transformations = [
         duration: 100,
         qpCost: 85,
 
+        levelRequirement: 21,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Super Saiyan Rose.",   // TO DO: Resume here - what was "special" used for? Also, +5 to any rolls involving magic or manifestation powers (doesn't increase PB but increases damage with manifested weapons and the DC for offensive spells)
-        logOutput: "{name} tears energy from the fabric of the cosmos to use Super Saiyan Rose. Their eyes begin to glow and their aura shines a brilliant hue of rose that radiates frightening occult power."
+        logOutput: "{name} tears energy from the fabric of the cosmos to transform using Super Saiyan Rose. Their eyes begin to glow and their aura shines a brilliant hue of rose that radiates frightening occult power."
     },
     {
         // Requires god ki, level 21, and SSJ. A combination of aspects of Super Saiyan God and of other Tier III forms only available to Saiyan hybrids. Take God Ki Kaioken as the base, but: it gives 16 extra ki blast and ki wave dice and 10 extra elemental dice, +50 bonus melee damage and hp per level, +16 to combat proficiency bonus, +11 to dodge ac, +16 charisma and +12 wisdom, boosts lifting strength by about 3.75x, and costs 85 qp to transform. Gives two extra actions and three extra reactions. You can use Saiyan Blur Magic as with Super Saiyan God or manifest physical constructs as with God Ki Magic Kaioken. Your character gets the ability to passively regenerate 8 qp per round. +18 AL (+1800 power level). +2 uses of god ki per week. Usually a silvery white aura and red irises.
@@ -3780,6 +4092,9 @@ window.transformations = [
 
         duration: 100,
         qpCost: 85,
+
+        levelRequirement: 21,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Beast Form.",   // TO DO: Resume here - what was "special" used for?
         logOutput: "{name} simultaneously unleashes power hidden deep inside their soul and pulls in energy from the cosmos to transform into Beast Form. Their eyes begin to glow and their aura becomes a bright silvery-white that radiates a preternatural, mysterious power."
@@ -3816,8 +4131,11 @@ window.transformations = [
         duration: 100,
         qpCost: 100,
 
+        levelRequirement: 25,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Ultra Instinct.",   // TO DO: Resume here - what was "special" used for? 
-        logOutput: "The heavens light up and divine power descends as {name} uses Ultra Instinct. Their eyes begin to glow and their aura becomes a bright luminous white that radiates calm, controlled divine energy."
+        logOutput: "The heavens light up and divine power descends as {name} transforms using Ultra Instinct. Their eyes begin to glow and their aura becomes a bright luminous white that radiates calm, controlled divine energy."
     },
     {
         // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
@@ -3825,7 +4143,7 @@ window.transformations = [
         // Good version (looks like Ultra Instinct) requires a pure heart, or being a born again Christian. All classes get an additional +4 wisdom and -2 charisma. Sages and Healers get a lay on hands power that can automatically remove any afflictions from anyone they use their healing dice on; this transformation also removes any afflictions or curses from its user. A warm bright white aura grants a +2 morale bonus to they and their allies' proficiency bonus. As long as this transformation is active, they passively regenerate 4 hp and 6 qp per round. Sages and Healers don't get true UI with this form, so they get -2 ac. For Z Fighters, this god form is the same as canon Ultra Instinct, and they technically don't have to be pure of heart as long as they can learn to dissolve ego. They get +2 combat proficiency bonus, +2 dodge ac, and they passively regenerate 8 qp per round."
 
         id: "godformgoodsage",
-        name: "Angelic God Form",  // TO DO: Resume here, should I rename the sage god forms?
+        name: "Angelic God Form",
 
         bonusHpPerLevel: 60,
         bonusQpPerLevel: 0,
@@ -3851,8 +4169,11 @@ window.transformations = [
         duration: 100,
         qpCost: 100,
 
+        levelRequirement: 25,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Angelic God Form.",   // TO DO: Resume here - what was "special" used for? Sages/Healers using this transformation passively regenerate 4 hp and 6 qp per round. Also lay on hands power and abiilty to remove afflictions from yourself when you transform. Also aura that gives +2 morale bonus to ally's PB.
-        logOutput: "The heavens sing as {name} uses Angelic God Form. Their aura becomes a soft glowing white, their eyes begin to glow, and they become the embodiment of inspiring, uplifting divine power."
+        logOutput: "The heavens sing as {name} transforms into their Angelic God Form. Their aura becomes a soft glowing white, their eyes begin to glow, and they become the embodiment of inspiring, uplifting divine power."
     },
     {
         // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
@@ -3886,8 +4207,11 @@ window.transformations = [
         duration: 100,
         qpCost: 100,
 
+        levelRequirement: 25,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Ultra Ego.",   // TO DO: Resume here - what was "special" used for? Z Fighters ignore 75% of DR with melee attacks, they get 1 free ki dice, and they get the following power: For every 45 points worth of hp damage you take you can get +4 to melee damage, +1 bonus ki dice that has no qp cost, +2 charisma, and +1 adjusted level if you can make a DC 25 + (current charisma bonus from this ability) charisma saving throw. You can use your boosted charisma stat for this saving throw, and you can use your full PB (not your boosted combat PB). So if you have +8 to charisma from taking 180 damage and take another 45 points of damage, you would have to pass a DC 33 charisma check to get the bonus to +10. Wears off when the transformation ends."
-        logOutput: "The earth and heavens grow still with foreboding as {name} uses Ultra Ego. Their eyes begin to glow and their aura becomes a deep purple; their power is overwhelming and terrifying."
+        logOutput: "The earth and heavens grow still with foreboding as {name} transforms using Ultra Ego. Their eyes begin to glow and their aura becomes a deep purple; their power is overwhelming and terrifying."
     },
     {
         // Requires god ki and level 25. These are the strongest three forms that differ based on the character's cosmic alignment. Take God Ki Kaioken as the base, but: 18 additional ki blast and ki wave dice, 15 additional elemental dice, boost elemental cone aoe by 150% and radius aoe by 200%, +1200 ft flight speed (+70 ft ground speed) or +80% base flight speed if that would be higher, +20 wisdom and charisma, +18 combat proficiency bonus and +12 dodge ac, +60 melee damage and hp per level, 4.5x lifting strength, and 100 qp to initiate. +20 adjusted level (+2000 power level). Gives 3 extra actions and reactions. +1 uses of god ki per week, and each use of god form counts as 2 uses of god ki."
@@ -3920,6 +4244,9 @@ window.transformations = [
 
         duration: 100,
         qpCost: 100,
+
+        levelRequirement: 25,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of God Form Apotheosis.",   // TO DO: Resume here - what was "special" used for? As a Sage, you gain god tier manifesting powers in this form and get +10 to any roll involving magic or manifestation powers (same as with Rosé). It also lets you passively regenerate 12 qp per round.
         logOutput: "The heavens and earth quake as {name} uses their power and Will to ascend to God Form Apotheosis. Their eyes begin to glow and their aura becomes a bright complex purple that radiates divine authority accompanied by overwhelming power."
@@ -3956,6 +4283,9 @@ window.transformations = [
         duration: 100,
         qpCost: 100,
 
+        levelRequirement: 25,
+        prerequisites: [],
+
         special: "The user gains the standard benefits of Demon Form.",   // TO DO: Resume here - what was "special" used for? Evil version just requires you to have a black soul, and once you achieve it you are considered a 'demon' rather than a mortal. Permanently get +4 charisma and -2 wisdom, which replace the bonuses from Divine Transformation. Lets you absorb life force from fallen foes to heal yourself (+8 hp per level of slain foe) or gain temporary hp (your total hp can be up to twice your hp capacity). Your attacks (unarmed, weapons made of ki, ki blasts, or spells) do bonus 2d8 un-blockable necrotic damage. Gives you a shadowy aura that demoralizes opponents. They must make a DC 15 + cha wisdom saving throw or take -4 to proficiency bonus and ac for 1d4 + cha rounds (only once per encounter).
         logOutput: "Echoes of anger and hate fill the air for miles as {name} uses Demon Form. They exude an inky black aura that radiates corruption and evil."
     },
@@ -3991,6 +4321,9 @@ window.transformations = [
 
         duration: 100,
         qpCost: 100,
+
+        levelRequirement: 25,
+        prerequisites: [],
 
         special: "The user gains the standard benefits of Shadow Form.",   // TO DO: Resume here - what was "special" used for? Evil version just requires you to have a black soul, and once you achieve it you are considered a 'demon' rather than a mortal. Permanently get +4 charisma and -2 wisdom, which replace the bonuses from Divine Transformation. Lets you absorb life force from fallen foes to heal yourself (+8 hp per level of slain foe) or gain temporary hp (your total hp can be up to twice your hp capacity). Your attacks (unarmed, weapons made of ki, ki blasts, or spells) do bonus 2d8 un-blockable necrotic damage. Gives you a shadowy aura that demoralizes opponents. They must make a DC 15 + cha wisdom saving throw or take -4 to proficiency bonus and ac for 1d4 + cha rounds (only once per encounter).
         logOutput: "The entire world grows a little bit colder as {name} uses Shadow Form. Their aura becomes shadowy and radiates a sinister, evil power."

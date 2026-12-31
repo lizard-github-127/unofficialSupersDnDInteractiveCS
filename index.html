@@ -469,42 +469,6 @@
 
   <section class="card">
     <h2>Combat</h2>
-
-    <!-- split into two divs like i did above; equipment should get its own section below? -->
-    <div class="characterparameters-combat2">       
-
-    <div class="combat-stat2">
-      <label for="strST">Strength Saving Throw:</label>
-      <input type="number" id="StrengthST" value="1" readonly>
-    </div>
-   
-    <div class="combat-stat2">
-      <label for="dexST">Dexterity Saving Throw:</label>
-      <input type="number" id="DexterityST" value="1" readonly>
-    </div>
-
-    <div class="combat-stat2">
-      <label for="conST">Constitution Saving Throw:</label>
-      <input type="number" id="ConstitutionST" value="1" readonly>
-    </div>
-
-    <div class="combat-stat2">
-      <label for="intST">Intelligence Saving Throw:</label>
-      <input type="number" id="IntelligenceST" value="1" readonly>
-    </div>
-   
-    <div class="combat-stat2">
-      <label for="wisST">Wisdom Saving Throw:</label>
-      <input type="number" id="WisdomST" value="1" readonly>
-    </div>
-
-    <div class="combat-stat2">
-      <label for="chaST">Charisma Saving Throw:</label>
-      <input type="number" id="CharismaST" value="1" readonly>
-    </div>
-
-    </div>
-
      
     <div class="characterparameters-combat">
     <div class="combat-stat">
@@ -600,13 +564,43 @@
         <input id="damageResistance" class="med-number" type="number" readonly>
       </label>
       <!-- auto-calculates based on level and transformations active -->
+
+       <div class="combat-stat2">
+      <label for="strST">Strength ST:</label>
+      <input type="number" id="StrengthST" value="1" readonly>
+    </div>
+   
+    <div class="combat-stat2">
+      <label for="dexST">Dexterity ST:</label>
+      <input type="number" id="DexterityST" value="1" readonly>
+    </div>
+
+    <div class="combat-stat2">
+      <label for="conST">Constitution ST:</label>
+      <input type="number" id="ConstitutionST" value="1" readonly>
+    </div>
+
+    <div class="combat-stat2">
+      <label for="intST">Intelligence ST:</label>
+      <input type="number" id="IntelligenceST" value="1" readonly>
+    </div>
+   
+    <div class="combat-stat2">
+      <label for="wisST">Wisdom ST:</label>
+      <input type="number" id="WisdomST" value="1" readonly>
+    </div>
+
+    <div class="combat-stat2">
+      <label for="chaST">Charisma ST:</label>
+      <input type="number" id="CharismaST" value="1" readonly>
+    </div>
    
   </div>
 
   <div class="combatButtons">   
 
   <div class="attackbutton-section">
-     <label>Attack with
+     <label><i>Attack with</i>
        <select id="physicalAttackSelect">
             <option value="">
                 Choose an attack...
@@ -626,7 +620,7 @@
 
      <!-- ki attacks section, use the thing where i get option groups -->
      <div class="kiattacksbutton-section">
-     <label>Channel Ki into a
+     <label><i>Channel Ki into</i> a
        <select id="kiAttackSelect">
          <option value="str">Ki blast (orb)</option>
          <option value="dex">Beam attack</option>
@@ -646,14 +640,18 @@
     </div>
 
     <!-- elemental attacks section -->
-    <div class="elementalattacksbutton-section">
-      <label>Channel the Elements into a
+    <div class="combat-button-section">
+    <div class="combat-button-row">
+      <label><i>Channel the Elements into</i> a
         <select id="elementalAttackSelect">
           <option value="str">Stream of Fire</option>
           <option value="dex">Bolt of Lightning</option>
           <option value="con">Ball of Plasma</option>
         </select>
       </label>
+      </div>
+      <div class="combat-button-row">
+       &nbsp;&nbsp;&nbsp;&nbsp;
       <label> using 
         <input
          type="number"
@@ -661,86 +659,224 @@
          value="0"
         >
       <span>Elemental dice</span>
-
+      
       <button id="elementalattacksButton">Cast Spell</button>
 	<!-- should be a drop down with abilities i listed in other text file; also, need to put space above and below these buttons -->
       </div>
+      </div>
 
-      <div class="defendbutton-section">
-      <label>Defend against
+      <div class="combat-button-section">
+        <div class="combat-button-row">
+    <label><i>Defend against</i>
         <input
-         type="number"
-         id="damageAmount"
-         value="35"
+            type="number"
+            id="damageAmount"
+            value="35"
+            min="1"
+            step="1"
         >
         <span>points of </span>
         <select id="damagetypeList">
-          <option value="bludgeoning">Bludgeoning</option>
-        <option value="piercing">Piercing</option>
-        <option value="slashing">Slashing</option>
-        <option value="energy">Energy</option>
-        <option value="fire">Fire</option>
-        <option value="cold">Cold</option>
-        <option value="electricity">Electricity</option>
-        <option value="laser">Laser</option>
+            <option value="bludgeoning">Bludgeoning</option>
+            <option value="piercing">Piercing</option>
+            <option value="slashing">Slashing</option>
+            <option value="ballistic">Ballistic</option>
+            <option value="energy">Energy</option>
+            <option value="fire">Fire</option>
+            <option value="cold">Cold</option>
+            <option value="electricity">Electricity / Shock</option>
+            <option value="laser">Laser</option>
+            <option value="acid">Acid</option>
+            <option value="sonic">Sonic</option>
+            <option value="specialBeamCannon">
+                Special Beam Cannon
+            </option>
+            <option value="unarmedDRPenetration">
+                Unarmed Strike (DR Penetration)
+            </option>
         </select>
-      </label>
-      <button id="defendButton">Defend</button>
-      </div>
+         <span> Damage</span>
+    </label>
+    </div>
+    <div class="combat-button-row">
+        &nbsp;&nbsp;&nbsp;&nbsp;
+    <label>Maximum QP to spend:
+        <input
+            type="number"
+            id="defenseQPLimit"
+            min="0"
+            step="1"
+            placeholder="Auto"
+        >
+    </label>
+
+    <button id="defendButton">Defend</button>
+</div>
+</div>
  
       <div class="enhmovementbutton-section">
-      <label>Use
+    <label><i>Use</i>
         <input
-         type="number"
-         id="enhmoveAmount"
-         value="35"
+            type="number"
+            id="enhmoveAmount"
+            value="35"
+            min="5"
+            step="5"
         >
-        <span>feet of </span>
+        <span><i>feet of</i> </span>
         <select id="enhmoveList">
-          <option value="str">Boost</option>
-          <option value="dex">Step</option>
-          <option value="con">Instant Transmission</option> 
-       </select>
-      </label>
-      <button id="enhMoveButton">Use Enhanced Movement</button>
-      </div>
+            <option value="boost">Boost</option>
+            <option value="stepAction">Step (Action)</option>
+            <option value="stepReaction">Step (Reaction)</option>
+            <option value="evadeGround">Evade (Ground)</option>
+            <option value="evadeFlight">Evade (Flight)</option>
+            <option value="recovery">Recovery</option>
+            <option value="instantTransmission">
+                Instant Transmission (2 Actions)
+            </option>
+            <option value="instantTransmissionFullRound">
+                Instant Transmission (Full Round)
+            </option>
+        </select>
+    </label>
+    <button id="enhMoveButton">Use Enhanced Movement</button>
+</div>
 
       <div class="chargekibutton-section">
-      <label>Power up using
+      <label><i>Power up</i> using
         <select id="powerupList">
-          <option value="str">1 action</option>
-          <option value="dex">2 actions</option>
-          <option value="con">3 actions</option>
-          <option value="int">a full round</option>
+          <option value="1">1 action</option>
+          <option value="2">2 actions</option>
+          <option value="3">3 actions</option>
+          <option value="fullRound">a full round</option>
         </select>
       </label>
       <button id="chargeKiButton">Charge Ki</button>
       </div>
 
       <div class="transformbutton-section">
-      <label>Select transformation:
+      <label><i>Select transformation:</i>
         <select id="transformationSelect">
-          <option value="str">Kaioken I</option>
-          <option value="dex">Kaioken II</option>
-          <option value="con">Super Saiyan I</option>
+          <option value="kaiokeni">Kaioken I</option>
+          <option value="kaiokenii">Kaioken II</option>
+          <option value="ssji">Super Saiyan I</option>
         </select>
       </label>
       <button id="transformButton">Transform</button>
       <button id="revertButton">Revert</button>
       </div>
         <!-- only built in ones for now; can add custom ones by modifying the JS probably -->
- 
-      <div class="beamcontestbutton-section">
-      <label>Select beam type:
+
+    
+    <div class="beamcontestbutton-section">
+    <label><i>Number of ki dice:</i>
+        <input type="number" id="beamContestKiDice"
+               min="1" step="1" value="1">
+    </label>
+
+    <label><i>Select beam type:</i>
         <select id="beamcontestList">
-          <option value="str">Beam Attack</option>
-          <option value="dex">Super Beam Attack</option>
-          <option value="con">Beam Attack with Extra Effort</option>
-          <option value="int">Super Beam Attack with Extra Effort</option>
+            <option value="beam">Beam Attack</option>
+            <option value="beamEE1">Beam Attack (Extra Effort +1)</option>
+            <option value="beamEE2">Beam Attack (Extra Effort +2)</option>
+            <option value="beamEE3">Beam Attack (Extra Effort +3)</option>
+            <option value="superBeam">Super Beam Attack</option>
+            <option value="superBeamEE">Super Beam Attack with Extra Effort</option>
         </select>
-      </label>
-      <button id="beamAttackContestButton">Beam Contest Roll</button>
-      </div>
+    </label>
+
+    <button id="beamAttackContestButton">Beam Contest Roll</button>
+    </div>
+
+    <div class="combat-button-section">
+    <div class="combat-button-row">
+    <label><i>Roll:</i>
+        <select id="commonRollsList">
+            <option value="psychicPerception">
+                Psychic Perception
+            </option>
+            <option value="strength">Strength ST</option>
+            <option value="dexterity">Dexterity ST</option>
+            <option value="dexterityWis">
+                Dexterity ST (+ WIS)
+            </option>
+            <option value="constitution">Constitution ST</option>
+            <option value="constitutionHalfAL">
+                Constitution ST (+ Half AL)
+            </option>
+            <option value="constitutionAL">
+                Constitution ST (+ AL)
+            </option>
+            <option value="intelligence">Intelligence ST</option>
+            <option value="wisdom">Wisdom ST</option>
+            <option value="charisma">Charisma ST</option>
+        </select>
+    </label>
+    <button id="commonRollsButton">Roll</button>
+    </div>
+</div>
+
+<div class="combat-button-section">
+<div class="combat-button-row">
+    <label><i>Calculate Ki Blast Detonation</i> - Blast radius:
+        <input
+            type="number"
+            id="detonationRadius"
+            value="30"
+            min="5"
+            step="5"
+        > ft
+    </label>
+    
+    <label>Damage at center:
+        <input
+            type="number"
+            id="detonationDamage"
+            value="100"
+            min="0"
+            step="1"
+        > points of Fire + Sonic type
+    </label>
+
+    <label>Target distance from center:
+        <input
+            type="number"
+            id="detonationTargetDistance"
+            value="15"
+            min="0"
+            step="5"
+        > ft
+    </label>
+
+    <button id="detonationButton">Calculate Detonation</button>
+</div>
+</div>
+
+<div class="knockbackbutton-section">
+    <label><i>Knocked back</i>
+        <input
+            type="number"
+            id="knockbackDistance"
+            value="50"
+            min="0"
+            step="10"
+        >
+        <span><i>feet</i> into </span>
+        <select id="knockbackSurface">
+            <option value="rockSteelStone">
+                Rock, Steel or Stone
+            </option>
+            <option value="dirt">Earth / Dirt</option>
+            <option value="other">
+                Other Solid Structure
+            </option>
+        </select>
+    </label>
+
+    <button id="knockbackButton">
+        Calculate Knockback Damage
+    </button>
+</div>
 
         <!-- should be some options like super beam attack or extra effort (?) and i might have to explain how it works; this one is kind of tricky -->
 
