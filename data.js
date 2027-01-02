@@ -2686,7 +2686,7 @@ window.kiattacks = [
         resolver: "radiantBeamSustain",
         criticalThreat: 19,
         criticalMultiplier: 2
-    }
+    },
     {
         id: "deathBall",
         name: "Death Ball",
@@ -2794,7 +2794,7 @@ window.elementalattacks = [
         id: "fireball",
         name: "Fireball",
         dice: "d6",
-        logoutput: "{name} forms an energized ball of Elemental Fire and launches it at their foe; the resulting fiery explosion does {damgeFireCenter} points of fire damage plus {damageSonicCenter} points of sonic damage at its center and has an area of effect radius of {aoeRadius} squares from the center square. It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. This spell benefits from the Sage's 2x elemental damage bonus, and they get 20 ft of knockback per square they are knocked back within the area of effect; Arcane Mystics get 1.5x damage and 15 ft per square, and Z Fighters get 10 ft per square.",  
+        logoutput: "{name} forms an energized ball of Elemental Fire and launches it at their foe; the resulting fiery explosion does {damageCenter} points of fire and sonic damage at its center and has an area of effect radius of {aoeRadius} squares from the center square. It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. This spell benefits from the Sage's 2x elemental damage bonus, and their fireballs have a larger blast radius; Arcane Mystics get 1.5x damage and a slightly larger blast radius, and Z Fighters do regular damage with a default blast radius.",  
         attackType: "elemental",
         category: "Fire Magic",
         requiredElements: ["fire"],
@@ -2821,12 +2821,12 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // lightning bolt: {name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded elctronics. The cost of this attack is a single action. {criticalhittext}
+        // lightning bolt: {name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for 1 round ({stunduration} rounds for non-supers). Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}
 
         id: "lightning_bolt",
         name: "Lightning Bolt",
         dice: "d8",
-        logoutput: "{name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}",
+        logoutput: "{name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for 1 round ({stunduration} rounds for non-supers). Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}",
         attackType: "elemental",
         category: "Air Magic",
         requiredElements: ["air"],
@@ -2835,12 +2835,12 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}
+        // lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {threeplusint} additional targets of your choosing, provided they are within {linerangeHalved} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds (1 round for supers). Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}
 
         id: "lightning_storm_avatar",
         name: "Lightning (Storm Avatar)",
         dice: "d8",
-        logoutput: "{name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {3+int} additional targets of your choosing, provided they are within {linerange / 2} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds. Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}",
+        logoutput: "{name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {threeplusint} additional targets of your choosing, provided they are within {linerangeHalved} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds (1 round for supers). Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}",
         attackType: "elemental",
         category: "Air Magic",
         requiredElements: ["air"],
@@ -2850,12 +2850,12 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // shock (cone): {name} lashes out at foes in a cone area of effect with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action. {criticalhittext}
+        // shock (cone): {name} lashes out at foes in a {coneaoe} cone area of effect with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers only risk being stunned for one round and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action.
 
         id: "shock_cone",
         name: "Shock (cone)",
         dice: "d8",
-        logoutput: "{name} lashes out at foes in a cone area of effect with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers add their Adjusted Level to the Constitution Saving Throw and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action. {criticalhittext}",
+        logoutput: "{name} lashes out at foes in a {coneaoe} cone area of effect with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers only risk being stunned for one round and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action.",
         attackType: "elemental",
         category: "Air Magic",
         requiredElements: ["air"],
@@ -2864,12 +2864,12 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // stun (melee touch attack): {name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. Supers must make a DC {shockstundcsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsuper} rounds, while non-supers must make a DC {shockstundcnonsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsupernonsupers} rounds. The cost of this attack is a single action. {criticalhittext}
+        // stun (melee touch attack): {name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {roundsstunned} rounds; the stun duration is only one round for supers. You can *optionally* choose to do {damage} points of electricity damage with this attack, but you are free to inflict only the stun effect if you don't want to do damage. The cost of this attack is a single action.
 
         id: "stun_touch_attack",
         name: "Stun (Melee Touch Attack)",
         dice: "d6",
-        logoutput: "{name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. Supers must make a DC {shockstundcsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsuper} rounds, while non-supers must make a DC {shockstundcnonsupers} Constitution Saving Throw or else be stunned for {roundsstunnedsupernonsupers} rounds. The cost of this attack is a single action. {criticalhittext}",
+        logoutput: "{name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {roundsstunned} rounds; the stun duration is only one round for supers. You can *optionally* choose to do {damage} points of electricity damage with this attack, but you are free to inflict only the stun effect if you don't want to do damage. The cost of this attack is a single action.",
         attackType: "elemental",
         category: "Air Magic",
         requiredElements: ["air"],
@@ -2911,7 +2911,7 @@ window.elementalattacks = [
         id: "sinkhole_dirt_cone",
         name: "Sinkhole (dirt, cone)",
         dice: "d12",
-        logoutput: "{name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climb dc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.",
+        logoutput: "{name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climbdc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.",
         attackType: "elemental",
         category: "Earth Magic",
         requiredElements: ["earth"],
@@ -2920,12 +2920,12 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
+        // sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole within a {coneaoe} foot cone in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
 
         id: "sinkhole_sand_cone",
         name: "Sinkhole (sand, cone)",
         dice: "d12",
-        logoutput: "{name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.",
+        logoutput: "{name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole within a {coneaoe} foot cone in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.",
         attackType: "elemental",
         category: "Earth Magic",
         requiredElements: ["earth"],
@@ -2934,26 +2934,26 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // ice spear (line): {name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. This attack has a secondary effect based on where it hits: {secondaryicespear}. The cost of this attack is a single action.___secondary effects include -x combat pb, -x dodge ac, and -y% ground speed. {criticalhittext}
+        // ice spear (line): {name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. If it does damage, this attack has a secondary effect of -{secondaryicespear} to dexterity for {onedfour} rounds. The cost of this attack is a single action. {criticalhittext}
 
         id: "ice_spear_line",
         name: "Ice Spear (line)",
         dice: "d10",
-        logoutput: "{name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. This attack has a secondary effect based on where it hits: {secondaryicespear}. The cost of this attack is a single action. {criticalhittext}",  // Secondary effects include -x combat pb, -x dodge ac, and -y% ground speed
+        logoutput: "{name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. If it does damage, this attack has a secondary effect of -{secondaryicespear} to dexterity for {onedfour} rounds. The cost of this attack is a single action. {criticalhittext}", 
         attackType: "elemental",
         category: "Water Magic",
         requiredElements: ["water"],
         resolver: "iceSpear",
         criticalThreat: 20,
-        criticalMultiplier: 2
+        criticalMultiplier: 3
     }, 
     {
-        // ice shards (cone): {name} fires hardened shards of ice in a cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions. {criticalhittext}
+        // ice shards (cone): {name} fires hardened shards of ice in a {conaoe} ft cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions. {criticalhittext}
 
         id: "ice_shards_cone",
         name: "Ice Shards (cone)",
         dice: "d6",
-        logoutput: "{name} fires hardened shards of ice in a cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions. {criticalhittext}", // Should still have the option to critical or else it's kind of inferior to ice spear?
+        logoutput: "{name} fires hardened shards of ice in a {coneaoe} ft cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions.", // Should still have the option to critical or else it's kind of inferior to ice spear?
         attackType: "elemental",
         category: "Water Magic",
         requiredElements: ["water"],
@@ -2994,12 +2994,12 @@ window.elementalattacks = [
         criticalMultiplier: 2
     }, 
     {
-        // dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action.
+        // dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{numberofdice} to combat proficiency bonus and lose dexterity to ac. The cost is two consecutive actions or a full round action.
 
         id: "dust_cloud_radius",
         name: "Dust Cloud (radius)",
         dice: "d4",
-        logoutput: "{name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{number of dice} to ac and attack. The cost is two consecutive actions or a full round action.",
+        logoutput: "{name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{numberofdice} to combat proficiency bonus and lose dexterity to ac. The cost is two consecutive actions or a full round action.",
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: ["earth", "air"],
@@ -3008,12 +3008,12 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental Cold and unleashing a freezing wind at their foe(s): targets in the area of effect must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.
+        // freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental Cold and unleashing a freezing wind at their foe(s): targets in the {coneaoe} ft cone area of effect must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.
 
         id: "freezing_wind_cone",
         name: "Freezing Wind (cone)",
         dice: "d4",
-        logoutput: "{name} channels their power into the surrounding air, infusing it with Elemental Cold and unleashing a freezing wind at their foe(s): targets in the area of effect must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.",
+        logoutput: "{name} channels their power into the surrounding air, infusing it with Elemental Cold and unleashing a freezing wind at their foe(s): targets in the {coneaoe} ft cone area of effect must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.",
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: ["water", "air"],
@@ -3022,12 +3022,12 @@ window.elementalattacks = [
         criticalMultiplier: 2
     },
     {
-        // poison kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental Poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}
+        // poison kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental Poison (choose one attribute for your poison to affect): first make a DC {concentrationDC} concentration check. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after {onedfour} rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}
 
         id: "poison_kinesis",
         name: "Poison Kinesis (special technique)",
         dice: "d6",
-        logoutput: "{name} spends an action to turn a bit of water into Elemental Poison (choose one attribute for your poison to affect): concentration check {concentrationpassorfail}. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after 1d4 rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}",  // critical hit probably is to permanently blind them if it confirms?
+        logoutput: "{name} spends an action to turn a bit of water into Elemental Poison (choose one attribute for your poison to affect): first make a DC {concentrationDC} concentration check. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after {onedfour} rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}",  // critical hit probably is to permanently blind them if it confirms?
         attackType: "elemental",
         category: "Multi-Element",
         requiredElements: ["earth", "water"],
@@ -3044,35 +3044,6 @@ window.elementalattacks = [
 
 // #region Other Combat Buttons
 
-/**
-    boost: {name}'s aura flames and intensifies: they spend {qp} ki points to increase their total flight speed by {boost} ft this round. The cost is a bonus action. Their total air movement for this round is {totalMovement}.
-
-    boost evade (reaction): {name} speeds up and imposes disadvantage on their opponent's attack; they must move at least 10 ft as part of the reaction but no more than {5ftper15ftofmovementbutlessthan50} ft.
-
-    step (bonus action): {name} moves so rapidly they appear to teleport {stepdistance} feet away. If they get behind or above an opponent this way their next attack gets advantage, but they must win an opposed psychcic perception check. Otherwise, they don't get advantage and their opponent has the option of spending one reaction to dodge their attack using step and optionally can spend a second reaction to counterattack.
-
-    step (reaction): {name} uses step to avoid an attack. Note: when using step to avoid an attack, your opponent can make an opposed psychic perception roll against you. If you win you can spend another reaction for a counterattack with advantage. If they win, they get advantage on their next attack against you.
-
-    instant transmission: {name} concentrates intently and then teleports {teleportdistance} feet away. They can teleport through objects, but areas can be shielded from teleportation using super science or magic. They can't teleport through living things or shielded robots or machines, but they can go around them. The cost is a full round action or two consecutive actions. 
-
-    beam contest: {name} spends {kidice} ki points and rolls a {opposedroll} for a beam contest. This is an opposed roll that their foe must make as well. If this is {name}'s third successful roll in a row, they do {damage} points of energy damage to their opponent. If they have ki points remaining, they can sustain the beam attack using additional actions or starting on their next turn. Only one beam contest roll is required per turn to maintain a beam contest; optionally, the other actions can be used to regenerate ki points. A super who is being damaged by a sustained beam attack can try to knock away the beam using a reaction on their foe's turn (see page 19 of the manual).
-
-    beam contest (super beam attack): 
-    beam contest (extra effort): 
-    beam contest (extra effort + super beam attack): 
-
-    *** remember to roll twice and take the better roll when an attack has advantage (i.e. step with counterattack, melee weapons when your foe is unarmed). advantage and disadvantage are implemented as special condittions.
-       
-    *** I think I should also include an opposed psychic perception roll section beneath the beam contest section in the html. OR, should i just include this with enhanced movement (your psychic perception roll)? but then what does your opponent do ... maybe it should be separate, though I could do both.... *both or only the separate section is probably best*
-        strongly leaning toward should include it. and psychic perceptin does not benefit from boosted wis, but it does benefit from boosted combat proficiency bonus
-
-    *** Also, rolls section (psychic perception, saving throws, etc.) i have yet to add, detonation calculator, and knockback damage calculator 
-
-    *** implement Extra Effort special condition in the rollD20 function?
-        since this is for supers, assume they want to use the biggest bonus/most damaging version
-
-];
-*/
 
 // #endregion
 
@@ -3224,11 +3195,111 @@ window.dodgeACBonusScaling = [
         { level: 25, dodgeACBonus: 12 }
 ];
 
+window.liftingStrengthMultiplierScaling = [
+        { level: 1, strengthMultiplier: 3 },
+        { level: 2, strengthMultiplier: 6 },
+        { level: 3, strengthMultiplier: 8 },
+        { level: 4, strengthMultiplier: 10 },
+        { level: 5, strengthMultiplier: 12 },
+        { level: 6, strengthMultiplier: 14 },
+        { level: 7, strengthMultiplier: 16 },
+        { level: 8, strengthMultiplier: 18 },
+        { level: 9, strengthMultiplier: 22 },
+        { level: 10, strengthMultiplier: 26 },
+        { level: 11, strengthMultiplier: 32 },
+        { level: 12, strengthMultiplier: 40 },
+        { level: 13, strengthMultiplier: 45 },
+        { level: 14, strengthMultiplier: 50 },
+        { level: 15, strengthMultiplier: 60 },
+        { level: 16, strengthMultiplier: 65 },
+        { level: 17, strengthMultiplier: 75 },
+        { level: 18, strengthMultiplier: 80 },
+        { level: 19, strengthMultiplier: 90 },
+        { level: 20, strengthMultiplier: 100 },
+        { level: 21, strengthMultiplier: 115 },
+        { level: 22, strengthMultiplier: 125 },
+        { level: 23, strengthMultiplier: 140 },
+        { level: 24, strengthMultiplier: 150 },
+        { level: 25, strengthMultiplier: 160 }
+];
+
+window.elementalProgression = [
+        { minimumLevel: 2, maxDice: 1, lineRange: 80, coneAOE: 10, radiusAOE: 5 },
+        { minimumLevel: 4, maxDice: 2, lineRange: 80, coneAOE: 15, radiusAOE: 10 },
+        { minimumLevel: 6, maxDice: 3, lineRange: 80, coneAOE: 25, radiusAOE: 20 },
+        { minimumLevel: 8, maxDice: 3, lineRange: 80, coneAOE: 25, radiusAOE: 20 },
+        { minimumLevel: 10, maxDice: 4, lineRange: 80, coneAOE: 30, radiusAOE: 25 },
+        { minimumLevel: 12, maxDice: 5, lineRange: 80, coneAOE: 35, radiusAOE: 30 },
+        { minimumLevel: 14, maxDice: 6, lineRange: 80, coneAOE: 40, radiusAOE: 35 },
+        { minimumLevel: 16, maxDice: 6, lineRange: 80, coneAOE: 40, radiusAOE: 35 },
+        { minimumLevel: 18, maxDice: 7, lineRange: 80, coneAOE: 45, radiusAOE: 40 },
+        { minimumLevel: 20, maxDice: 8, lineRange: 80, coneAOE: 50, radiusAOE: 45 },
+        { minimumLevel: 22, maxDice: 9, lineRange: 80, coneAOE: 60, radiusAOE: 50 },
+        { minimumLevel: 24, maxDice: 9, lineRange: 80, coneAOE: 60, radiusAOE: 50 }
+];
+
+
+window.powerLevelProgression = [
+
+    { adjustedLevel: 1, powerLevel: 100, battlePower: 100 },
+    { adjustedLevel: 2, powerLevel: 200, battlePower: 200 },
+    { adjustedLevel: 3, powerLevel: 300, battlePower: 300 },
+    { adjustedLevel: 4, powerLevel: 400, battlePower: 500 },
+    { adjustedLevel: 5, powerLevel: 500, battlePower: 750 },
+    { adjustedLevel: 6, powerLevel: 600, battlePower: 1050 },
+    { adjustedLevel: 7, powerLevel: 700, battlePower: 1500 },
+    { adjustedLevel: 8, powerLevel: 800, battlePower: 2000 },
+    { adjustedLevel: 9, powerLevel: 900, battlePower: 2500 },
+    { adjustedLevel: 10, powerLevel: 1000, battlePower: 3250 },
+    { adjustedLevel: 11, powerLevel: 1100, battlePower: 4000 },
+    { adjustedLevel: 12, powerLevel: 1200, battlePower: 5000 },
+    { adjustedLevel: 13, powerLevel: 1300, battlePower: 6000 },
+    { adjustedLevel: 14, powerLevel: 1400, battlePower: 7000 },
+    { adjustedLevel: 15, powerLevel: 1500, battlePower: 8350 },
+    { adjustedLevel: 16, powerLevel: 1600, battlePower: 9750 },
+    { adjustedLevel: 17, powerLevel: 1700, battlePower: 11200 },
+    { adjustedLevel: 18, powerLevel: 1800, battlePower: 12850 },
+    { adjustedLevel: 19, powerLevel: 1900, battlePower: 14600 },
+    { adjustedLevel: 20, powerLevel: 2000, battlePower: 16500 },
+    { adjustedLevel: 21, powerLevel: 2100, battlePower: 18550 },
+    { adjustedLevel: 22, powerLevel: 2200, battlePower: 20700 },
+    { adjustedLevel: 23, powerLevel: 2300, battlePower: 23000 },
+    { adjustedLevel: 24, powerLevel: 2400, battlePower: 25500 },
+    { adjustedLevel: 25, powerLevel: 2500, battlePower: 28000 },
+    { adjustedLevel: 26, powerLevel: 2550, battlePower: 28500 },
+    { adjustedLevel: 27, powerLevel: 2600, battlePower: 29000 },
+    { adjustedLevel: 28, powerLevel: 2650, battlePower: 29500 },
+    { adjustedLevel: 29, powerLevel: 2700, battlePower: 30000 },
+    { adjustedLevel: 30, powerLevel: 2750, battlePower: 30500 },
+    { adjustedLevel: 31, powerLevel: 2800, battlePower: 31000 },
+    { adjustedLevel: 32, powerLevel: 2850, battlePower: 31500 },
+    { adjustedLevel: 33, powerLevel: 2900, battlePower: 32000 },
+    { adjustedLevel: 34, powerLevel: 2950, battlePower: 32500 },
+    { adjustedLevel: 35, powerLevel: 3000, battlePower: 33000 },
+    { adjustedLevel: 36, powerLevel: 3050, battlePower: 33500 },
+    { adjustedLevel: 37, powerLevel: 3100, battlePower: 34000 },
+    { adjustedLevel: 38, powerLevel: 3150, battlePower: 34500 },
+    { adjustedLevel: 39, powerLevel: 3200, battlePower: 35000 },
+    { adjustedLevel: 40, powerLevel: 3250, battlePower: 35500 },
+    { adjustedLevel: 41, powerLevel: 3300, battlePower: 36000 },
+    { adjustedLevel: 42, powerLevel: 3350, battlePower: 36500 },
+    { adjustedLevel: 43, powerLevel: 3400, battlePower: 37000 },
+    { adjustedLevel: 44, powerLevel: 3450, battlePower: 37500 },
+    { adjustedLevel: 45, powerLevel: 3500, battlePower: 38000 },
+    { adjustedLevel: 46, powerLevel: 3550, battlePower: 38500 },
+    { adjustedLevel: 47, powerLevel: 3600, battlePower: 39000 },
+    { adjustedLevel: 48, powerLevel: 3650, battlePower: 39500 },
+    { adjustedLevel: 49, powerLevel: 3700, battlePower: 40000 },
+    { adjustedLevel: 50, powerLevel: 3750, battlePower: 40500 },
+    
+];
+
+
 // #endregion
 
 // #region Transformations
 
-// TO DO: Resume here, transforming between forms at reduced cost is not implemented, except for the three levels of Beyond Super Saiyan ... important to implement this 
+// TODO: Resume here, transforming between forms at reduced cost is not implemented, except for the three levels of Beyond Super Saiyan ... important to implement this 
 
 window.transformations = [    
     {

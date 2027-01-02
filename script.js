@@ -449,8 +449,7 @@ function calculateLevelBasedStats() {
     stats.proficiencyBonus =
         getProficiencyBonus(stats.level);
 
-    stats.battlePower = 1250;
-        // getBattlePower(stats.level); TO DO: Resume here, have to actually write the getBattlePower function
+    stats.battlePower =  getBattlePower();
 
     stats.groundSpeed =
         calculateGroundSpeed(stats.level) +
@@ -513,10 +512,27 @@ function calculateMaxQP() {
         ) * level;
 }
 
-// TODO: Resume here
-function calculateBattlePower()  {
-    // uses data.js progression, same structure as calculateGroundSpeed function
+function getPowerLevelProgression() {
+    const adjustedLevel = characterState.calculatedStats.adjustedLevel;
+    let progression = null;
 
+    for (const entry of window.powerLevelProgression) {
+        if (adjustedLevel < entry.adjustedLevel) {
+            break;
+        }
+
+        progression = entry;
+    }
+
+    return progression;
+}
+
+function getPowerLevel() {
+    return getPowerLevelProgression()?.powerLevel ?? 0;
+}
+
+function getBattlePower() {
+    return getPowerLevelProgression()?.battlePower ?? 0;
 }
 
 function calculateDicePools() {
@@ -526,7 +542,7 @@ function calculateDicePools() {
     characterState.calculatedStats.maxKiDice = getMaxKiDiceFromLevel(level) 
         + (characterState.transformationBonuses.bonusKiDice || 0);
 
-    characterState.calculatedStats.maxElementalDice = getMaxElementalDiceFromLevel(level) 
+    characterState.calculatedStats.maxElementalDice = getMaxElementalDiceFromLevel() 
         + (characterState.transformationBonuses.bonusElementalDice || 0);
 }
 
@@ -537,9 +553,11 @@ function getMaxKiDiceFromLevel(level)  {
 }
 
 // TODO: Resume here
-function getMaxElementalDiceFromLevel(level)  {
+function getMaxElementalDiceFromLevel()  {
     // uses data.js progression, different based on class
+    const maxDice = getBaseMaxElementalDice();
 
+    return maxDice;
 }
 
 function calculateSavingThrows() {
@@ -589,7 +607,7 @@ function calculateArmorClass() {
         getAbilityModifier("dexterity");
 
     const wisdomModifier =
-        getAbilityModifier("wisdom");
+        getBaseAbilityModifier("wisdom");
 
     const dodgeBonus =
         characterState.calculatedStats.dodgeACBonus || 0;
@@ -688,10 +706,8 @@ function calculateBonusMeleeDamage() {
 }
 
 function calculateFlightSpeed() {
-    const level =
-        characterState.calculatedStats.level;
 
-    const baseFlightSpeed = getFlightSpeedFromLevel(level);
+    const baseFlightSpeed = getFlightSpeedFromLevel();
 
     const transformationBonus =
         calculateTransformationSpeedBonus(
@@ -704,26 +720,42 @@ function calculateFlightSpeed() {
         transformationBonus;
 }
 
-// TODO: Not done
-function getFlightSpeedFromLevel(level)  {
-    // needs to read the data from data.js, which I already entered
+function getFlightSpeedFromLevel() {
+    const level = characterState.calculatedStats.level;
+    let flightSpeed = 0;
 
+    for (const entry of window.flightSpeedScaling) {
+        if (level < entry.minimumLevel) {
+            break;
+        }
+
+        flightSpeed = entry.flightSpeed;
+    }
+
+    return flightSpeed;
 }
 
 function calculateLiftingStrengthMultiplier() {
-    const baseMultiplier = getLiftingStrengthMultiplierFromLevel(characterState.calculatedStats.level);
+    const level = characterState.calculatedStats.level;
+    let strengthMultiplier = 1;
 
-    const transformationMultiplier = characterState.transformationBonuses.bonusLiftingStrengthMultiplier || 1;
+    for (const entry of window.liftingStrengthMultiplierScaling) {
+        if (level < entry.level) {
+            break;
+        }
 
+        strengthMultiplier = entry.strengthMultiplier;
+    }
+
+    // Apply transformation multiplier.
+    strengthMultiplier *=
+        characterState.transformationBonuses.bonusLiftingStrengthMultiplier ?? 1;
+
+    // Store final calculated value.
     characterState.calculatedStats.liftingStrengthMultiplier =
-        baseMultiplier * transformationMultiplier;
+        strengthMultiplier;
 }
 
-// TODO: Not done
-function getLiftingStrengthMultiplierFromLevel(level)  {
-    // needs to read the data from data.js, which I did not enter yet
-
-}
 
 function calculateDamageResistance() {
     characterState.calculatedStats.damageResistance =
@@ -1005,6 +1037,37 @@ document.addEventListener("DOMContentLoaded", function () {
     renderAllStats();
 });
 
+function setupSpecialConditionListeners() {
+    for (const condition of Object.keys(characterState.specialConditions)) {
+        const checkbox = document.getElementById(condition);
+
+        if (!checkbox) {
+            console.warn(`Missing special condition checkbox: ${condition}`);
+            continue;
+        }
+
+        checkbox.addEventListener("change", function () {
+            // Update the character state.
+            characterState.specialConditions[condition] =
+                checkbox.checked;
+
+            // Homing attack options are mutually exclusive.
+            if (checkbox.checked) {
+                if (condition === "homingKiBlast") {
+                    characterState.specialConditions.improvedHomingAttack =
+                        false;
+                } else if (condition === "improvedHomingAttack") {
+                    characterState.specialConditions.homingKiBlast =
+                        false;
+                }
+            }
+
+            calculateAllStats();
+            renderAllStats();
+        });
+    }
+}
+
 function getActualAttribute(attribute) {
     const base =
         characterState.baseStats[attribute] || 0;
@@ -1105,6 +1168,7 @@ function getConditioningBonus(
     return total;
 }
 
+// Only for calculated attributes, not base ones!
 function getAbilityModifier(attribute) {
     const actualAttributeNames = {
         strength: "actualStrength",
@@ -1123,10 +1187,16 @@ function getAbilityModifier(attribute) {
     return Math.floor((score - 10) / 2);
 }
 
+function getBaseAbilityModifier(attribute) {
+    const score = characterState.baseStats[attribute] ?? 10;
+
+    return Math.floor((score - 10) / 2);
+}
+
 function calculateInitiative() {
     characterState.calculatedStats.initiative =
         getAbilityModifier("dexterity") +
-        getAbilityModifier("wisdom");
+        getBaseAbilityModifier("wisdom");
 }
 
 function setupInventoryListeners() {
@@ -1176,14 +1246,16 @@ function calculateTransformationSpeedBonus(
     preTransformationSpeed,
     transformation
 ) {
-    const flatBonus = 0;    // TO DO: Resume here, fill this out properly
-        //Number(transformation.bonusSpeed) || 0;
+    if (!transformation) {
+        return 0;
+    }
 
-    const percentageBonus = 0;  // TO DO: Resume here, fill this out properly
-        //preTransformationSpeed *
-        //((Number(
-            //transformation.bonusSpeedPercentage
-        //) || 0) / 100);
+    const flatBonus =
+        Number(transformation.bonusSpeed) || 0;
+
+    const percentageBonus =
+        preTransformationSpeed *
+        ((Number(transformation.bonusSpeedPercentage) || 0) / 100);
 
     return Math.max(
         flatBonus,
@@ -1346,9 +1418,6 @@ function recalculateCharacter() {
 // ************************************************************************
 
 //#region Abilities / Class Features / Backgrounds
-
-// TO DO: Resume here. Me to Chat: Okay, here's some very concrete thinking! For the selected abilities system, I can add all the variables to characterState to get started. Then the update function should call when you click the button to add, remove, or change an ability. And that function has to get the id of the ability being selected, and then use it as an input for the ability selection/deselection function. Not actually that complicated.
-    // TO DO: Resume here. Me to me: I also have to make it so when you set or change the character level, it automatically adds the appropriate class features for that class.
 
 // javascript for abilities section
 
@@ -3320,18 +3389,6 @@ function fillLogTemplate(
 
 // TO DO: Resume here, leftover code I might need to use somewhere
 /**
-const message =
-    fillLogTemplate(
-        attack.logOutputTemplate,
-        {
-            name: characterState.name,
-            attackRoll: result.attackRoll.total,
-            damage: result.damageRoll.total
-        }
-    );
-
-printCombatLog(message);
-
 reactionThreshold =
     characterState.calculatedStats.touchAC - 5;
 */
@@ -3510,9 +3567,9 @@ function rollElementalDamage(attack, numElemDice, dieSides)  {
 
         // TO DO: Resume here, *COME BACK LATER* have to check to make sure calculated combat PB actually has all the bonuses added to it
 
-        let attackModifier = characterState.calculatedStats.combatProficiencyBonus + getAbilityModifier(characterState.calculatedStats.actualDexterity);
+        let attackModifier = characterState.calculatedStats.combatProficiencyBonus + getAbilityModifier("dexterity");
 
-        if (characterState.characterClass === "ZFighter")  {
+        if (characterState.characterClass !== "Sage")  {
             attackModifier -= Math.floor(characterState.calculatedStats.combatProficiencyBonus / 2);
         }
 
@@ -3531,13 +3588,9 @@ function rollElementalDamage(attack, numElemDice, dieSides)  {
         }
 
         // Transformed attributes contribute to damage.
-        const actualWisMod = getAbilityModifier(
-            characterState.calculatedStats.actualWisdom
-        );
+        const actualWisMod = getAbilityModifier("wisdom");
 
-        const actualChaMod = getAbilityModifier(
-            characterState.calculatedStats.actualCharisma
-        );    
+        const actualChaMod = getAbilityModifier("charisma");    
 
         const damageRoll = rollDice(
             numElemDice,
@@ -3572,14 +3625,61 @@ function rollElementalDamage(attack, numElemDice, dieSides)  {
             totalDamage: totalDamage,
             isCritical: criticalThreatened,
             criticalThreat: threatConfirm.total,
-            criticalDamage: damageRoll.total * (attack.criticalMultiplier - 1)
+            criticalDamage: damageRoll.total * (attack.criticalMultiplier - 1),
+            lineRange: getElementalAttackRanges().lineRange,
+            coneAOE: getElementalAttackRanges().coneAOE,
+            radiusAOE: getElementalAttackRanges().radiusAOE
         };
 
 }
 
+function getElementalProgression() {
+    const level = characterState.calculatedStats.level;
+
+    let progression = null;
+
+    for (const entry of window.elementalProgression) {
+        if (level < entry.minimumLevel) {
+            break;
+        }
+
+        progression = entry;
+    }
+
+    return progression;
+}
+
+function getBaseMaxElementalDice() {
+    const progression = getElementalProgression();
+
+    return progression?.maxDice ?? 0;
+}
+
+function getElementalAttackRanges() {
+    const progression = getElementalProgression();
+
+    if (!progression) {
+        return {
+            lineRange: 0,
+            coneAOE: 0,
+            radiusAOE: 0
+        };
+    }
+
+    const isSage = characterState.characterClass === "Sage";
+
+    return {
+        lineRange: progression.lineRange * (isSage ? 2 : 1),
+        coneAOE: progression.coneAOE * (isSage ? 1.5 : 1),
+        radiusAOE: progression.radiusAOE * (isSage ? 1.5 : 1)
+    };
+}
+
+
+
 // Sages and Healers use their full proficiency bonus instead of half for Z Fighters, and they have a bigger aoe
     // Should make sure this is in data.js
-// Flames (Line)
+// Flames (Line), requires only fire element
 function resolveFlamesLine(attack) {
 
     // Flames: {name} channels their power into magical fire to attack their foe with: {attack} to attack for {damage} fire damage. The cost is a single action or a reaction used for an opportunity attack. {criticalhittext}
@@ -3588,6 +3688,8 @@ function resolveFlamesLine(attack) {
 
     // Get ki dice, set cost of ki per dice, validate ki dice input
     const numElemDice = getSelectedElementalDice();
+
+    //const maxDice = getBaseMaxElementalDice();
 
     const kiCost = numElemDice * 2;
 
@@ -3643,11 +3745,8 @@ function resolveFlamesLine(attack) {
 }
 
 // TO DO: Finish Elemental Resolvers!
-    /*add three objects to data.js - z fighter, sage, and arcane mystic versions of minimum level, max elemental dice, line range, cone area of effect, and radius area of effect
-    add line, cone, and radius finding code to rollElementalDamage then return those values from it
-    also need a function to set the max elemental dice for all classes*/
 
-// Flames (Cone)
+// Flames (Cone), requires only fire element
 function resolveFlamesCone(attack) {
 
     // Flames (Cone)": "{name} channels their power into magical fire to burn all targets within a {coneaoe} cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damage} points of fire damage. The cost is a single action.",
@@ -3657,7 +3756,7 @@ function resolveFlamesCone(attack) {
     // Get ki dice, set cost of ki per dice, validate ki dice input
     const numElemDice = getSelectedElementalDice();
 
-    const kiCost = numElemDice * ;
+    const kiCost = numElemDice * 5;
 
     if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
         printCombatLog("That's more elemental dice than you are able to use on one attack!");
@@ -3677,6 +3776,146 @@ function resolveFlamesCone(attack) {
     // Roll damage.
     const result = rollElementalDamage(
         attack, numElemDice, 8
+    );
+
+    const baseChaMod = getBaseAbilityModifier("charisma");
+
+    const reflex = 10 + numElemDice + baseChaMod;   // Should probably use base charisma, otherwise the DC becomes ridiculously high
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damage: result.damageRoll.total,
+                coneaoe: getElementalAttackRanges().coneAOE,
+                reflexdc: reflex,
+                criticalhittext: criticalHit
+            }
+        );
+
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
+
+}
+
+// Fireball, requires fire element and evocation proficiency
+function resolveFireball(attack) {
+
+    // Fireball: {name} forms an energized ball of Elemental Fire and launches it at their foe; the resulting fiery explosion does {damageCenter} points of fire and sonic damage at its center and has an area of effect radius of {aoeRadius} squares from the center square. It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. This spell benefits from the Sage's 2x elemental damage bonus, and their fireballs have a larger blast radius; Arcane Mystics get 1.5x damage and a slightly larger blast radius, and Z Fighters do regular damage with a default blast radius.
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 4; // Fireballs rely on elemental and evocation magic and are less efficient than ki blasts
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 8
+    );
+
+    let radiusMultiplier = 1;
+
+    switch (characterState.characterClass) {
+        case "ZFighter":
+            radiusMultiplier = 1;
+            break;
+
+        case "ArcaneMystic":
+            radiusMultiplier = 1.5;
+            break;
+
+        case "Sage":
+            radiusMultiplier = 2;
+            break;
+    }
+
+    let radiusDetonation = numElemDice * 5 * radiusMultiplier;
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damageCenter: result.damage.total,
+                aoeRadius: radiusDetonation
+            }
+        );
+
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
+
+}
+
+// Plasma Ball, requires fire and air elements
+function resolvePlasmaBall(attack) {
+
+    // Plasma Ball: {name} compresses and heats air into a ball of plasma, then launches it at at their target: {attack} to attack for {damage} damage. The damage type can count as either fire or energy. The cost of this attack is either a full round action or one action to charge the plasma ball plus a second action to launch it. {criticalhittext}
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    //const maxDice = getBaseMaxElementalDice();
+
+    const kiCost = numElemDice * 3;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 12
     );
 
     let criticalHit = "";
@@ -3710,122 +3949,982 @@ function resolveFlamesCone(attack) {
 
 }
 
-// Fireball
-function resolveFireball(attack) {
-
-    // TODO: Implement resolver.
-
-}
-
-// Plasma Ball
-function resolvePlasmaBall(attack) {
-
-    // TODO: Implement resolver.
-
-}
-
 // Lightning Bolt
 function resolveLightningBolt(attack) {
 
-    // TODO: Implement resolver.
+    // lightning bolt: {name} fires a bolt of lightning at their target: {attack} to attack for {damage} points of shock damage. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for 1 round ({stunduration} rounds for non-supers). Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    //const maxDice = getBaseMaxElementalDice();
+
+    const kiCost = numElemDice * 3.5;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 8
+    );
+
+    const baseWisMod = getBaseAbilityModifier("wisdom");
+
+    const constitution = 10 + numElemDice + baseWisMod;
+
+    const stunDuration_nonSupers = rollDice(1, 4, 1);
+
+    let criticalHit = "";
+
+    if (result.isCritical === 1)  {
+        criticalHit = "The attack is a critical hit if the confirmation roll of " + result.criticalThreat + " hits. The bonus damage due to a critical hit is: " + result.criticalDamage + "!";
+    }
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damage: result.damageRoll.total,
+                shockstundc: constitution,
+                stunduration: stunDuration_nonSupers,
+                criticalhittext: criticalHit
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Storm Avatar Lightning
 function resolveStormAvatarLightning(attack) {
 
-    // TODO: Implement resolver.
+    // lightning bolt (storm avatar): {name} fires a bolt of lighting at their target: {attack} to attack for {damage} points of shock damage. The lightning branches out and hits up to {threeplusint} additional targets of your choosing, provided they are within {linerangeHalved} ft of the original target. You can roll attack separately for each additional target if you choose, but the additional lightning bolts don't cost more ki points. Targets must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {stunduration} rounds (1 round for supers). Shock does double damage to mechs or robots that lack a built in defense against it; a small amount of shock damage can disable un-shielded electronics. The cost of this attack is a single action. {criticalhittext}
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    //const maxDice = getBaseMaxElementalDice();
+
+    const kiCost = numElemDice * 4.5;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 8
+    );
+
+    const baseWisMod = getBaseAbilityModifier("wisdom");
+
+    const constitution = 10 + numElemDice + baseWisMod;
+
+    const stunDuration_nonSupers = rollDice(1, 4, 1);
+
+    let criticalHit = "";
+
+    const chainMultiplier = 3 + getAbilityModifier("intelligence");
+
+    const branchDistance = characterState.characterClass === "Sage" ? 80 : 40;
+
+    if (result.isCritical === 1)  {
+        criticalHit = "The attack is a critical hit (affecting the initial target only) if the confirmation roll of " + result.criticalThreat + " hits. The bonus damage due to a critical hit is: " + result.criticalDamage + "!";
+    }
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damage: result.damageRoll.total,
+                threeplusint: chainMultiplier,
+                linerangeHalved: branchDistance,
+                shockstundc: constitution,
+                stunduration: stunDuration_nonSupers,
+                criticalhittext: criticalHit
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Shock (Cone)
 function resolveShock(attack) {
 
-    // TODO: Implement resolver.
+    // Shock (cone): {name} lashes out at foes in a {coneaoe} cone area of effect with crackling tendrils of electricity: targets take {damage} points of shock damage and are stunned for {stunduration} rounds if they fail a DC {stundc} Constitution Saving Throw. Supers only risk being stunned for one round and have the option to use a reaction to evade the shock with step or enhanced movement plus a Dexterity Saving Throw. The cost of this attack is a single action."
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 6;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 8
+    );
+
+    const baseWisMod = getBaseAbilityModifier("wisdom");
+
+    const constitution = 10 + numElemDice + baseWisMod;   
+
+    const stunDuration_nonSupers = rollDice(1, 4, 1);
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damage: result.damageRoll.total,
+                coneaoe: getElementalAttackRanges().coneAOE,
+                stundc: constitution,
+                stunduration: stunDuration_nonSupers
+            }
+        );
+
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Elemental Stun (Touch Attack)
 function resolveElementalStun(attack) {
 
-    // TODO: Implement resolver.
+    // stun (melee touch attack): {name} attacks their foe with an electric discharge that branches and arcs from their fingers: a target is affected if their touch AC is equal to or lower than {attack}. The target must make a DC {shockstundc} Constitution Saving Throw or else be stunned for {roundsstunned} rounds; the stun duration is only one round for supers. You can *optionally* choose to do {damage} points of electricity damage with this attack, but you are free to inflict only the stun effect if you don't want to do damage. The cost of this attack is a single action.
 
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 1.5;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 4
+    );
+
+    const baseWisMod = getBaseAbilityModifier("wisdom");
+
+    const constitution = 10 + numElemDice + baseWisMod;   
+
+    const stunDuration_nonSupers = rollDice(1, 4, 1);
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damage: result.damageRoll.total,
+                stundc: constitution,
+                roundsstunned: stunDuration_nonSupers
+            }
+        );
+
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 }
 
 // Quake
 function resolveQuake(attack) {
 
-    // TODO: Implement resolver.
+    // quake (radius): {name} channels power into the Earth and causes it to quake violently in a {radius} ft radius around them. Buildings and structures take {structuraldamage} points of damage - the Game Master must decide what this means. Generally a structure can keep doing what it was built to do as long as it still has HP (for instance, a bridge doesn't collapse until it has 0 hp), while a building that has taken damage might lose some utilities but still stay upright and remain inhabitable as long as it still has hp. Mechs caught in the area of effect are at risk of falling over if their pilot doesn't make a DC {mechpilotdc} piloting check. The cost of this power is two consecutive actions or a full round action.
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 8;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 20
+    );
+
+    // mech pilot dc to not fall over
+
+    const pilotDC = 10 + numElemDice + getBaseAbilityModifier("wisdom");
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                radius: getElementalAttackRanges().radiusAOE,
+                structuraldamage: result.damageRoll.total,
+                mechpilotdc: pilotDC
+            }
+        );
+
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Pothole
 function resolvePothole(attack) {
 
-    // TODO: Implement resolver.
+    // pothole (line): {name} channels their power into the ground. They shape Earth with their will to form a {potholedepth} foot deep hole in the Earth (range limit is within {rangelimit} ft of their hand). The pilot of a targeted mech must make a DC {mechpilotdc} piloting check to avoid falling over; the pilot of a four-wheeled vehicle (but not a tank) must make a DC {vehiclepilotdc} piloting check to avoid getting stuck. The cost of this power is two consecutive actions or a full round action.
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 3.5;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // depth of pothole
+
+    const potholeDepth = numElemDice * 1.5;
+
+    // mech pilot dc to not fall over
+
+    const pilotDC = 10 + numElemDice + getBaseAbilityModifier("wisdom");
+
+    // vehicle pilot dc to not get stuck in pothole
+
+    const vehicleDC = 10 + numElemDice + getBaseAbilityModifier("wisdom");
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                potholedepth: potholeDepth,
+                rangelimit: getElementalAttackRanges().lineRange,
+                mechpilotdc: pilotDC,
+                vehiclepilotdc: vehicleDC
+            }
+        );
+
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Sinkhole (Dirt Cone)
 function resolveSinkhole(attack) {
 
-    // TODO: Implement resolver.
+    // sinkhole (dirt, cone): {name} channels their power into the Earth and creates a {sinkholedepth} foot deep sinkhole within a {coneaoe} ft area of effect in front of them. Vehicles, mechs, and units are stuck but can still take actions if the depth is greater than their height; otherwise they can free themselves with a full round action but are at -6 dexterity until they do so. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully buried units can try to climb their way out with a DC {climbdc} athletics check; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 6;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // mech pilot dc to not fall over
+
+    const pilotDC = 10 + numElemDice + getBaseAbilityModifier("wisdom");
+
+    // depth of sinkhole
+
+    const sinkholeDepth = numElemDice * 1.5;
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+     // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                sinkholedepth: sinkholeDepth,
+                coneaoe: getElementalAttackRanges().coneAOE,
+                pilotingdc: pilotDC,
+                climbdc: climbDC
+            }
+        );
+
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Sinkhole (Sand Cone)
 function resolveSinkholeSand(attack) {
 
-    // TODO: Implement resolver.
+    // sinkhole (sand, cone): {name} manipulates the surrounding sand with their power, opening up a {sinkholedepth} foot hole within a {coneaoe} foot cone in front of them. Vehicles, mechs, and units are buried underneath sand if the depth is greater than their height; otherwise if at least buried up to their waist they still are paralyzed (-6 dexterity, can't move but may still be able to use their hands) until someone digs them out. Buried vehicles and mechs are trapped unless they have jump jets or powered flight, in which case they can make a DC {pilotingdc} piloting check to escape. Fully submerged units will suffocate in 1d4-1 minutes if they can't escape; units with powered flight are not affected, while those with jump jets can escape by making the piloting check. The cost of this power is two consecutive actions or a full round action.
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 5;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // piloting dc to escape (requires jump jets or powered flight)
+
+    const pilotDC = 10 + numElemDice + getBaseAbilityModifier("wisdom");
+
+    // depth of sinkhole
+
+    const sinkholeDepth = numElemDice * 1.5;
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+     // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                sinkholedepth: sinkholeDepth,
+                coneaoe: getElementalAttackRanges().coneAOE,
+                pilotingdc: pilotDC
+            }
+        );
+
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Ice Spear
 function resolveIceSpear(attack) {
 
-    // TODO: Implement resolver.
+    // ice spear (line): {name} concentrates water vapor into a magically hardened, impossibly cold spear of ice: {attack} to attack for {damagepiercing} points of piercing damage and {damagecold} points of cold damage. If it does damage, this attack has a secondary effect of -{secondaryicespear} to dexterity for {onedfour} rounds. The cost of this attack is a single action. {criticalhittext}
+    
+    //console.log(attack);  // This line is just for debugging
 
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 3;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 8
+    );
+
+    const debuffDuration = rollDice(1, 4, 0);
+
+    let criticalHit = "";
+
+    if (result.isCritical === 1)  {
+        criticalHit = "The attack is a critical hit if the confirmation roll of " + result.criticalThreat + " hits. The bonus damage due to a critical hit is: " + result.criticalDamage + "!";
+    }
+
+    // secondary effects
+    const secondaryFrigid = 1 + Math.floor(numElemDice / 3)
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damagepiercing: Math.floor(result.damageRoll.total / 2),
+                damagecold: Math.ceil(result.damageRoll.total / 2),
+                secondaryicespear: secondaryFrigid,
+                onedfour: debuffDuration,
+                criticalhittext: criticalHit
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 }
 
 // Ice Shards (Cone)
 function resolveIceShards(attack) {
 
-    // TODO: Implement resolver.
+    // ice shards (cone): {name} fires hardened shards of ice in a {coneaoe} ft cone area of effect: DC {reflexdc} Dexterity Saving Throw or a reaction with enhanced movement to avoid or else they take {damagepiercing} points of piercing damage and {damagecold} points of cold damage. Targets hit with this attack must make a Constitution Saving Throw or else take -2 combat proficiency bonus, -2 dodge ac, and -20% movement speed for {iceduration} rounds. The cost is one full round action or two consecutive actions.
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 4;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 4
+    );
+
+    const debuffDuration = rollDice(1, 4, getBaseAbilityModifier("wisdom"));
+
+    // reflex dc
+    const reflex = 10 + numElemDice + getBaseAbilityModifier("wisdom"); 
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                coneaoe: getElementalAttackRanges().coneAOE,
+                reflexdc: reflex,
+                damagepiercing: Math.floor(result.damageRoll.total / 2),
+                damagecold: Math.ceil(result.damageRoll.total / 2),
+                iceduration: debuffDuration
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Acid Splash
 function resolveAcidSplash(attack) {
 
-    // TODO: Implement resolver.
+    // acid splash (line, Earth and Water): {name} transmutes Earth and Water into bubbling Elemental Acid and attacks their foe with it: {attack} to attack for {damage} acid damage. Mundane clothing or armor may take half damage (they use the character's Dexterity ST). The target must make a DC {acidDC} Dexterity saving throw or use their power to neutralize the acid to avoid the blinding effect, which can only be removed with healing or a cure poison effect. Blinded supers have psychic perception so they only take a -2 penalty to their proficiency bonus and dodge ac bonus instead of the normal penalties - they can sense energy but can't actually see to read or make out details like color or texture. The cost of this attack is either a full round action or one action to create the Elemental Acid plus a second action to attack with it. {criticalhittext}
+        // critical hit is probably automatically blind them if they don't have eye coverage
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    //const maxDice = getBaseMaxElementalDice();
+
+    const kiCost = numElemDice * 4;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 6
+    );
+
+    const reflex = 10 + numElemDice + getBaseAbilityModifier("wisdom");
+
+    let criticalHit = "";
+
+    if (result.isCritical === 1)  {
+        criticalHit = "The attack is a critical hit if the confirmation roll of " + result.criticalThreat + " hits. On a critical hit, the target is automatically blinded until they receive magical or high tech healing - unless they have eye protection.";
+    }
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damage: result.damageRoll.total,
+                acidDC: reflex,
+                criticalhittext: criticalHit
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Burning Sand
 function resolveBurningSand(attack) {
 
-    // TODO: Implement resolver.
+    // burning sand (line, Fire and Earth): {name} channels heat into the flowing sands and attacks their opponent's face with it: {attack} to attack for {damage} fire damage. The target must make a DC {burningsandDC} Dexterity saving throw or else be blinded - supers are blinded for {blindingduration} rounds while non-supers are blinded permanently until they receive high tech or magical healing. Proper head gear or eyewear can grant immunity to the blinding effect or else grant a bonus to the Dexterity saving throw. The cost of this attack is a single action. {criticalhittext}
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    //const maxDice = getBaseMaxElementalDice();
+
+    const kiCost = numElemDice * 3.5;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 4
+    );
+
+    const reflex = 10 + numElemDice + getBaseAbilityModifier("wisdom");
+
+    let criticalHit = "";
+
+    if (result.isCritical === 1)  {
+        criticalHit = "The attack is a critical hit if the confirmation roll of " + result.criticalThreat + " hits. On a critical hit, the target is automatically blinded until they receive magical or high tech healing - unless they have eye protection.";
+    }
+
+    // If blinded
+    const debuffDuration = rollDice(1, 4, getBaseAbilityModifier("wisdom"));
+    
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                attack: result.attackRoll,
+                damage: result.damageRoll.total,
+                burningsandDC: reflex,
+                blindingduration: debuffDuration,
+                criticalhittext: criticalHit
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Dust Cloud
 function resolveDustCloud(attack) {
 
-    // TODO: Implement resolver.
+    // dust cloud (radius, Earth and Air): {name} channels their power into the Earth and atmosphere to create a dust cloud with a radius of {dustcloudradius} ft: the dust cloud obscures vision and ground units take -{numberofdice} to combat proficiency bonus and lose dexterity to ac. The cost is two consecutive actions or a full round action.
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    //const maxDice = getBaseMaxElementalDice();
+
+    const kiCost = numElemDice * 8;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                dustcloudradius: getElementalAttackRanges().radiusAOE,
+                numberofdice: numElemDice
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Freezing Wind (Cone)
 function resolveFreezingWind(attack) {
 
-    // TODO: Implement resolver.
+    // freezing wind (cone, Water and Air): {name} channels their power into the surrounding air, infusing it with Elemental Cold and unleashing a freezing wind at their foe(s): targets in the {coneaoe} ft cone area of effect must make a DC {dexsavingthrow} Dexterity Saving Throw or use a reaction plus enhanced movement or else they take {damage} points of cold damage and are slowed (-6 dexterity and halved ground speed) for {slowduration} rounds. Supers can use ki points to warm their body and negate the slowed condition by spending an action and 10 qp. The cost of this attack is a full round action or two consecutive actions.
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    const kiCost = numElemDice * 4.5;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 4
+    );
+
+    // duration of slow effect
+    const debuffDuration = rollDice(1, 6, getBaseAbilityModifier("wisdom"));
+
+    // dexterity st dc
+    const dexST = 10 + numElemDice + getBaseAbilityModifier("wisdom"); 
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                coneaoe: getElementalAttackRanges().coneAOE,
+                dexsavingthrow: dexST,
+                damage: result.damageRoll.total,
+                slowduration: debuffDuration
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
 // Poison Kinesis
 function resolvePoisonKinesis(attack) {
 
-    // TODO: Implement resolver.
+    // poison kinesis (line, special technique): {name} spends an action to turn a bit of water into Elemental Poison (choose one attribute for your poison to affect): first make a DC {concentrationDC} concentration check. If they are successful, they can use another action or complete a full round action to attack their foe with this potent poison: {attack} to attack for {damage} necrotic damage. For each round the foe can't make a DC {poisondc} Constitution saving throw they take 2 points of attribute damage; the poison becomes inert after {onedfour} rounds. Healing magic can restore attribute damage. If an attribute reaches 0, the character dies. The cost of this attack is a full round action or two consecutive actions (one to make the poison and the second to attack with it). {criticalhittext}
+
+    //console.log(attack);  // This line is just for debugging
+
+    // Get ki dice, set cost of ki per dice, validate ki dice input
+    const numElemDice = getSelectedElementalDice();
+
+    //const maxDice = getBaseMaxElementalDice();
+
+    const kiCost = numElemDice * 5.5;
+
+    if (numElemDice > characterState.calculatedStats.maxElementalDice)  {
+        printCombatLog("That's more elemental dice than you are able to use on one attack!");
+        return;
+    }    
+
+    if (!Number.isInteger(numElemDice) || numElemDice < 1) {
+        printCombatLog("Choose a valid number of elemental dice.");
+        return;
+    }
+
+    if (characterState.baseStats.currentQP < kiCost)  {
+        printCombatLog("Not enough ki points for elemental spell!");
+        return;
+    }
+
+    // Roll damage.
+    const result = rollElementalDamage(
+        attack, numElemDice, 6
+    );
+
+    // constitution saving throw dc to not take attribute damage each round
+        // number of rounds it lasts (1d4)
+    const constitution = 10 + numElemDice + getBaseAbilityModifier("wisdom");
+
+    // on critical hit
+        // on critical hit they are either permanently blinded or it does double initial necrotic damage
+    let criticalHit = "";
+
+    if (result.isCritical === 1)  {
+        criticalHit = "The attack is a critical hit if the confirmation roll of " + result.criticalThreat + " hits. On a critical hit, the target is automatically blinded until they receive magical or high tech healing - unless they have eye protection.";
+    }
+
+    // duration of attribute damage per round
+    const debuffDuration = rollDice(1, 4, getBaseAbilityModifier("intelligence"));
+
+    // Get the character's displayed name.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    // Fill the placeholders in the attack's log template.
+    const logMessage =
+        fillLogTemplate(
+            attack.logOutputTemplate,
+            {
+                name: characterName,
+                concentrationDC: 15,
+                attack: result.attackRoll,
+                damage: result.damage.total,
+                poisondc: constitution,
+                onedfour: debuffDuration,
+                criticalhittext: criticalHit
+            }
+        );
+    // Decrement ki points by total cost
+    decrementKiPoints(kiCost);
+
+    // Send the completed message to the combat log.
+    printCombatLog(logMessage);
 
 }
 
@@ -4504,22 +5603,14 @@ function resolveKiWave(attack)  {
     }
 
     // Transformed attributes contribute to damage.
-    const actualWisMod = getAbilityModifier(
-        characterState.calculatedStats.actualWisdom
-    );
+    const actualWisMod = getAbilityModifier("wisdom");
 
-    const actualChaMod = getAbilityModifier(
-        characterState.calculatedStats.actualCharisma
-    );
+    const actualChaMod = getAbilityModifier("charisma");
 
     // Only base attributes contribute to saving throw DCs.
-    const baseWisMod = getAbilityModifier(
-        characterState.baseStats.wisdom
-    );
+    const baseWisMod = getBaseAbilityModifier("wisdom");
 
-    const baseChaMod = getAbilityModifier(
-        characterState.baseStats.charisma
-    );
+    const baseChaMod = getBaseAbilityModifier("charisma");
 
     // Roll damage.
     const result = rollDice(
@@ -4561,15 +5652,11 @@ function resolveKiWave(attack)  {
 
 }
 
-// *TO DO: Resume here* need to write rollKiBlast function
-    // attack roll: d20, pb (after transformations and other bonuses), dex (or sometimes wis? i forget, have to look up), also z fighters get the bonus from "martial arts i/ii/iii"
-        // also, bonuses from homing attack or the arcane mystic version of homing ki blasts? leave this up to the players ... this is why i have the eventual possible html rules reference document
-    // damage roll: number of dice, sides of dice, calculated cha and wis (after transformations), z fighters do double, arcane mystics do 1.5x
 function rollKiBlast(attack, numKiDice, dieSides)  {
 
         // TO DO: Resume here, *COME BACK LATER* have to check to make sure calculated combat PB actually has all the bonuses added to it
 
-        let attackModifier = characterState.calculatedStats.combatProficiencyBonus + getAbilityModifier(characterState.calculatedStats.actualDexterity);
+        let attackModifier = characterState.calculatedStats.combatProficiencyBonus + getAbilityModifier("dexterity");
 
         if (hasAbility(martialArtsI))  attackModifier +=1;
         if (hasAbility(martialArtsII))  attackModifier +=1;
@@ -4578,12 +5665,12 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
         if (hasAbility("homingKiBlast") && characterState.specialConditions.homingKiBlast) 
         {
           // Apply Homing Ki Blast mechanics (add base form wis and cha to attack)
-          attackModifier += (getAbilityModifier(characterState.baseStats.wisdom) + getAbilityModifier(characterState.baseStats.charisma));
+          attackModifier += (getBaseAbilityModifier("wisdom") + getBaseAbilityModifier("charisma"));
           characterState.calculatedStats.currentQP -= (5 + 2 * numKiDice);
           
         }
         else if (hasAbility("improvedHomingAttack") && characterState.specialConditions.improvedHomingAttack)  {
-            attackModifier += (getAbilityModifier(characterState.calculatedStats.actualIntelligence));
+            attackModifier += (getAbilityModifier("intelligence"));
         }
 
         const attackRoll = rollDice(
@@ -4601,13 +5688,9 @@ function rollKiBlast(attack, numKiDice, dieSides)  {
         }
 
         // Transformed attributes contribute to damage.
-        const actualWisMod = getAbilityModifier(
-            characterState.calculatedStats.actualWisdom
-        );
+        const actualWisMod = getAbilityModifier("wisdom");
 
-        const actualChaMod = getAbilityModifier(
-            characterState.calculatedStats.actualCharisma
-        );    
+        const actualChaMod = getAbilityModifier("charisma");    
 
         const damageRoll = rollDice(
             numKiDice,
@@ -4830,7 +5913,6 @@ function resolveSmallOrbHalfDetonate(attack)  {
 
 }
 
-// TO DO: Resume here (12 20 2026)
 function resolveSmallOrbDetonate(attack)  {
 
     // Small Orb Ki Blast (Detonate): {name} fires a small ki blast then detonates it: the explosion has a {radius} square radius and deals {explosionDamageCenter} damage at the center ({fireDamageCenter} fire damage and {sonicDamageCenter} sonic damage). It does 0 damage or knockback past the final square on the area of effect radius and maximum damage and knockback at its center. Use the detonation button to determine damage and knockback for units caught within the area of effect of this attack. The cost is a single action or reaction used for an opportunity attack.
@@ -5194,7 +6276,7 @@ function resolveMeleeOrbKiBlast(attack)  {
 
     }  
     
-    let damageRoll = result.damageRoll.total + characterState.calculatedStats.bonusMeleeDamage; // TODO: Resume here, is the bonus melee damage multiplied by 2 or 1.5 depending on the class? I'd prefer to leave it this way for now.
+    let damageRoll = result.damageRoll.total + characterState.calculatedStats.bonusMeleeDamage; 
 
     let criticalHit = "";
 
@@ -5671,7 +6753,7 @@ function resolveOverchargedRayKiblast(attack)  {
         return;
     }    
 
-    const kiCost = numKiDice * 1.5; // TO DO: past max ki dice, it costs 2 qp per dice ... should implement that? 
+    const kiCost = numKiDice * 1.5; // TO DO: past max ki dice, it technically costs 2 qp per dice ... implement that or leave it? 
 
     if (characterState.calculatedStats.currentQP < kiCost)  {
         printCombatLog("Not enough ki points for charged ray ki blast!");
@@ -6286,7 +7368,6 @@ function resolveDiskKiBlast(attack)  {
     
 }
 
-// TO DO KI ATTACK RESOLVERS: Resume here, not finished.
 // These four go under "other". Maybe also they should only show up in the drop down if your max ki dice is high enough?
 function resolveSuperKiBlastVolleyX3(attack)  {
 
@@ -6360,7 +7441,7 @@ function resolveSuperKiBlastVolleyX3(attack)  {
                 damage2: result2.totalDamage,
                 attack3: result3.attackRoll.total,
                 damage3: result3.totalDamage,
-                criticalhittext: 
+                criticalhittext: criticalHit
             }
         );
 
@@ -6786,7 +7867,6 @@ function resolveSuperKiBlastVolleyX12(attack)  {
     
 }
 
-// RESUME: TO DO Need to add all three to resolver functions
 function resolveRadiantKiBlast_Orb(attack)  {
 
     // is actually radiant ki blast (orb)
@@ -7186,9 +8266,7 @@ function resolveSolarFlare(attack)  {
     }
 
     // Need base form wis.
-    const baseWisMod = getAbilityModifier(
-        characterState.baseStats.wisdom
-    );
+    const baseWisMod = getBaseAbilityModifier("wisdom");
 
     // Get the character's displayed name.
     const characterName =
@@ -7214,7 +8292,6 @@ function resolveSolarFlare(attack)  {
     
 }
 
-// TO DO: RESUME HERE
 // tri-beam cannon
 function resolveTriBeamCannon(attack)  {
 
@@ -7261,7 +8338,6 @@ function resolveTriBeamCannon(attack)  {
 
     }
 
-
     // Fill the placeholders in the attack's log template.
     const logMessage =
         fillLogTemplate(
@@ -7282,7 +8358,6 @@ function resolveTriBeamCannon(attack)  {
     printCombatLog(logMessage);
 
 }
-
 
 function characterKnowsKiAttack(attack) {
     if (!attack.requiredTechnique) {
@@ -7608,82 +8683,138 @@ document.addEventListener("DOMContentLoaded", function () {
 // ======================================================
 
 function handleKiDefense() {
-    const incomingDamage =
-        Number(
-            document.getElementById("incomingDamage")?.value
-        ) || 0;
+    const incomingDamage = Number(
+        document.getElementById("damageAmount").value
+    );
 
-    const kiDiceUsed =
-        Number(
-            document.getElementById("kiDefenseDice")?.value
-        ) || 0;
+    const damageSelect =
+        document.getElementById("damagetypeList");
 
-    const result =
-        resolveKiDefense(
-            incomingDamage,
-            kiDiceUsed
-        );
+    const damageType = damageSelect.value;
+
+    const qpLimitInput =
+        document.getElementById("defenseQPLimit").value;
+
+    // An empty QP limit means automatic maximum absorption.
+    const qpLimit = qpLimitInput.trim() === ""
+        ? null
+        : Number(qpLimitInput);
+
+    // Resolve Ki Defense.
+    const result = resolveKiDefense(
+        incomingDamage,
+        damageType,
+        qpLimit
+    );
 
     if (!result.valid) {
         printCombatLog(result.message);
         return;
     }
 
+    // Apply HP and QP costs.
+    decrementKiPoints(result.kiCost);
+    decrementHitPoints(result.damageRemaining);
+
+    calculateAllStats();
+    renderAllStats();
+
+    // Generate combat log output.
+    const characterName =
+        document.getElementById("characterName")?.value ||
+        "The character";
+
+    const damageTypeName =
+        damageSelect.options[damageSelect.selectedIndex].text;
+
     printCombatLog(
-        `${result.kiDiceUsed} Ki Dice absorb ` +
-        `${result.damageBlocked} damage. ` +
-        `${result.damageRemaining} damage gets through.`
+        `${characterName} defends against ` +
+        `${incomingDamage} points of ${damageTypeName} damage. ` +
+        `Damage resistance negates ${result.damageResisted} damage. ` +
+        `Ki Defense absorbs ${result.damageAbsorbed} damage ` +
+        `at a cost of ${result.kiCost} QP. ` +
+        `${characterName} loses ${result.damageRemaining} HP.`
     );
 }
 
 
 function resolveKiDefense(
     incomingDamage,
-    kiDiceUsed
+    damageType,
+    qpLimit = null
 ) {
-    const maximumKiDice =
-        characterState.calculatedStats.maxKiDice;
-
-    if (kiDiceUsed < 0) {
+    // Validate incoming damage.
+    if (!Number.isInteger(incomingDamage) || incomingDamage < 0) {
         return {
             valid: false,
-            message:
-                "Ki Dice used for defense cannot be negative."
+            message: "Invalid incoming damage amount."
         };
     }
 
-    if (kiDiceUsed > maximumKiDice) {
+    // Determine QP cost per point of damage absorbed.
+    const costRate = calculateKiDefenseCostRate(damageType);
+
+    if (!Number.isFinite(costRate) || costRate <= 0) {
         return {
             valid: false,
-            message:
-                `You can use at most ${maximumKiDice} Ki Dice.`
+            message: "Invalid damage type or defense cost rate."
         };
     }
 
-    /*
-     * TODO:
-     * Replace this with the actual Ki defense rule.
-     */
-    const defenseRoll =
-        rollDice(
-            kiDiceUsed,
-            4
-        );
+    // Determine available QP.
+    let availableQP = Math.max(
+        0,
+        characterState.baseStats.currentQP
+    );
 
-    const damageBlocked =
-        defenseRoll.total;
+    // Apply optional QP expenditure limit.
+    if (qpLimit !== null) {
+        if (!Number.isInteger(qpLimit) || qpLimit < 0) {
+            return {
+                valid: false,
+                message: "Invalid QP expenditure limit."
+            };
+        }
+
+        availableQP = Math.min(availableQP, qpLimit);
+    }
+
+    // Apply passive damage resistance first.
+    const applicableDR = calculateApplicableDR(damageType);
+
+    const damageResisted = Math.min(
+        incomingDamage,
+        applicableDR
+    );
+
+    const damageAfterDR = incomingDamage - damageResisted;
+
+    // Determine how much remaining damage ki can absorb.
+    const maxAbsorbableDamage = Math.floor(
+        availableQP / costRate
+    );
+
+    const damageAbsorbed = Math.min(
+        damageAfterDR,
+        maxAbsorbableDamage
+    );
+
+    const kiCost = Math.floor(
+        damageAbsorbed * costRate
+    );
 
     const damageRemaining =
-        Math.max(
-            0,
-            incomingDamage - damageBlocked
-        );
+        damageAfterDR - damageAbsorbed;
 
     return {
         valid: true,
-        kiDiceUsed,
-        rolls: defenseRoll.rolls,
-        damageBlocked,
+        incomingDamage,
+        damageType,
+        costRate,
+        damageResisted,
+        damageAbsorbed,
+        damageBlocked: damageResisted + damageAbsorbed,
+        kiCost,
         damageRemaining
     };
 }
@@ -7936,403 +9067,6 @@ function calculateEnhancedMovementCost(
     };
 }
 
-function handleBeamContest() {
-    const select =
-        document.getElementById("beamContestSelect");
-
-    const attack =
-        getAttackById(select?.value);
-
-    if (!attack) {
-        printCombatLog(
-            "Choose a beam contest option first."
-        );
-        return;
-    }
-
-    resolveBeamContest(attack);
-}
-
-function resolveBeamContest(attack) {
-    switch (attack.resolver) {
-        case "beamContest":
-            resolveStandardBeamContest(attack);
-            break;
-
-        case "beamContestSuper":
-            resolveSuperBeamContest(attack);
-            break;
-
-        case "beamContestExtraEffort":
-            resolveExtraEffortBeamContest(attack);
-            break;
-
-        case "beamContestExtraEffortSuper":
-            resolveExtraEffortSuperBeamContest(attack);
-            break;
-
-        default:
-            console.error(
-                `Unknown beam contest resolver: ${attack.resolver}`
-            );
-    }
-}
-
-function resolveStandardBeamContest(attack) {
-    const kiDiceUsed =
-        Number(
-            document.getElementById(
-                "beamContestKiDice"
-            )?.value
-        ) || 0;
-
-    if (kiDiceUsed <= 0) {
-        printCombatLog(
-            "Choose how many Ki Dice to spend."
-        );
-        return;
-    }
-
-    if (
-        kiDiceUsed >
-        characterState.calculatedStats.maxKiDice
-    ) {
-        printCombatLog(
-            `You cannot spend more than ` +
-            `${characterState.calculatedStats.maxKiDice} Ki Dice.`
-        );
-        return;
-    }
-
-    const result =
-        calculateBeamContestRoll(
-            attack,
-            kiDiceUsed
-        );
-
-    if (!result.valid) {
-        printCombatLog(result.message);
-        return;
-    }
-
-    const characterName =
-        document.getElementById(
-            "characterName"
-        )?.value || "The character";
-
-    const logMessage =
-        fillLogTemplate(
-            attack.logOutputTemplate,
-            {
-                name: characterName,
-                kidice: kiDiceUsed,
-                opposedroll: result.opposedRoll,
-                damage: result.damage
-            }
-        );
-
-    printCombatLog(logMessage);
-}
-
-function calculateBeamContestRoll(
-    attack,
-    kiDiceUsed
-) {
-    /*
-     * TODO:
-     * Replace these formulas with the exact
-     * beam contest rules from the manual.
-     */
-
-    const opposedRoll =
-        rollD20() +
-            characterState.calculatedStats
-                .kiAttackBonus;
-
-    const damageRoll =
-        rollDice(
-            kiDiceUsed,
-            4
-        );
-
-    return {
-        valid: true,
-        opposedRoll,
-        damage: damageRoll.total,
-        damageRolls: damageRoll.rolls
-    };
-}
-
-function resolveSuperBeamContest(attack) {
-    // TODO:
-    // Get selected Ki Dice.
-    // Apply Super Beam Attack rules.
-    // Call shared beam contest helpers.
-    // Fill attack.logOutputTemplate.
-}
-
-function resolveExtraEffortBeamContest(attack) {
-    // TODO:
-    // Apply Extra Effort cost/modifier.
-    // Calculate opposed roll.
-    // Calculate beam damage.
-    // Print combat log.
-}
-
-function resolveExtraEffortSuperBeamContest(
-    attack
-) {
-    // TODO:
-    // Combine Super Beam Attack
-    // and Extra Effort rules.
-}
-
-document.getElementById("chargeKiButton")
-    .addEventListener("click", handleRegenerateKi);
-
-function handleRegenerateKi() {
-
-    const selectedAction =
-        document.getElementById("kiRegenerationActions").value;
-
-    const maximumQP =
-        characterState.calculatedStats.maximumQP;
-
-    const currentQP =
-        characterState.baseStats.currentQP;
-
-    let regenerationRate = 0;
-
-    // Determine base regeneration rate.
-
-    switch (selectedAction) {
-        case "1":
-            regenerationRate = 0.15;
-            break;
-
-        case "2":
-            regenerationRate = 0.30;
-            break;
-
-        case "3":
-            regenerationRate = 0.45;
-            break;
-
-        case "fullRound":
-            regenerationRate = 0.75;
-            break;
-
-        default:
-            return;
-    }
-
-    // Earth magic regeneration bonus.
-
-    if (
-        characterState.specialConditions.rootedToEarth &&
-        characterState.selectedAbilities.techniqueEarthMagic
-    ) {
-        // TO DO: Apply Earth magic regeneration bonus.
-    }
-
-    // Additional regeneration bonuses can go here.
-
-
-    // Calculate QP regenerated.
-
-    const regeneratedQP =
-        Math.floor(maximumQP * regenerationRate);
-
-    // Prevent regeneration beyond maximum QP.
-
-    const newQP =
-        Math.min(maximumQP, currentQP + regeneratedQP);
-
-    const actualRegeneratedQP =
-        newQP - currentQP;
-
-    // Update character state.
-
-    characterState.baseStats.currentQP = newQP;
-
-    // Output combat log text.
-
-    printCombatLog(
-        `Regenerated ${actualRegeneratedQP} Ki Points.`
-    );
-
-    calculateAllStats();
-    renderAllStats();
-}
-
-document.getElementById("defendButton")
-    .addEventListener("click", handleDefend);
-
-function getDamageAbsorptionRate(damageType) {
-
-    const abilities = characterState.selectedAbilities;
-
-    let absorptionRate = 1;
-
-    switch (damageType) {
-
-        case "bludgeoning":
-            // TODO: Apply relevant abilities.
-            break;
-
-        case "piercing":
-            // TODO: Apply relevant abilities.
-            break;
-
-        case "slashing":
-            // TODO: Apply relevant abilities.
-            break;
-
-        case "fire":
-            if (abilities.techniqueFireMagic) {
-                // TODO: Modify absorptionRate.
-            }
-            break;
-
-        case "laser":
-            // TODO: Apply relevant elemental proficiency.
-            break;
-
-        case "energy":
-            // TODO: Apply relevant abilities.
-            break;
-
-        case "cold":
-            // TODO: Apply relevant abilities.
-            break;
-
-        case "electricity":
-            // TODO: Apply relevant abilities.
-            break;
-    }
-
-    return absorptionRate;
-}
-
-function handleDefend() {
-
-    // TO DO: Resume here. For combat log text, remember to first apply DR and point out how much (if any) it took from the attack
-
-    const incomingDamage = Number(
-        document.getElementById("incomingDamage").value
-    );
-
-    const damageType =
-        document.getElementById("incomingDamageType").value;
-
-    const currentQP =
-        characterState.baseStats.currentQP;
-
-    // Validate input.
-
-    if (
-        !Number.isInteger(incomingDamage) ||
-        incomingDamage <= 0
-    ) {
-        return;
-    }
-
-    // Determine damage absorption rate.
-
-    const absorptionRate =
-        getDamageAbsorptionRate(damageType);
-
-    if (
-        !Number.isFinite(absorptionRate) ||
-        absorptionRate <= 0
-    ) {
-        return;
-    }
-
-    // Calculate QP required to absorb all damage.
-
-    const requiredQP =
-        Math.ceil(incomingDamage / absorptionRate);
-
-    // Determine how much QP can actually be spent.
-
-    const spentQP =
-        Math.min(requiredQP, currentQP);
-
-    // Calculate damage absorbed.
-
-    const absorbedDamage = Math.min(
-        incomingDamage,
-        Math.floor(spentQP * absorptionRate)
-    );
-
-    const remainingDamage =
-        incomingDamage - absorbedDamage;
-
-    // Deduct Ki Points.
-
-    decrementKiPoints(spentQP);
-
-    // Generate combat log text.
-
-    const characterName =
-        characterState.baseStats.name;
-
-    let logText =
-        `${characterName} absorbs ${absorbedDamage} ` +
-        `points of ${damageType} damage with ki, ` +
-        `expending ${spentQP} QP.`;
-
-    if (remainingDamage > 0) {
-        logText +=
-            ` ${remainingDamage} points of damage remain.`;
-    }
-
-    printCombatLog(logText);
-
-    calculateAllStats();
-    renderAllStats();
-}
-
-function setupSpecialConditionListeners() {
-    const conditions = Object.keys(
-        characterState.specialConditions
-    );
-
-    conditions.forEach(function (condition) {
-        const checkbox = document.getElementById(condition);
-
-        if (!checkbox) return;
-
-        checkbox.addEventListener("change", function () {
-            const specialConditions =
-                characterState.specialConditions;
-
-            // Prevent activation of unavailable conditions.
-            if (!isSpecialConditionAvailable(condition)) {
-                checkbox.checked = false;
-                specialConditions[condition] = false;
-                return;
-            }
-
-            specialConditions[condition] = checkbox.checked;
-
-            // Enforce mutually exclusive homing conditions.
-            if (checkbox.checked) {
-                if (condition === "homingKiBlast") {
-                    specialConditions.improvedHomingAttack = false;
-                }
-
-                if (condition === "improvedHomingAttack") {
-                    specialConditions.homingKiBlast = false;
-                }
-            }
-
-            calculateAllStats();
-            renderAllStats();
-        });
-    });
-}
 
 function renderSpecialConditions() {
     const conditions = characterState.specialConditions;
@@ -8589,11 +9323,11 @@ function handleBeamContest() {
     let kiCostPerDie = 2;
 
     if (config.superBeam) {
-        kiCostPerDie =
-            characterState.specialConditions.rootedToEarth
-                ? 1.5
-                : 2.5;
-    }
+    kiCostPerDie = (
+        characterState.specialConditions.rootedToEarth &&
+        characterState.selectedAbilities.techniqueEarthMagic
+    ) ? 1.5 : 2.5;
+}
 
     const kiCost = Math.floor(numKiDice * kiCostPerDie);
 
@@ -8633,7 +9367,7 @@ function handleBeamContest() {
             ? "Constitution"
             : "Will";
 
-        const saveRoll = rollDice(1, 20) + saveModifier;
+        const saveRoll = rollD20 + saveModifier;
 
         // HP is expended regardless of success.
         decrementHitPoints(hpCost);
@@ -8661,11 +9395,11 @@ function handleBeamContest() {
 
     // Calculate the beam contest roll.
     const contestRoll =
-        rollDice(1, 20) +
+        rollD20() +
         numKiDice +
         getAbilityModifier("constitution") +
-        getAbilityModifier("wisdom") +
-        getAbilityModifier("charisma") +
+        getBaseAbilityModifier("wisdom") +
+        getBaseAbilityModifier("charisma") +    // Use base wis and cha because transformation already gives extra dice and more qp
         specialBonus;
 
     // Expend ki points.
@@ -8675,8 +9409,7 @@ function handleBeamContest() {
     calculateAllStats();
     renderAllStats();
 
-    // TO DO: Resume here, not sure if getAbilityModifier as used below gives the final calculated wis and cha including bonuses from transformations rather than the base wis and cha, which we do not want
-    let beamDamage = rollDice(numKiDice, 10, getAbilityModifier("wisdom") + getAbilityModifier("charisma"));
+    let beamDamage = rollDice(numKiDice, 10, getAbilityModifier("wisdom") + getAbilityModifier("charisma")); // These should use transformed wis and cha though
     
     if (config.superBeam)  {
         beamDamage = rollDice(numKiDice, 12, getAbilityModifier("wisdom") + getAbilityModifier("charisma"));
@@ -8907,63 +9640,59 @@ function rollConcentrationCheck(extraEffortBonus = 0) {
 document.getElementById("defendButton")
     .addEventListener("click", handleKiDefense);
 
-function handleKiDefense() {
-    // Retrieve incoming damage and damage type.
-    const damageAmount = Number(
-        document.getElementById("damageAmount").value
-    );
 
-    const damageTypeSelect =
-        document.getElementById("damagetypeList");
-
-    const damageType = damageTypeSelect.value;
-
-    const qpLimitInput =
-        document.getElementById("defenseQPLimit").value;
-
+function resolveKiDefense(
+    incomingDamage,
+    damageType,
+    qpLimit = null
+) {
     // Validate incoming damage.
-    if (!Number.isInteger(damageAmount) || damageAmount < 1) {
-        printCombatLog("Choose a valid damage amount.");
-        return;
+    if (!Number.isInteger(incomingDamage) || incomingDamage < 0) {
+        return {
+            valid: false,
+            message: "Invalid incoming damage amount."
+        };
     }
 
-    // Determine and validate ki defense efficiency.
+    // Determine QP cost per point of damage absorbed.
     const costRate = calculateKiDefenseCostRate(damageType);
 
-    if (costRate === null) {
-        printCombatLog("Choose a valid damage type.");
-        return;
+    if (!Number.isFinite(costRate) || costRate <= 0) {
+        return {
+            valid: false,
+            message: "Invalid damage type or defense cost rate."
+        };
     }
 
-    // Determine available ki points for defense.
+    // Determine available QP.
     let availableQP = Math.max(
         0,
         characterState.baseStats.currentQP
     );
 
-    // Apply optional player-specified QP expenditure limit.
-    if (qpLimitInput !== "") {
-        const qpLimit = Number(qpLimitInput);
-
+    // Apply optional QP expenditure limit.
+    if (qpLimit !== null) {
         if (!Number.isInteger(qpLimit) || qpLimit < 0) {
-            printCombatLog("Choose a valid QP expenditure limit.");
-            return;
+            return {
+                valid: false,
+                message: "Invalid QP expenditure limit."
+            };
         }
 
         availableQP = Math.min(availableQP, qpLimit);
     }
 
-    // Apply passive damage resistance.
+    // Apply passive damage resistance first.
     const applicableDR = calculateApplicableDR(damageType);
 
     const damageResisted = Math.min(
-        damageAmount,
+        incomingDamage,
         applicableDR
     );
 
-    const damageAfterDR = damageAmount - damageResisted;
+    const damageAfterDR = incomingDamage - damageResisted;
 
-    // Calculate damage absorbed by spending ki points.
+    // Determine how much remaining damage ki can absorb.
     const maxAbsorbableDamage = Math.floor(
         availableQP / costRate
     );
@@ -8973,39 +9702,24 @@ function handleKiDefense() {
         maxAbsorbableDamage
     );
 
-    // Calculate resource expenditure and remaining damage.
     const kiCost = Math.floor(
         damageAbsorbed * costRate
     );
 
-    const hpDamage = damageAfterDR - damageAbsorbed;
+    const damageRemaining =
+        damageAfterDR - damageAbsorbed;
 
-    // Deduct ki points and hit points.
-    decrementKiPoints(kiCost);
-    decrementHitPoints(hpDamage);
-
-    calculateAllStats();
-    renderAllStats();
-
-    // Generate combat log output.
-    const characterName =
-        document.getElementById("characterName")?.value ||
-        "The character";
-
-    const damageTypeName =
-        damageTypeSelect.options[
-            damageTypeSelect.selectedIndex
-        ].text;
-
-    printCombatLog(
-        characterName + " defends against " +
-        damageAmount + " points of " + damageTypeName +
-        " damage. Damage resistance negates " +
-        damageResisted + " damage. Ki defenses absorb " +
-        damageAbsorbed + " damage at a cost of " +
-        kiCost + " QP. " + characterName +
-        " sustains " + hpDamage + " HP damage."
-    );
+    return {
+        valid: true,
+        incomingDamage,
+        damageType,
+        costRate,
+        damageResisted,
+        damageAbsorbed,
+        damageBlocked: damageResisted + damageAbsorbed,
+        kiCost,
+        damageRemaining
+    };
 }
 
 function calculateApplicableDR(damageType) {
@@ -9028,14 +9742,6 @@ function calculateApplicableDR(damageType) {
     }
 
     return dr;
-}
-
-function calculateKiAbsorptionRate(damageType) {
-    // TODO: Determine standard absorption rate.
-
-    // TODO: Apply elemental magic proficiency bonuses.
-
-    // TODO: Apply special attack modifiers.
 }
 
 function calculateKiDefenseCostRate(damageType) {
@@ -9140,7 +9846,7 @@ function calculateSavingThrowModifier(saveType) {
 
         case "wisdom":
             return pb +
-                getgetAbilityModifier("wisdom");
+                getAbilityModifier("wisdom");
 
         case "charisma":
             return pb +
